@@ -1,0 +1,103 @@
+offer_id,titre,entreprise,ville,province,region,source,url
+OFFER_0001,Gestionnaire des habilitations,Akkodis Maroc,Tanger,Tanger-Assilah,Tanger-Tétouan-Al Hoceïma,ReKrute,https://www.rekrute.com/fr/offre-emploi-gestionnaire-des-habilitiations-recrutement-akkodis-maroc-tanger-188453.html
+OFFER_0002,Chargé(e) d’administration du personnel (RH),Groupe VILAVI,Tanger,Tanger-Assilah,Tanger-Tétouan-Al Hoceïma,ReKrute,https://www.rekrute.com/fr/offre-emploi-chargee-dadministration-du-personnel-rh-recrutement-groupe-vilavi-tanger-187415.html
+OFFER_0003,Chef de Service Facturation/PEC Oncologie,AKDITAL,Larache,Larache,Tanger-Tétouan-Al Hoceïma,ReKrute,https://www.rekrute.com/fr/offre-emploi-chef-de-service-facturationpec-oncologie-recrutement-akdital-larache-188494.html
+OFFER_0004,Conseiller Commercial VUL Mercedes-Benz (H/F),Auto Nejma Maroc S.A.,Tanger,Tanger-Assilah,Tanger-Tétouan-Al Hoceïma,ReKrute,https://www.rekrute.com/fr/offre-emploi-conseiller-commercial-vul-mercedes-benz-hf-recrutement-auto-nejma-maroc-s.a.-tanger-188357.html
+OFFER_0005,Agent administratif,Confidential,Larache,Larache,Tanger-Tétouan-Al Hoceïma,ReKrute,https://www.rekrute.com/fr/offre-emploi-agent-adminitratif-larache-recrutement-confidentiel-larache-188557.html
+OFFER_0006,Ingénieur Process anglophone,Domino HR Morocco,Tanger,Tanger-Assilah,Tanger-Tétouan-Al Hoceïma,ReKrute,https://www.rekrute.com/fr/offre-emploi-ingenieur-process-anglophone-recrutement-domino-hr-morocco-tanger-188564.html
+OFFER_0007,Administrateur Azure DevOps / AKS,Akkodis Maroc,Tanger,Tanger-Assilah,Tanger-Tétouan-Al Hoceïma,ReKrute,https://www.rekrute.com/fr/offre-emploi-administrateur-azure-devops-aks-recrutement-akkodis-maroc-tanger-188451.html
+OFFER_0008,Superviseur RH,Groupe Label'Vie - Carrefour,Tanger,Tanger-Assilah,Tanger-Tétouan-Al Hoceïma,ReKrute,https://www.rekrute.com/fr/offre-emploi-superviseur-rh---tanger-recrutement-groupe-labelvie---carrefour-tanger-188483.html
+OFFER_0009,Responsable Admissions & Réception (H/F),AKDITAL,Larache,Larache,Tanger-Tétouan-Al Hoceïma,ReKrute,https://www.rekrute.com/fr/offre-emploi-responsable-admissions-reception-hf-recrutement-akdital-larache-188492.html
+OFFER_0010,Technicien en Maintenance,,Tout le Maroc,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/technicien-maintenance-tout-maroc-9632270
+OFFER_0011,Directeur Juridique (H/F),,Mohammedia,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/directeur-juridique-hf-mohammedia-9658112
+OFFER_0012,Chef d’Équipe Injection Plastique,,Meknès,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/chef-equipe-injection-plastique-meknes-9676539
+OFFER_0013,Ingénieur Chargé d'Affaires Junior,,Casablanca,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/ingenieur-charge-affaires-junior-casablanca-9662743
+OFFER_0014,Chef D’Équipe Extrudeur,,Meknès,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/chef-equipe-extrudeur-meknes-9670591
+OFFER_0015,SWIFT Developer (M/F),,Travail à distance,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/swift-developer-mf-8251956
+OFFER_0016,Chargé(e) de Marketing Digital (H/F) B2B,,Mohammedia,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/chargee-marketing-digital-hf-b2b-mohammedia-9613989
+OFFER_0017,ANGULAR Developer (M/F),,Travail à distance,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/angular-developer-mf-8251940
+OFFER_0018,Technicien Régleur en Injection,,Meknès,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/technicien-regleur-injection-meknes-9647931
+OFFER_0019,Consultant SAP MM/SD/EWM/PP/QM/CAR (H/F),,Travail en remote,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/consultant-sap-mmsdewmppqmcar-hf-8338273
+OFFER_0020,LARAVEL Developer (M/F),,Travail à distance,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/laravel-developer-mf-8251948
+OFFER_0021,RUBY ON RAILS Developer (M/F),,Travail à distance,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/ruby-on-rails-developer-mf-8251955
+OFFER_0022,DevOps Engineer (M/F),,Travail à distance,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/devops-engineer-mf-8251941
+OFFER_0023,Superviseur de Production,,Meknès,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/superviseur-production-meknes-9633865
+OFFER_0024,Technicien Extrusion Tube – Plasturgie,,Meknès,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/technicien-extrusion-tube-plasturgie-meknes-9665179
+OFFER_0025,Cloud Microservices Architect (M/F),,Travail en remote,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/cloud-microservices-architect-mf-8251966
+OFFER_0026,DATASTAGE Architect (M/F),,Travail en remote,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/datastage-architect-mf-8251971
+OFFER_0027,Technicien Méthodes de Maintenance,,Meknès,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/technicien-methodes-maintenance-meknes-9683003
+OFFER_0028,Juriste Confirmé (H/F),,Mohammedia,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/juriste-confirme-hf-mohammedia-9651326
+OFFER_0029,Assistante Achat / Chargé d'Achat,,Meknès,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/assistante-achat-charge-achat-meknes-9676553
+OFFER_0030,Test Automation Engineer (M/F),,Travail à distance,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/test-automation-engineer-mf-8251958
+OFFER_0031,Cloud System Integrator (M/F),,Travail en remote,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/cloud-system-integrator-mf-8251968
+OFFER_0032,Contrôleur Qualité (H/F),,Meknès,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/controleur-qualite-hf-meknes-9676506
+OFFER_0033,Technicien de Maintenance Industrielle,,Meknès,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/technicien-maintenance-industrielle-meknes-9676593
+OFFER_0034,GENESYS Architect (M/F),,Travail en remote,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/genesys-architect-mf-8251972
+OFFER_0035,Superviseur de Production,,Meknès,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/superviseur-production-meknes-9665193
+OFFER_0036,Superviseur Réseau,,Tout le Maroc,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/superviseur-reseau-tout-maroc-9490879
+OFFER_0037,Technical Superintendent – Fleet,,"Dakar, Sénégal",,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/technical-superintendent-fleet-dakar-senegal-9631298
+OFFER_0038,Soudeur Polyvalent / Industrie,,Meknès,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/soudeur-polyvalent-industrie-meknes-9647938
+OFFER_0039,Assistante de Direction,,Casablanca,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/assistante-direction-casablanca-9604271
+OFFER_0040,PYTHON Developer (M/F),,Travail à distance,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/python-developer-mf-8251952
+OFFER_0041,Responsable d'Injection Plastique,,Meknès,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/responsable-injection-plastique-meknes-9633842
+OFFER_0042,Community Manager,,Tanger,Tanger-Assilah,Tanger-Tétouan-Al Hoceïma,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/community-manager-tanger-9649508
+OFFER_0043,DOTNET Developer (M/F),,Travail à distance,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/dotnet-developer-mf-8251942
+OFFER_0044,Assistant Marketing Designer,,Meknès,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/assistant-marketing-designer-meknes-9676531
+OFFER_0045,Superviseur de Centre (H/F),,Essaouira-Marrakech-El Jadida-Agadir,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/superviseur-centre-hf-essaouira-marrakech-el-jadida-agadir-9634462
+OFFER_0046,JAVA Developer (M/F),,Travail à distance,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/java-developer-mf-8251944
+OFFER_0047,Chauffeur Manitou,,Larache,Larache,Tanger-Tétouan-Al Hoceïma,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/chauffeur-manitou-laarache-9618059
+OFFER_0048,AWS Solutions Architect (M/F),,Travail en remote,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/aws-solutions-architect-mf-8251961
+OFFER_0049,JAVA JEE Developer (M/F),,Travail à distance,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/java-jee-developer-mf-8251945
+OFFER_0050,Ingénieur Projeteur Mécanique,,Casablanca,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/ingenieur-projeteur-mecanique-casablanca-9661239
+OFFER_0051,Chargé(e) de Clientèle,,Tétouan,Tétouan,Tanger-Tétouan-Al Hoceïma,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/chargee-clientele-tetouan-9607588
+OFFER_0052,Chef de Zone Four,,Mohammedia,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/chef-zone-four-mohammedia-9652193
+OFFER_0053,Architecte Solutions Sécurité (H/F),,Rabat,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/architecte-solutions-securite-hf-rabat-9659821
+OFFER_0054,KOTLIN Developer (M/F),,Travail à distance,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/kotlin-developer-mf-8251947
+OFFER_0055,Chargé D'Approvisionnement (H/F),,Mohammedia,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/charge-approvisionnement-hf-mohammedia-9670255
+OFFER_0056,Technicien de Chantier,,Tanger,Tanger-Assilah,Tanger-Tétouan-Al Hoceïma,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/technicien-chantier-tanger-9574258
+OFFER_0057,Technicien Chargé de L'Archivage des Marchés,,Nador,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/technicien-charge-archivage-marches-nador-9623738
+OFFER_0058,Chargé Administration des Ventes (ADV) – Secteur BTP,,Mohammedia,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/charge-administration-ventes-adv-secteur-btp-mohammedia-9618648
+OFFER_0059,Responsable Maintenance TPM,,Mohammedia,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/responsable-maintenance-tpm-mohammedia-9671783
+OFFER_0060,Ingénieur Système Z/OS Middleware (H/F),,Travail en remote,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/ingenieur-systeme-zos-middleware-hf-8251976
+OFFER_0061,Responsable d'Injection Plastique,,Meknès,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/responsable-injection-plastique-meknes-9676491
+OFFER_0062,OBJECTIVE-C Developer (M/F),,Travail à distance,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/objective-c-developer-mf-8251950
+OFFER_0063,DBA IMS/DB2 Z/OS (H/F),,Travail en remote,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/dba-imsdb2-zoshf-8251974
+OFFER_0064,PHP Developer (M/F),,Travail à distance,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/php-developer-mf-8251951
+OFFER_0065,Responsable Moyens Généraux (H/F),,Mohammedia,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/responsable-moyens-generaux-hf-mohammedia-9640190
+OFFER_0066,Network Architect (M/F),,Travail en remote,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/network-architect-mf-8251973
+OFFER_0067,Technicien TPM,,Mohammedia,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/technicien-tpm-mohammedia-9620250
+OFFER_0068,Cyber Security Engineer (M/F),,Travail en remote,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/cyber-security-engineer-mf-8251969
+OFFER_0069,Sales Representative,,"Kinshasa, RDC",,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/sales-representative-kinshasa-rdc-9667479
+OFFER_0070,Cloud Architect (M/F),,Travail en remote,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/cloud-architect-mf-8251963
+OFFER_0071,Ingénieur Support et Exploitation IT,,Rabat,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/ingenieur-support-exploitation-it-rabat-9659838
+OFFER_0072,Comptable Immobilisation,,Mohammedia,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/comptable-immobilisation-mohammedia-9669344
+OFFER_0073,IOS Developer (M/F),,Travail à distance,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/ios-developer-mf-8251943
+OFFER_0074,Superviseur RH,,Tanger,Tanger-Assilah,Tanger-Tétouan-Al Hoceïma,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/superviseur-rh-tanger-9596289
+OFFER_0075,Représentant Commercial Terrain - Import Export Matériel de Pêche,,Casablanca,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/representant-commercial-terrain-import-export-materiel-peche-casablanca-9633712
+OFFER_0076,Superviseur Contrôle Sécurité,,Tanger,Tanger-Assilah,Tanger-Tétouan-Al Hoceïma,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/superviseur-controle-securite-tanger-9662214
+OFFER_0077,Inventoriste (H/F),,Mohammedia,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/inventoriste-hf-mohammedia-9669525
+OFFER_0078,Assistante Achat / Chargé d'Achat,,Meknès,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/assistante-achat-charge-achat-meknes-9647915
+OFFER_0079,Quality Technician,,Sala Al Jadida - Parc Technopolis Rabat,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/quality-technician-sala-al-jadida-parc-technopolis-rabat-9490213
+OFFER_0080,Technicien Maintenance Électrique,,Tanger,Tanger-Assilah,Tanger-Tétouan-Al Hoceïma,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/technicien-maintenance-electrique-tanger-9621386
+OFFER_0081,Responsable Administration du Personnel (H/F),,Mohammedia,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/responsable-administration-personnel-hf-mohammedia-9670227
+OFFER_0082,Responsable HSE,,Meknès,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/responsable-hse-meknes-9676563
+OFFER_0083,Gestionnaire de Paie,,Mohammedia,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/gestionnaire-paie-mohammedia-9668068
+OFFER_0084,Junior Growth and Customer Success (FR/NL),,Télétravail,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/junior-growth-customer-success-frnl-teletravail-9667532
+OFFER_0085,Responsable Méthodes (H/F),,Mohammedia,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/responsable-methodes-hf-mohammedia-9685478
+OFFER_0086,Cloud System Administrator (M/F),,Travail en remote,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/cloud-system-administrator-mf-8251967
+OFFER_0087,Consultant SAP ABAP (H/F),,Travail en remote,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/consultant-sap-abap-hf-8338269
+OFFER_0088,Technicien de Maintenance,,Tanger,Tanger-Assilah,Tanger-Tétouan-Al Hoceïma,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/technicien-maintenance-tanger-8603130
+OFFER_0089,Opérateur(trice) de Machines,,Meknès,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/operateurtrice-machines-meknes-9676580
+OFFER_0090,HR Generalist / Administration RH,,Tanger,Tanger-Assilah,Tanger-Tétouan-Al Hoceïma,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/personnel-administratif-tanger-9637430
+OFFER_0091,Contrôleur de Gestion,,Tanger,Tanger-Assilah,Tanger-Tétouan-Al Hoceïma,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/controleur-gestion-tanger-8395599
+OFFER_0092,Commercial Terrain,,Tout le Maroc,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/commercial-terrain-tout-maroc-9654429
+OFFER_0093,REACT Developer (M/F),,Travail à distance,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/react-developer-mf-8251954
+OFFER_0094,Business Development Manager,,Casablanca,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/business-development-manager-casablanca-9679467
+OFFER_0095,Commercial Senior – Solutions Numériques,,Rabat,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/commercial-senior-solutions-numeriques-rabat-9659820
+OFFER_0096,Technicien Extrusion Tube – Plasturgie,,Meknès,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/technicien-extrusion-tube-plasturgie-meknes-9633859
+OFFER_0097,Technicien Fabrication Mécanique ou Mécanique Auto,,Tanger,Tanger-Assilah,Tanger-Tétouan-Al Hoceïma,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/technicien-fabrication-mecanique-mecanique-auto-tanger-9685074
+OFFER_0098,Graphiste Designer / Concepteur Visuel (H/F),,Mohammedia,,,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/graphiste-designer-concepteur-visuel-hf-mohammedia-9613994
+OFFER_0099,Maintenance Technician,,Tanger,Tanger-Assilah,Tanger-Tétouan-Al Hoceïma,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/maintenance-technician-tanger-9657788
+OFFER_0100,Technicien Fabrication Mécanique,,Tanger,Tanger-Assilah,Tanger-Tétouan-Al Hoceïma,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/technicien-fabrication-mecanique-tanger-9621374
+OFFER_0101,Technicien Régleur en Extrusion Plastique,,Tanger,Tanger-Assilah,Tanger-Tétouan-Al Hoceïma,Emploi.ma,https://www.emploi.ma/offre-emploi-maroc/technicien-regleur-extrusion-tanger-9621745
+OFFER_0102,Délégué(e) Pédagogique,,Casablanca,,,Emploi.ma,

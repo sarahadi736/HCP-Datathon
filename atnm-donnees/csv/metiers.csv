@@ -1,0 +1,38 @@
+code,nom,secteur,famille,niveau,description,competences
+M01,Agent d'exploitation portuaire,LOG,Exploitation,Technicien,"Coordonne les opérations de chargement, de déchargement et de passage portuaire.",C001;C002;C003;C004;C005
+M02,Technicien transport multimodal,LOG,Transport,Technicien,"Organise l'acheminement des marchandises entre mer, rail et route.",C006;C007;C008;C009;C010
+M03,Gestionnaire d'entrepôt,LOG,Entreposage,Technicien,Pilote les flux physiques et informatisés d'un entrepôt.,C011;C012;C013;C014;C015
+M04,Technicien maintenance équipements logistiques,LOG,Maintenance,Technicien,"Assure la disponibilité des portiques, chariots et convoyeurs.",C016;C017;C018;C019;C020
+M05,Analyste supply chain & données,LOG,Données,Bac+5,Analyse les flux et construit les indicateurs de performance logistique.,C021;C022;C023;C024;C025
+M06,Déclarant en douane,LOG,Commerce international,Technicien,Prépare et dépose les déclarations douanières des marchandises.,C026;C027;C028;C005;C029
+M07,Opérateur câblage automobile,AUT,Production,CAP,Réalise l'assemblage de faisceaux électriques selon les gammes.,C030;C031;C032;C033;C034
+M08,Technicien mécatronique,AUT,Maintenance,Technicien,Intervient sur les équipements électromécaniques et automatisés.,C035;C036;C019;C016;C037
+M09,Technicien robotique industrielle,AUT,Automatisation,Bac+3,Programme et maintient les cellules robotisées de production.,C038;C036;C039;C040;C016
+M10,Contrôleur qualité automobile,AUT,Qualité,Technicien,Contrôle la conformité des pièces et anime les plans d'action qualité.,C041;C042;C043;C044;C045
+M11,Ingénieur procédés industriels,AUT,Ingénierie,Bac+5,Optimise les procédés de production et les implantations d'atelier.,C046;C047;C048;C049;C050
+M12,Technicien maintenance industrielle,AUT,Maintenance,Technicien,Garantit la disponibilité des lignes de production.,C016;C051;C020;C019;C052
+M13,Opérateur assemblage aéronautique,AERO,Production,Technicien,Assemble des sous-ensembles de structure selon les gammes clients.,C053;C037;C054;C055;C056
+M14,Technicien matériaux composites,AERO,Production,Technicien,Fabrique et contrôle des pièces composites aéronautiques.,C057;C058;C059;C060;C037
+M15,Contrôleur qualité aéronautique,AERO,Qualité,Bac+3,Vérifie la conformité des pièces aux exigences clients et normatives.,C061;C041;C042;C062;C045
+M16,Technicien usinage CNC,AERO,Usinage,Technicien,Usine des pièces de précision sur centres à commande numérique.,C063;C037;C042;C064;C040
+M17,Ingénieur méthodes aéronautique,AERO,Ingénierie,Bac+5,Prépare les dossiers de fabrication et industrialise les pièces.,C065;C049;C046;C061;C056
+M18,Opérateur confection textile,TEX,Production,CAP,Réalise les opérations de confection sur machines industrielles.,C066;C067;C032;C068;C034
+M19,Modéliste textile,TEX,Conception,Bac+3,Conçoit les patrons et accompagne la mise au point produit.,C069;C070;C071;C067;C072
+M20,Technicien qualité textile,TEX,Qualité,Technicien,Contrôle la conformité des articles et suit les réclamations clients.,C073;C042;C045;C074;C075
+M21,Responsable de production textile,TEX,Management,Bac+5,"Pilote les ateliers, les délais et la productivité.",C076;C046;C077;C078;C079
+M22,Technicien qualité agroalimentaire,AGRO,Qualité,Technicien,Met en œuvre le plan de maîtrise sanitaire et les contrôles qualité.,C080;C081;C082;C062;C042
+M23,Conducteur de ligne agroalimentaire,AGRO,Production,CAP,Conduit et surveille une ligne de transformation ou de conditionnement.,C083;C084;C032;C062;C034
+M24,Technicien froid industriel,AGRO,Maintenance,Technicien,Maintient les installations frigorifiques et la chaîne du froid.,C085;C016;C086;C019;C020
+M25,Responsable HACCP,AGRO,Qualité,Bac+5,Pilote le système de management de la sécurité des aliments.,C080;C087;C081;C077;C088
+M26,Réceptionniste d'hôtel,TOUR,Hébergement,Technicien,"Assure l'accueil, les réservations et la relation client.",C089;C090;C091;C092;C093
+M27,Chef de partie,TOUR,Restauration,Technicien,Dirige un poste de cuisine et garantit la qualité des assiettes.,C094;C080;C077;C095;C096
+M28,Gouvernante d'hôtel,TOUR,Hébergement,Technicien,Supervise l'entretien et la qualité des chambres.,C077;C097;C011;C098;C089
+M29,Chargé de développement touristique,TOUR,Développement,Bac+5,Conçoit et anime les produits touristiques d'un territoire.,C099;C100;C101;C091;C050
+M30,Développeur web full-stack,NUM,Développement,Bac+3,Développe des applications web et leurs interfaces de programmation.,C102;C103;C104;C021;C105
+M31,Data analyst,NUM,Données,Bac+3,Explore les données et produit des tableaux de bord d'aide à la décision.,C021;C022;C023;C106;C107
+M32,Technicien cybersécurité,NUM,Sécurité,Bac+3,"Surveille, détecte et traite les incidents de sécurité.",C108;C109;C110;C111;C056
+M33,Administrateur systèmes et réseaux,NUM,Infrastructure,Technicien,Exploite et sécurise l'infrastructure informatique.,C112;C113;C114;C115;C116
+M34,UX designer,NUM,Conception,Bac+3,Conçoit des interfaces compréhensibles et accessibles.,C117;C118;C119;C120;C121
+M35,Technicien installation solaire,ENR,Installation,Technicien,Installe et met en service les centrales solaires photovoltaïques.,C122;C123;C052;C037;C016
+M36,Technicien maintenance éolien,ENR,Maintenance,Bac+3,Maintient les aérogénérateurs et leurs équipements électriques.,C124;C052;C125;C019;C020
+M37,Chargé d'études énergétiques,ENR,Ingénierie,Bac+5,Réalise les études de faisabilité et d'efficacité énergétique.,C126;C127;C128;C101;C129

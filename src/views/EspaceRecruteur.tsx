@@ -1,0 +1,521 @@
+import { useEffect, useMemo, useState } from "react";
+import {
+  api, ErreurApi, type CandidatureRecue, type Offre, type ProfilCandidat,
+} from "../api";
+import type { Dataset } from "../data";
+import { useSession } from "../session";
+import { Badge, Card, Empty, StatCard } from "../components/ui";
+import { Avatar, Icon } from "../components/Icons";
+
+const STATUTS_CANDIDATURE = ["recue", "etudiee", "entretien", "acceptee", "refusee"];
+const LABELS_STATUT: Record<string, string> = {
+  recue: "Reçue",
+  etudiee: "Étudiée",
+  entretien: "Entretien",
+  acceptee: "Acceptée",
+  refusee: "Refusée",
+};
+const TYPES_CONTRAT = ["CDI", "CDD", "Stage", "Alternance", "Freelance"];
+
+const STATUT_ENTREPRISE: Record<string, { label: string; tone: "ok" | "warn" | "critical" }> = {
+  verifiee: { label: "Entreprise vérifiée", tone: "ok" },
+  en_attente: { label: "Vérification en attente", tone: "warn" },
+  refusee: { label: "Vérification refusée", tone: "critical" },
+};
+
+export default function EspaceRecruteur({
+  data,
+  section,
+  onSection,
+}: {
+  data: Dataset;
+  section: string;
+  onSection: (cle: string) => void;
+}) {
+  const { session, rafraichir } = useSession();
+  const entreprise = session?.entreprise ?? null;
+  const verifie = entreprise?.statut === "verifiee";
+
+  const [message, setMessage] = useState<string | null>(null);
+  const [erreur, setErreur] = useState<string | null>(null);
+
+  const [offres, setOffres] = useState<Offre[]>([]);
+  const [candidatures, setCandidatures] = useState<CandidatureRecue[]>([]);
+  const [bord, setBord] = useState<{
+    offres: { total: number; publiees: number; cloturees: number };
+    candidatures: Record<string, number>;
+    contacts: Record<string, number>;
+  } | null>(null);
+  const [candidats, setCandidats] = useState<ProfilCandidat[]>([]);
+  const [filtres, setFiltres] = useState({ q: "", ville: "", competence: "", niveau: "" });
+  const [contact, setContact] = useState<{ candidat: ProfilCandidat; texte: string } | null>(null);
+
+  const [fiche, setFiche] = useState<Record<string, string>>({});
+  const [nouvelle, setNouvelle] = useState({
+    titre: "", description: "", typeContrat: "CDI", secteur: "", ville: "", niveauRequis: "",
+    experienceMin: 0, competences: "", salaire: "", places: 1, expireLe: "",
+  });
+
+  useEffect(() => {
+    if (!entreprise) return;
+    setFiche({
+      nom: entreprise.nom ?? "",
+      secteur: entreprise.secteur ?? "",
+      ville: entreprise.ville ?? "",
+      adresse: entreprise.adresse ?? "",
+      identifiantLegal: entreprise.identifiantLegal ?? "",
+      representant: entreprise.representant ?? "",
+      telephone: entreprise.telephone ?? "",
+      emailPro: entreprise.emailPro ?? "",
+      siteWeb: entreprise.siteWeb ?? "",
+      taille: entreprise.taille ?? "",
+    });
+  }, [entreprise]);
+
+  useEffect(() => {
+    if (!verifie) return;
+    if (section === "offres" || section === "publier" || section === "tableau") {
+      void api.mesOffres().then((r) => setOffres(r.offres)).catch(() => undefined);
+    }
+    if (section === "candidatures") void api.candidaturesRecues().then((r) => setCandidatures(r.candidatures)).catch(() => undefined);
+    if (section === "tableau") void api.tableauDeBord().then(setBord).catch(() => undefined);
+  }, [section, verifie]);
+
+  const provinces = useMemo(() => data.provinces.map((p) => p.nom).sort(), [data.provinces]);
+  const LABELS_OFFRE: Record<string, string> = { publiee: "Publiée", brouillon: "Brouillon", cloturee: "Clôturée" };
+
+  async function rechercherCandidats() {
+    setErreur(null);
+    try {
+      const r = await api.candidats(filtres);
+      setCandidats(r.candidats);
+    } catch (e) {
+      setErreur(e instanceof ErreurApi ? e.message : "Recherche impossible.");
+    }
+  }
+
+  async function publierOffre() {
+    setErreur(null);
+    try {
+      await api.creerOffre({
+        ...nouvelle,
+        competences: nouvelle.competences.split(",").map((c) => c.trim()).filter(Boolean),
+        experienceMin: Number(nouvelle.experienceMin),
+        places: Number(nouvelle.places),
+      });
+      setMessage("Offre publiée.");
+      setNouvelle({ titre: "", description: "", typeContrat: "CDI", secteur: "", ville: "", niveauRequis: "", experienceMin: 0, competences: "", salaire: "", places: 1, expireLe: "" });
+      const r = await api.mesOffres();
+      setOffres(r.offres);
+    } catch (e) {
+      setErreur(e instanceof ErreurApi ? e.message : "Publication impossible.");
+    }
+  }
+
+  async function enregistrerFiche() {
+    setErreur(null);
+    try {
+      await api.majEntreprise(fiche);
+      await rafraichir();
+      setMessage("Fiche entreprise mise à jour.");
+    } catch (e) {
+      setErreur(e instanceof ErreurApi ? e.message : "Enregistrement impossible.");
+    }
+  }
+
+  const statut = entreprise ? STATUT_ENTREPRISE[entreprise.statut] : null;
+
+  return (
+    <div className="view">
+      <div className="space-greeting">
+        <Avatar nom={entreprise?.nom || "Entreprise"} size={54} />
+        <div>
+          <h1>{entreprise?.nom || "Votre entreprise"}</h1>
+          <p>
+            {statut ? <Badge tone={statut.tone}>{statut.label}</Badge> : "Espace recruteur"}
+            {entreprise?.statut === "en_attente" && (
+              <span className="small muted" style={{ marginLeft: 8 }}>
+                Publication et CVthèque après vérification.
+              </span>
+            )}
+            {entreprise?.statut === "refusee" && entreprise.motif && (
+              <span className="small muted" style={{ marginLeft: 8 }}>Motif : {entreprise.motif}</span>
+            )}
+          </p>
+        </div>
+        <span className="spacer" />
+        <button className="btn primary" onClick={() => onSection("publier")} disabled={!verifie}>
+          <Icon name="plus" size={15} /> Publier une offre
+        </button>
+      </div>
+
+      {message && <p className="small" role="status">{message}</p>}
+      {erreur && <p className="small error-text" role="alert">{erreur}</p>}
+
+      {section === "tableau" && (
+        <div className="stack">
+          <div className="grid grid-4">
+            <StatCard
+              label="Offres publiées"
+              value={`${bord?.offres.publiees ?? 0}`}
+              icone="briefcase"
+              ton="bleu"
+              foot={`${bord?.offres.total ?? 0} offre(s) au total`}
+              onClick={() => onSection("offres")}
+            />
+            <StatCard
+              label="Candidatures reçues"
+              value={`${Object.values(bord?.candidatures ?? {}).reduce((a, b) => a + b, 0)}`}
+              icone="users"
+              ton="vert"
+              foot={`${bord?.candidatures.recue ?? 0} à traiter`}
+              onClick={() => onSection("candidatures")}
+            />
+            <StatCard
+              label="Entretiens"
+              value={`${bord?.candidatures.entretien ?? 0}`}
+              icone="check"
+              ton="ambre"
+              foot="Candidatures au stade entretien"
+            />
+            <StatCard
+              label="Contacts envoyés"
+              value={`${Object.values(bord?.contacts ?? {}).reduce((a, b) => a + b, 0)}`}
+              icone="file"
+              ton="violet"
+              foot={`${bord?.contacts.acceptee ?? 0} accepté(s)`}
+              onClick={() => onSection("cvtheque")}
+            />
+          </div>
+          <Card title="Ce que voit un recruteur" sub="Rappel des règles d'accès.">
+            <ul className="small" style={{ margin: 0, paddingLeft: 18, lineHeight: 1.9 }}>
+              <li>La CVthèque ne contient que les profils ayant coché « partagé ».</li>
+              <li>Email et téléphone ne s'affichent que si le candidat les a autorisés.</li>
+              <li>Le CV n'est consultable qu'après une candidature à l'une de vos offres.</li>
+              <li>Chaque consultation de CV ou de profil est journalisée.</li>
+            </ul>
+          </Card>
+        </div>
+      )}
+
+      {(section === "offres" || section === "publier") && (
+        <div className="stack">
+          {section === "publier" && (
+            <>
+              <div className="steps">
+                <span className="step active">
+                  <b>1</b> Détails
+                </span>
+                <span className="step-sep" />
+                <span className="step">
+                  <b>2</b> Compétences
+                </span>
+                <span className="step-sep" />
+                <span className="step">
+                  <b>3</b> Publication
+                </span>
+              </div>
+          <Card title="Publier une offre d'emploi" sub="Emploi, stage ou alternance.">
+            <div className="form-2">
+              <label className="field">
+                <span className="field-label">Intitulé *</span>
+                <input className="input" value={nouvelle.titre} onChange={(e) => setNouvelle({ ...nouvelle, titre: e.target.value })} />
+              </label>
+              <label className="field">
+                <span className="field-label">Type de contrat</span>
+                <select className="select" value={nouvelle.typeContrat} onChange={(e) => setNouvelle({ ...nouvelle, typeContrat: e.target.value })}>
+                  {TYPES_CONTRAT.map((t) => (
+                    <option key={t} value={t}>{t}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="field">
+                <span className="field-label">Secteur</span>
+                <select className="select" value={nouvelle.secteur} onChange={(e) => setNouvelle({ ...nouvelle, secteur: e.target.value })}>
+                  <option value="">Non précisé</option>
+                  {data.secteurs.map((s) => (
+                    <option key={s.code} value={s.code}>{s.nom}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="field">
+                <span className="field-label">Ville</span>
+                <select className="select" value={nouvelle.ville} onChange={(e) => setNouvelle({ ...nouvelle, ville: e.target.value })}>
+                  <option value="">Non précisée</option>
+                  {provinces.map((p) => (
+                    <option key={p} value={p}>{p}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="field">
+                <span className="field-label">Niveau requis</span>
+                <input className="input" value={nouvelle.niveauRequis} onChange={(e) => setNouvelle({ ...nouvelle, niveauRequis: e.target.value })} placeholder="Indifférent" />
+              </label>
+              <label className="field">
+                <span className="field-label">Expérience minimale (années)</span>
+                <input className="input" type="number" min={0} max={40} value={nouvelle.experienceMin} onChange={(e) => setNouvelle({ ...nouvelle, experienceMin: Number(e.target.value) })} />
+              </label>
+              <label className="field">
+                <span className="field-label">Compétences (séparées par des virgules)</span>
+                <input className="input" value={nouvelle.competences} onChange={(e) => setNouvelle({ ...nouvelle, competences: e.target.value })} />
+              </label>
+              <label className="field">
+                <span className="field-label">Rémunération</span>
+                <input className="input" value={nouvelle.salaire} onChange={(e) => setNouvelle({ ...nouvelle, salaire: e.target.value })} placeholder="Facultatif" />
+              </label>
+              <label className="field">
+                <span className="field-label">Places</span>
+                <input className="input" type="number" min={1} value={nouvelle.places} onChange={(e) => setNouvelle({ ...nouvelle, places: Number(e.target.value) })} />
+              </label>
+              <label className="field">
+                <span className="field-label">Date limite</span>
+                <input className="input" type="date" value={nouvelle.expireLe} onChange={(e) => setNouvelle({ ...nouvelle, expireLe: e.target.value })} />
+              </label>
+            </div>
+            <label className="field" style={{ marginTop: 10 }}>
+              <span className="field-label">Description du poste</span>
+              <textarea className="input" rows={5} value={nouvelle.description} onChange={(e) => setNouvelle({ ...nouvelle, description: e.target.value })} />
+            </label>
+            <button className="btn primary" style={{ marginTop: 12 }} onClick={publierOffre} disabled={!verifie || !nouvelle.titre.trim()}>
+              Publier l'offre
+            </button>
+          </Card>
+            </>
+          )}
+
+          <Card title="Offres de l'entreprise" flush>
+            {offres.length === 0 ? (
+              <Empty>Aucune offre enregistrée.</Empty>
+            ) : (
+              <div className="table-wrap">
+                <table className="table">
+                  <thead>
+                    <tr>
+                      <th>Intitulé</th>
+                      <th>Contrat</th>
+                      <th>Ville</th>
+                      <th>Candidatures</th>
+                      <th>Statut</th>
+                      <th />
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {offres.map((o) => (
+                      <tr key={o.id}>
+                        <td className="strong">{o.titre}</td>
+                        <td>{o.typeContrat}</td>
+                        <td>{o.ville || "—"}</td>
+                        <td className="num">{o.nbCandidatures ?? 0}</td>
+                        <td><Badge tone={o.statut === "publiee" ? "ok" : o.statut === "cloturee" ? "neutral" : "warn"}>{LABELS_OFFRE[o.statut] ?? o.statut}</Badge></td>
+                        <td>
+                          <button
+                            className="btn"
+                            onClick={async () => {
+                              await api.changerStatutOffre(o.id, o.statut === "publiee" ? "cloturee" : "publiee");
+                              setOffres((liste) => liste.map((x) => (x.id === o.id ? { ...x, statut: o.statut === "publiee" ? "cloturee" : "publiee" } : x)));
+                            }}
+                          >
+                            {o.statut === "publiee" ? "Clôturer" : "Publier"}
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </Card>
+        </div>
+      )}
+
+      {section === "cvtheque" && (
+        <div className="stack">
+          {verifie ? (
+            <>
+              <div className="toolbar">
+                <label className="field" style={{ flex: "1 1 200px" }}>
+                  <span className="field-label">Nom ou spécialité</span>
+                  <input className="input" value={filtres.q} onChange={(e) => setFiltres({ ...filtres, q: e.target.value })} />
+                </label>
+                <label className="field">
+                  <span className="field-label">Ville</span>
+                  <select className="select" value={filtres.ville} onChange={(e) => setFiltres({ ...filtres, ville: e.target.value })}>
+                    <option value="">Toutes</option>
+                    {provinces.map((p) => (
+                      <option key={p} value={p}>{p}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="field">
+                  <span className="field-label">Compétence</span>
+                  <input className="input" value={filtres.competence} onChange={(e) => setFiltres({ ...filtres, competence: e.target.value })} />
+                </label>
+                <label className="field">
+                  <span className="field-label">Niveau</span>
+                  <input className="input" value={filtres.niveau} onChange={(e) => setFiltres({ ...filtres, niveau: e.target.value })} />
+                </label>
+                <button className="btn primary" onClick={rechercherCandidats}>Rechercher</button>
+              </div>
+
+              {candidats.length === 0 && <Empty>Lancez une recherche : seuls les profils partagés apparaissent.</Empty>}
+
+              <div className="grid grid-2">
+                {candidats.map((c) => (
+                  <Card key={c.id} title={`${c.prenom} ${c.nom}`.trim() || "Candidat"} sub={`${c.ville || "Ville non précisée"} · ${c.categorie || "Catégorie non précisée"}`}>
+                    <div className="stack">
+                      <div className="row">
+                        {c.niveauEtudes && <Badge>{c.niveauEtudes}</Badge>}
+                        <Badge tone="low">{c.anneesExperience} an(s) d'expérience</Badge>
+                        {c.disponibilite && <Badge tone="ok">{c.disponibilite}</Badge>}
+                      </div>
+                      <p className="small" style={{ margin: 0 }}>
+                        {c.specialite || "Spécialité non renseignée"}
+                        {c.diplome ? ` · ${c.diplome}` : ""}
+                      </p>
+                      <div className="chips">
+                        {c.competences.slice(0, 8).map((comp) => (
+                          <span className="chip" key={comp}>{comp}</span>
+                        ))}
+                      </div>
+                      <div className="row">
+                        {c.email && <span className="small muted">{c.email}</span>}
+                        {c.telephone && <span className="small muted">{c.telephone}</span>}
+                        <span className="spacer" />
+                        <button className="btn" onClick={() => setContact({ candidat: c, texte: "" })}>
+                          Demander un contact
+                        </button>
+                      </div>
+                    </div>
+                  </Card>
+                ))}
+              </div>
+
+              {contact && (
+                <Card title={`Contacter ${contact.candidat.prenom} ${contact.candidat.nom}`} sub="Le candidat peut accepter ou refuser.">
+                  <div className="stack">
+                    <textarea
+                      className="input"
+                      rows={4}
+                      value={contact.texte}
+                      onChange={(e) => setContact({ ...contact, texte: e.target.value })}
+                      placeholder="Présentez le poste et votre entreprise."
+                    />
+                    <div className="row">
+                      <button
+                        className="btn primary"
+                        disabled={!contact.texte.trim()}
+                        onClick={async () => {
+                          try {
+                            await api.contacter(contact.candidat.id, contact.texte);
+                            setContact(null);
+                            setMessage("Demande de contact envoyée.");
+                          } catch (e) {
+                            setErreur(e instanceof ErreurApi ? e.message : "Envoi impossible.");
+                          }
+                        }}
+                      >
+                        Envoyer la demande
+                      </button>
+                      <button className="btn" onClick={() => setContact(null)}>Annuler</button>
+                    </div>
+                  </div>
+                </Card>
+              )}
+            </>
+          ) : null}
+        </div>
+      )}
+
+      {section === "candidatures" && (
+        <Card title="Candidatures reçues" sub="Faites avancer chaque candidature." flush>
+          {!verifie ? (
+            <Empty>Disponible après vérification de l'entreprise.</Empty>
+          ) : candidatures.length === 0 ? (
+            <Empty>Aucune candidature reçue.</Empty>
+          ) : (
+            <div className="table-wrap">
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>Candidat</th>
+                    <th>Offre</th>
+                    <th>Niveau</th>
+                    <th>Reçue le</th>
+                    <th>CV</th>
+                    <th>Statut</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {candidatures.map((c) => (
+                    <tr key={c.id}>
+                      <td className="strong">{c.candidat}</td>
+                      <td>{c.offre}</td>
+                      <td>{c.niveauEtudes || "—"}</td>
+                      <td>{new Date(c.creeLe).toLocaleDateString("fr-FR")}</td>
+                      <td>
+                        {c.cvDisponible ? (
+                          <a className="btn" href={`/api/candidat/cv?candidat=${c.candidatId}`} target="_blank" rel="noreferrer">Voir</a>
+                        ) : (
+                          <span className="muted small">Aucun</span>
+                        )}
+                      </td>
+                      <td>
+                        <select
+                          className="select"
+                          value={c.statut}
+                          onChange={async (e) => {
+                            const statut = e.target.value;
+                            await api.changerStatutCandidature(c.id, statut);
+                            setCandidatures((liste) => liste.map((x) => (x.id === c.id ? { ...x, statut } : x)));
+                          }}
+                        >
+                          {STATUTS_CANDIDATURE.map((s) => (
+                            <option key={s} value={s}>{LABELS_STATUT[s]}</option>
+                          ))}
+                        </select>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </Card>
+      )}
+
+      {section === "entreprise" && (
+        <Card title="Fiche de l'entreprise" sub="Ces informations servent à la vérification.">
+          <div className="form-2">
+            {(
+              [
+                ["nom", "Nom de l'entreprise *"],
+                ["secteur", "Secteur d'activité"],
+                ["ville", "Ville"],
+                ["adresse", "Adresse professionnelle"],
+                ["identifiantLegal", "Identifiant légal (ICE)"],
+                ["representant", "Représentant"],
+                ["telephone", "Téléphone professionnel"],
+                ["emailPro", "Email professionnel"],
+                ["siteWeb", "Site web"],
+                ["taille", "Effectif"],
+              ] as [string, string][]
+            ).map(([cle, label]) => (
+              <label className="field" key={cle}>
+                <span className="field-label">{label}</span>
+                <input
+                  className="input"
+                  value={fiche[cle] ?? ""}
+                  onChange={(e) => setFiche({ ...fiche, [cle]: e.target.value })}
+                />
+              </label>
+            ))}
+          </div>
+          <button className="btn primary" style={{ marginTop: 12 }} onClick={enregistrerFiche}>
+            Enregistrer la fiche
+          </button>
+        </Card>
+      )}
+
+    </div>
+  );
+}

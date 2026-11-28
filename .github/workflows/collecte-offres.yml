@@ -1,0 +1,44 @@
+name: Collecte des offres d'emploi
+
+# Rafraîchit public/data/offres_marche.json à partir des annonces publiques.
+# ReKrute : collecte automatique. Emploi.ma : bloqué (Cloudflare 403), les offres
+# déjà importées sont conservées.
+#
+# Installation : activer Actions sur le dépôt, puis (optionnel) autoriser le workflow
+# à pousser sur la branche (Settings → Actions → General → Workflow permissions).
+
+on:
+  schedule:
+    - cron: "0 */6 * * *" # toutes les 6 heures
+  workflow_dispatch:
+
+concurrency:
+  group: collecte-offres
+  cancel-in-progress: false
+
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Collecter et fusionner les offres
+        run: python3 pipeline/collecte_offres.py
+
+      - name: Enregistrer le résultat
+        run: |
+          if [ -z "$(git status --porcelain -- public/data/offres_marche.json data_raw/offres_store.json)" ]; then
+            echo "Aucun changement : aucune nouvelle annonce."
+            exit 0
+          fi
+          git config user.name "atnm-collecte"
+          git config user.email "collecte@atnm.local"
+          git add public/data/offres_marche.json data_raw/offres_store.json
+          git commit -m "Collecte automatique des offres ReKrute / Emploi.ma"
+          git push

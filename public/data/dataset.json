@@ -1,0 +1,4230 @@
+{
+ "meta": {
+  "titre": "Atlas des Talents du Nord du Maroc",
+  "sous_titre": "De la donnée statistique à la puissance des territoires",
+  "region": "Tanger-Tétouan-Al Hoceïma",
+  "perimetre": [
+   "Tanger-Assilah",
+   "Fahs-Anjra",
+   "M'diq-Fnideq",
+   "Tétouan",
+   "Chefchaouen",
+   "Larache",
+   "Al Hoceïma",
+   "Ouezzane"
+  ],
+  "version": "0.2.0-donnees-officielles",
+  "genere_le": "2026-11-26",
+  "annees": [
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "annee_reference": 2025,
+  "population_region": 4030222,
+  "avertissement": "Les indicateurs territoriaux proviennent exclusivement des fichiers publiés par le Haut-Commissariat au Plan (population légale RGPH 2024 ; taux d'activité, d'emploi et de chômage par province, 2017-2025) et du fond cartographique geoBoundaries (ODbL 1.0).",
+  "limites_principales": [
+   "Taux issus d'enquêtes : estimations assorties d'incertitude, cases non renseignées conservées telles quelles.",
+   "Population issue du RGPH 2024 : photographie au 1er septembre 2024, non une série annuelle."
+  ]
+ },
+ "sources": [
+  {
+   "id": "HCP-RGPH2024-POP",
+   "nom": "Population légale du Royaume — RGPH 2024",
+   "url": "https://www.hcp.ma/file/242341/",
+   "institution": "Haut-Commissariat au Plan",
+   "licence": "Usage public avec citation (HCP)",
+   "millesime": "RGPH 2024",
+   "granularite": "Région / province / commune",
+   "usage": "Population légale et ménages par province",
+   "limites": "Recensement au 1er septembre 2024 : photographie, non une série annuelle.",
+   "fichier_local": "data_raw/population_rgph2024.xlsx",
+   "octets": 166693,
+   "sha256": "7e9d3d402cc2fd0d9c4fc941c4f23c6a5e5ddcbefbba80b7540267f8e2728dca",
+   "telecharge_le": "2026-11-11"
+  },
+  {
+   "id": "HCP-TXCH",
+   "nom": "Taux de chômage selon les provinces/préfectures et le milieu",
+   "url": "https://data.gov.ma/data/dataset/a5f57c4c-f82c-4e0b-afc4-1e09f5de98a4/resource/8ee85745-bf8c-4f50-a094-04c6af0afe4a/download/i_imt_txch_02_data.xlsx",
+   "institution": "Haut-Commissariat au Plan (via data.gov.ma)",
+   "licence": "Open Data Commons ODbL 1.0",
+   "millesime": "2017-2025",
+   "granularite": "Province / préfecture, milieu de résidence",
+   "usage": "Taux de chômage annuel par province",
+   "limites": "Estimations d'enquête : intervalle de confiance non nul, cases vides signalées par « - ».",
+   "fichier_local": "data_raw/taux_chomage_province.xlsx",
+   "octets": 12828,
+   "sha256": "3e64e5242a4b738533547b765c21bca0f509ceaedd84d448961e1992577eefc0",
+   "telecharge_le": "2026-11-11"
+  },
+  {
+   "id": "HCP-TXACT",
+   "nom": "Taux d'activité selon les provinces/préfectures et le milieu",
+   "url": "https://data.gov.ma/data/dataset/454e0139-311c-41f8-becf-6ce398a3169e/resource/1f7a4d39-2545-4082-b36c-1a9e9a803791/download/i_imt_txact_02_data.xlsx",
+   "institution": "Haut-Commissariat au Plan (via data.gov.ma)",
+   "licence": "Open Data Commons ODbL 1.0",
+   "millesime": "2017-2025",
+   "granularite": "Province / préfecture, milieu de résidence",
+   "usage": "Taux d'activité annuel par province",
+   "limites": "Estimations d'enquête ; rupture de série possible sur certaines provinces.",
+   "fichier_local": "data_raw/taux_activite_province.xlsx",
+   "octets": 14689,
+   "sha256": "f10d74f10113ac9fbcdf2d9c02d80c2b02b100d477e5e74aaf43cfa7f3c19c1b",
+   "telecharge_le": "2026-11-11"
+  },
+  {
+   "id": "HCP-TXEMP",
+   "nom": "Taux d'emploi selon les provinces/préfectures et le milieu",
+   "url": "https://data.gov.ma/data/dataset/ed1fd781-455c-4560-99e4-6fc52efe1d86/resource/6b4f1e7a-2f4a-42a5-b8ec-14c378534f5d/download/i_imt_txemp_02_data.xlsx",
+   "institution": "Haut-Commissariat au Plan (via data.gov.ma)",
+   "licence": "Open Data Commons ODbL 1.0",
+   "millesime": "2017-2025",
+   "granularite": "Province / préfecture, milieu de résidence",
+   "usage": "Taux d'emploi annuel par province",
+   "limites": "Estimations d'enquête ; cohérence avec le taux de chômage à vérifier province par province.",
+   "fichier_local": "data_raw/taux_emploi_province.xlsx",
+   "octets": 14726,
+   "sha256": "dd0500f81a70a8490575af83d0c20d7b4d9b9edf16843132cd1b64cc62a413ed",
+   "telecharge_le": "2026-11-11"
+  },
+  {
+   "id": "GEO-BOUNDARIES",
+   "nom": "Limites administratives ADM2 — Maroc",
+   "url": "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/MAR/ADM2/geoBoundaries-MAR-ADM2_simplified.geojson",
+   "institution": "geoBoundaries (OpenStreetMap, Wambacher)",
+   "licence": "ODbL 1.0",
+   "millesime": "2023",
+   "granularite": "Province / préfecture",
+   "usage": "Fond cartographique des provinces",
+   "limites": "Géométries simplifiées ; ne vaut pas document officiel de délimitation.",
+   "fichier_local": "data_raw/mar-adm2.geojson",
+   "octets": 587169,
+   "sha256": "0486dad7e941c1f9ec494a1106a7789737ff4224b878fc2081a1e30b88164dff",
+   "telecharge_le": "2026-11-11"
+  }
+ ],
+ "annees": [
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "region": {
+  "series": {
+   "chomage": {
+    "2017": 8.45,
+    "2018": 7.68,
+    "2019": 8.77,
+    "2020": 10.62,
+    "2021": 11.01,
+    "2022": 10.28,
+    "2023": 10.42,
+    "2024": 10.65,
+    "2025": 9.64
+   },
+   "activite": {
+    "2017": 45.9,
+    "2018": 46.08,
+    "2019": 45.46,
+    "2020": 46.39,
+    "2021": 49.22,
+    "2022": 49.56,
+    "2023": 48.37,
+    "2024": 47.99,
+    "2025": 46.95
+   },
+   "emploi": {
+    "2017": 42.1,
+    "2018": 42.58,
+    "2019": 41.52,
+    "2020": 41.51,
+    "2021": 43.96,
+    "2022": 44.61,
+    "2023": 43.42,
+    "2024": 43.02,
+    "2025": 42.49
+   }
+  },
+  "dernier": {
+   "annee": 2025,
+   "taux_chomage": 9.64,
+   "taux_activite": 46.95,
+   "taux_emploi": 42.49
+  },
+  "evolution": {
+   "delta_chomage_pts": 1.19
+  },
+  "population": 4030222
+ },
+ "provinces": [
+  {
+   "code": "TNG",
+   "nom": "Tanger-Assilah",
+   "type": "Préfecture",
+   "pole": "Tanger Med · Tanger Automotive City · zones franches",
+   "population": 1494413,
+   "menages": 418844,
+   "part_population": 0.3708,
+   "series": {
+    "chomage": {
+     "2017": 8.4,
+     "2018": 7.4,
+     "2019": 8.9,
+     "2020": 11.0,
+     "2021": 12.9,
+     "2022": 12.4,
+     "2023": 10.5,
+     "2024": 12.1,
+     "2025": 10.9
+    },
+    "activite": {
+     "2017": 41.9,
+     "2018": 42.7,
+     "2019": 43.4,
+     "2020": 44.8,
+     "2021": 45.8,
+     "2022": 47.0,
+     "2023": 46.8,
+     "2024": 46.8,
+     "2025": 44.4
+    },
+    "emploi": {
+     "2017": 38.4,
+     "2018": 39.6,
+     "2019": 39.5,
+     "2020": 39.9,
+     "2021": 39.9,
+     "2022": 41.2,
+     "2023": 41.9,
+     "2024": 41.2,
+     "2025": 39.6
+    },
+    "chomage_urbain": {
+     "2017": 8.4,
+     "2018": 7.5,
+     "2019": 9.3,
+     "2020": 11.2,
+     "2021": 13.4,
+     "2022": 12.6,
+     "2023": 10.7,
+     "2024": 12.4,
+     "2025": 11.1
+    },
+    "chomage_rural": {
+     "2017": null,
+     "2018": null,
+     "2019": null,
+     "2020": null,
+     "2021": null,
+     "2022": null,
+     "2023": null,
+     "2024": null,
+     "2025": null
+    }
+   },
+   "dernier": {
+    "annee": 2025,
+    "taux_chomage": 10.9,
+    "taux_activite": 44.4,
+    "taux_emploi": 39.6
+   },
+   "evolution": {
+    "delta_chomage_pts": 2.5,
+    "delta_activite_pts": 2.5,
+    "delta_emploi_pts": 1.2
+   },
+   "ecart_urbain_rural": {
+    "urbain": 11.1,
+    "rural": null,
+    "ecart": null
+   },
+   "rang_chomage": 3
+  },
+  {
+   "code": "FAH",
+   "nom": "Fahs-Anjra",
+   "type": "Province",
+   "pole": "Plateforme portuaire et logistique Tanger Med",
+   "population": 100789,
+   "menages": 25160,
+   "part_population": 0.025,
+   "series": {
+    "chomage": {
+     "2017": null,
+     "2018": null,
+     "2019": null,
+     "2020": null,
+     "2021": null,
+     "2022": null,
+     "2023": null,
+     "2024": null,
+     "2025": null
+    },
+    "activite": {
+     "2017": 45.8,
+     "2018": 48.1,
+     "2019": 41.9,
+     "2020": 47.0,
+     "2021": 41.2,
+     "2022": 44.7,
+     "2023": 45.5,
+     "2024": 41.8,
+     "2025": 38.2
+    },
+    "emploi": {
+     "2017": 43.4,
+     "2018": 44.4,
+     "2019": 41.4,
+     "2020": 43.1,
+     "2021": 38.6,
+     "2022": 40.9,
+     "2023": 41.0,
+     "2024": 38.5,
+     "2025": 33.4
+    },
+    "chomage_urbain": {
+     "2017": null,
+     "2018": null,
+     "2019": null,
+     "2020": null,
+     "2021": null,
+     "2022": null,
+     "2023": null,
+     "2024": null,
+     "2025": null
+    },
+    "chomage_rural": {
+     "2017": null,
+     "2018": null,
+     "2019": null,
+     "2020": null,
+     "2021": null,
+     "2022": null,
+     "2023": null,
+     "2024": null,
+     "2025": null
+    }
+   },
+   "dernier": {
+    "annee": 2025,
+    "taux_chomage": null,
+    "taux_activite": 38.2,
+    "taux_emploi": 33.4
+   },
+   "evolution": {
+    "delta_chomage_pts": null,
+    "delta_activite_pts": -7.6,
+    "delta_emploi_pts": -10.0
+   },
+   "ecart_urbain_rural": {
+    "urbain": null,
+    "rural": null,
+    "ecart": null
+   }
+  },
+  {
+   "code": "MDF",
+   "nom": "M'diq-Fnideq",
+   "type": "Préfecture",
+   "pole": "Tourisme, restauration, services",
+   "population": 254064,
+   "menages": 67797,
+   "part_population": 0.063,
+   "series": {
+    "chomage": {
+     "2017": 10.1,
+     "2018": 11.3,
+     "2019": 13.1,
+     "2020": 18.8,
+     "2021": 19.7,
+     "2022": 14.9,
+     "2023": 18.4,
+     "2024": 18.0,
+     "2025": 15.3
+    },
+    "activite": {
+     "2017": 46.9,
+     "2018": 47.1,
+     "2019": 48.1,
+     "2020": 47.4,
+     "2021": 48.3,
+     "2022": 46.3,
+     "2023": 45.4,
+     "2024": 44.5,
+     "2025": 45.3
+    },
+    "emploi": {
+     "2017": 42.2,
+     "2018": 41.8,
+     "2019": 41.8,
+     "2020": 38.5,
+     "2021": 38.8,
+     "2022": 39.4,
+     "2023": 37.0,
+     "2024": 36.5,
+     "2025": 38.4
+    },
+    "chomage_urbain": {
+     "2017": 10.2,
+     "2018": 11.4,
+     "2019": 12.8,
+     "2020": 19.0,
+     "2021": 20.7,
+     "2022": 15.4,
+     "2023": 18.8,
+     "2024": 18.1,
+     "2025": 15.6
+    },
+    "chomage_rural": {
+     "2017": null,
+     "2018": null,
+     "2019": null,
+     "2020": null,
+     "2021": null,
+     "2022": null,
+     "2023": null,
+     "2024": null,
+     "2025": null
+    }
+   },
+   "dernier": {
+    "annee": 2025,
+    "taux_chomage": 15.3,
+    "taux_activite": 45.3,
+    "taux_emploi": 38.4
+   },
+   "evolution": {
+    "delta_chomage_pts": 5.2,
+    "delta_activite_pts": -1.6,
+    "delta_emploi_pts": -3.8
+   },
+   "ecart_urbain_rural": {
+    "urbain": 15.6,
+    "rural": null,
+    "ecart": null
+   },
+   "rang_chomage": 1
+  },
+  {
+   "code": "TET",
+   "nom": "Tétouan",
+   "type": "Province",
+   "pole": "Textile, agroalimentaire, enseignement supérieur",
+   "population": 611928,
+   "menages": 157384,
+   "part_population": 0.1518,
+   "series": {
+    "chomage": {
+     "2017": 11.4,
+     "2018": 11.1,
+     "2019": 11.7,
+     "2020": 13.2,
+     "2021": 11.7,
+     "2022": 11.1,
+     "2023": 12.8,
+     "2024": 12.0,
+     "2025": 11.2
+    },
+    "activite": {
+     "2017": 47.3,
+     "2018": 46.8,
+     "2019": 47.2,
+     "2020": 48.0,
+     "2021": 49.7,
+     "2022": 49.3,
+     "2023": 47.0,
+     "2024": 46.7,
+     "2025": 46.9
+    },
+    "emploi": {
+     "2017": 41.9,
+     "2018": 41.6,
+     "2019": 41.6,
+     "2020": 41.7,
+     "2021": 43.9,
+     "2022": 43.9,
+     "2023": 41.0,
+     "2024": 41.1,
+     "2025": 41.7
+    },
+    "chomage_urbain": {
+     "2017": 15.1,
+     "2018": 14.4,
+     "2019": 15.3,
+     "2020": 16.5,
+     "2021": 15.6,
+     "2022": 14.3,
+     "2023": 16.5,
+     "2024": 15.5,
+     "2025": 14.5
+    },
+    "chomage_rural": {
+     "2017": null,
+     "2018": null,
+     "2019": null,
+     "2020": null,
+     "2021": null,
+     "2022": null,
+     "2023": null,
+     "2024": null,
+     "2025": null
+    }
+   },
+   "dernier": {
+    "annee": 2025,
+    "taux_chomage": 11.2,
+    "taux_activite": 46.9,
+    "taux_emploi": 41.7
+   },
+   "evolution": {
+    "delta_chomage_pts": -0.2,
+    "delta_activite_pts": -0.4,
+    "delta_emploi_pts": -0.2
+   },
+   "ecart_urbain_rural": {
+    "urbain": 14.5,
+    "rural": null,
+    "ecart": null
+   },
+   "rang_chomage": 2
+  },
+  {
+   "code": "CHE",
+   "nom": "Chefchaouen",
+   "type": "Province",
+   "pole": "Agroalimentaire, tourisme rural, artisanat",
+   "population": 412713,
+   "menages": 90956,
+   "part_population": 0.1024,
+   "series": {
+    "chomage": {
+     "2017": 3.9,
+     "2018": 3.8,
+     "2019": 4.7,
+     "2020": 5.5,
+     "2021": 4.6,
+     "2022": 5.0,
+     "2023": 6.0,
+     "2024": 6.0,
+     "2025": 4.6
+    },
+    "activite": {
+     "2017": 55.0,
+     "2018": 54.6,
+     "2019": 52.1,
+     "2020": 49.1,
+     "2021": 58.7,
+     "2022": 60.2,
+     "2023": 58.7,
+     "2024": 60.1,
+     "2025": 58.8
+    },
+    "emploi": {
+     "2017": 52.8,
+     "2018": 52.6,
+     "2019": 49.6,
+     "2020": 46.4,
+     "2021": 56.0,
+     "2022": 57.2,
+     "2023": 55.2,
+     "2024": 56.5,
+     "2025": 56.1
+    },
+    "chomage_urbain": {
+     "2017": null,
+     "2018": 13.8,
+     "2019": 14.8,
+     "2020": 18.0,
+     "2021": 21.5,
+     "2022": 25.6,
+     "2023": 27.9,
+     "2024": 29.0,
+     "2025": 19.4
+    },
+    "chomage_rural": {
+     "2017": 2.8,
+     "2018": null,
+     "2019": 3.2,
+     "2020": 3.2,
+     "2021": 2.5,
+     "2022": 2.2,
+     "2023": 2.8,
+     "2024": 2.8,
+     "2025": 2.3
+    }
+   },
+   "dernier": {
+    "annee": 2025,
+    "taux_chomage": 4.6,
+    "taux_activite": 58.8,
+    "taux_emploi": 56.1
+   },
+   "evolution": {
+    "delta_chomage_pts": 0.7,
+    "delta_activite_pts": 3.8,
+    "delta_emploi_pts": 3.3
+   },
+   "ecart_urbain_rural": {
+    "urbain": 19.4,
+    "rural": 2.3,
+    "ecart": 17.1
+   },
+   "rang_chomage": 7
+  },
+  {
+   "code": "LAR",
+   "nom": "Larache",
+   "type": "Province",
+   "pole": "Agroalimentaire, agriculture, pêche",
+   "population": 510211,
+   "menages": 124642,
+   "part_population": 0.1266,
+   "series": {
+    "chomage": {
+     "2017": 9.1,
+     "2018": 6.5,
+     "2019": 6.5,
+     "2020": 9.2,
+     "2021": 9.2,
+     "2022": 9.6,
+     "2023": 10.1,
+     "2024": 9.1,
+     "2025": 8.7
+    },
+    "activite": {
+     "2017": 42.8,
+     "2018": 43.4,
+     "2019": 42.5,
+     "2020": 46.8,
+     "2021": 49.1,
+     "2022": 47.5,
+     "2023": 46.1,
+     "2024": 45.5,
+     "2025": 46.1
+    },
+    "emploi": {
+     "2017": 38.9,
+     "2018": 40.5,
+     "2019": 39.7,
+     "2020": 42.5,
+     "2021": 44.6,
+     "2022": 42.9,
+     "2023": 41.5,
+     "2024": 41.4,
+     "2025": 42.1
+    },
+    "chomage_urbain": {
+     "2017": 12.5,
+     "2018": 10.2,
+     "2019": 10.2,
+     "2020": 14.0,
+     "2021": 15.0,
+     "2022": 13.7,
+     "2023": 14.4,
+     "2024": 11.7,
+     "2025": 12.4
+    },
+    "chomage_rural": {
+     "2017": 5.2,
+     "2018": null,
+     "2019": null,
+     "2020": 4.0,
+     "2021": null,
+     "2022": 4.7,
+     "2023": 4.8,
+     "2024": 6.1,
+     "2025": 4.4
+    }
+   },
+   "dernier": {
+    "annee": 2025,
+    "taux_chomage": 8.7,
+    "taux_activite": 46.1,
+    "taux_emploi": 42.1
+   },
+   "evolution": {
+    "delta_chomage_pts": -0.4,
+    "delta_activite_pts": 3.3,
+    "delta_emploi_pts": 3.2
+   },
+   "ecart_urbain_rural": {
+    "urbain": 12.4,
+    "rural": 4.4,
+    "ecart": 8.0
+   },
+   "rang_chomage": 4
+  },
+  {
+   "code": "HOC",
+   "nom": "Al Hoceïma",
+   "type": "Province",
+   "pole": "Pêche, agroalimentaire, énergies marines",
+   "population": 371527,
+   "menages": 89181,
+   "part_population": 0.0922,
+   "series": {
+    "chomage": {
+     "2017": 7.8,
+     "2018": 7.0,
+     "2019": 8.4,
+     "2020": 11.4,
+     "2021": 10.0,
+     "2022": 8.5,
+     "2023": 10.2,
+     "2024": 8.0,
+     "2025": 6.7
+    },
+    "activite": {
+     "2017": 52.4,
+     "2018": 52.3,
+     "2019": 48.2,
+     "2020": 45.4,
+     "2021": 50.5,
+     "2022": 52.5,
+     "2023": 49.9,
+     "2024": 49.1,
+     "2025": 48.1
+    },
+    "emploi": {
+     "2017": 48.3,
+     "2018": 48.6,
+     "2019": 44.1,
+     "2020": 40.2,
+     "2021": 45.4,
+     "2022": 48.1,
+     "2023": 44.8,
+     "2024": 45.2,
+     "2025": 44.8
+    },
+    "chomage_urbain": {
+     "2017": 15.6,
+     "2018": 14.3,
+     "2019": 15.7,
+     "2020": 17.0,
+     "2021": 21.0,
+     "2022": 19.4,
+     "2023": 21.8,
+     "2024": 16.8,
+     "2025": 14.5
+    },
+    "chomage_rural": {
+     "2017": 4.6,
+     "2018": 4.0,
+     "2019": 4.9,
+     "2020": 7.7,
+     "2021": 4.8,
+     "2022": 3.7,
+     "2023": 5.0,
+     "2024": 3.9,
+     "2025": null
+    }
+   },
+   "dernier": {
+    "annee": 2025,
+    "taux_chomage": 6.7,
+    "taux_activite": 48.1,
+    "taux_emploi": 44.8
+   },
+   "evolution": {
+    "delta_chomage_pts": -1.1,
+    "delta_activite_pts": -4.3,
+    "delta_emploi_pts": -3.5
+   },
+   "ecart_urbain_rural": {
+    "urbain": 14.5,
+    "rural": null,
+    "ecart": null
+   },
+   "rang_chomage": 6
+  },
+  {
+   "code": "OUZ",
+   "nom": "Ouezzane",
+   "type": "Province",
+   "pole": "Olivier, agroalimentaire, artisanat",
+   "population": 274577,
+   "menages": 74896,
+   "part_population": 0.0681,
+   "series": {
+    "chomage": {
+     "2017": 7.2,
+     "2018": 7.2,
+     "2019": 8.4,
+     "2020": 4.5,
+     "2021": 5.5,
+     "2022": 4.3,
+     "2023": 4.9,
+     "2024": 6.4,
+     "2025": 7.4
+    },
+    "activite": {
+     "2017": 47.0,
+     "2018": 44.9,
+     "2019": 43.5,
+     "2020": 46.8,
+     "2021": 54.8,
+     "2022": 52.7,
+     "2023": 50.4,
+     "2024": 47.8,
+     "2025": 47.9
+    },
+    "emploi": {
+     "2017": 43.6,
+     "2018": 41.7,
+     "2019": 39.8,
+     "2020": 44.7,
+     "2021": 51.7,
+     "2022": 50.4,
+     "2023": 47.9,
+     "2024": 44.7,
+     "2025": 44.3
+    },
+    "chomage_urbain": {
+     "2017": 18.8,
+     "2018": null,
+     "2019": 18.5,
+     "2020": null,
+     "2021": 14.7,
+     "2022": 11.8,
+     "2023": null,
+     "2024": 14.8,
+     "2025": 18.4
+    },
+    "chomage_rural": {
+     "2017": null,
+     "2018": 4.4,
+     "2019": 5.1,
+     "2020": null,
+     "2021": null,
+     "2022": null,
+     "2023": null,
+     "2024": null,
+     "2025": null
+    }
+   },
+   "dernier": {
+    "annee": 2025,
+    "taux_chomage": 7.4,
+    "taux_activite": 47.9,
+    "taux_emploi": 44.3
+   },
+   "evolution": {
+    "delta_chomage_pts": 0.2,
+    "delta_activite_pts": 0.9,
+    "delta_emploi_pts": 0.7
+   },
+   "ecart_urbain_rural": {
+    "urbain": 18.4,
+    "rural": null,
+    "ecart": null
+   },
+   "rang_chomage": 5
+  }
+ ],
+ "previsions": [
+  {
+   "code": "TNG",
+   "nom": "Tanger-Assilah",
+   "indicateur": "chomage",
+   "historique": [
+    {
+     "annee": 2017,
+     "valeur": 8.4
+    },
+    {
+     "annee": 2018,
+     "valeur": 7.4
+    },
+    {
+     "annee": 2019,
+     "valeur": 8.9
+    },
+    {
+     "annee": 2020,
+     "valeur": 11.0
+    },
+    {
+     "annee": 2021,
+     "valeur": 12.9
+    },
+    {
+     "annee": 2022,
+     "valeur": 12.4
+    },
+    {
+     "annee": 2023,
+     "valeur": 10.5
+    },
+    {
+     "annee": 2024,
+     "valeur": 12.1
+    },
+    {
+     "annee": 2025,
+     "valeur": 10.9
+    }
+   ],
+   "prevision": [
+    {
+     "annee": 2026,
+     "yhat": 12.89,
+     "lo": 8.59,
+     "hi": 17.19
+    },
+    {
+     "annee": 2027,
+     "yhat": 13.37,
+     "lo": 8.82,
+     "hi": 17.92
+    },
+    {
+     "annee": 2028,
+     "yhat": 13.85,
+     "lo": 9.02,
+     "hi": 18.68
+    }
+   ],
+   "metriques": {
+    "mae": 1.98,
+    "rmse": 2.2,
+    "mape": 17.7,
+    "mae_naif": 1.0,
+    "gain_vs_naif": -97.7
+   },
+   "tendance_annuelle": 0.48,
+   "fiabilite": "moyenne",
+   "n_observations": 9,
+   "indicateur_label": "Taux de chômage"
+  },
+  {
+   "code": "TNG",
+   "nom": "Tanger-Assilah",
+   "indicateur": "emploi",
+   "historique": [
+    {
+     "annee": 2017,
+     "valeur": 38.4
+    },
+    {
+     "annee": 2018,
+     "valeur": 39.6
+    },
+    {
+     "annee": 2019,
+     "valeur": 39.5
+    },
+    {
+     "annee": 2020,
+     "valeur": 39.9
+    },
+    {
+     "annee": 2021,
+     "valeur": 39.9
+    },
+    {
+     "annee": 2022,
+     "valeur": 41.2
+    },
+    {
+     "annee": 2023,
+     "valeur": 41.9
+    },
+    {
+     "annee": 2024,
+     "valeur": 41.2
+    },
+    {
+     "annee": 2025,
+     "valeur": 39.6
+    }
+   ],
+   "prevision": [
+    {
+     "annee": 2026,
+     "yhat": 41.44,
+     "lo": 38.89,
+     "hi": 44.0
+    },
+    {
+     "annee": 2027,
+     "yhat": 41.7,
+     "lo": 39.0,
+     "hi": 44.41
+    },
+    {
+     "annee": 2028,
+     "yhat": 41.97,
+     "lo": 39.09,
+     "hi": 44.84
+    }
+   ],
+   "metriques": {
+    "mae": 1.92,
+    "rmse": 2.19,
+    "mape": 4.8,
+    "mae_naif": 1.5,
+    "gain_vs_naif": -28.2
+   },
+   "tendance_annuelle": 0.26,
+   "fiabilite": "élevée",
+   "n_observations": 9,
+   "indicateur_label": "Taux d'emploi"
+  },
+  {
+   "code": "FAH",
+   "nom": "Fahs-Anjra",
+   "indicateur": "emploi",
+   "historique": [
+    {
+     "annee": 2017,
+     "valeur": 43.4
+    },
+    {
+     "annee": 2018,
+     "valeur": 44.4
+    },
+    {
+     "annee": 2019,
+     "valeur": 41.4
+    },
+    {
+     "annee": 2020,
+     "valeur": 43.1
+    },
+    {
+     "annee": 2021,
+     "valeur": 38.6
+    },
+    {
+     "annee": 2022,
+     "valeur": 40.9
+    },
+    {
+     "annee": 2023,
+     "valeur": 41.0
+    },
+    {
+     "annee": 2024,
+     "valeur": 38.5
+    },
+    {
+     "annee": 2025,
+     "valeur": 33.4
+    }
+   ],
+   "prevision": [
+    {
+     "annee": 2026,
+     "yhat": 35.46,
+     "lo": 29.61,
+     "hi": 41.32
+    },
+    {
+     "annee": 2027,
+     "yhat": 34.45,
+     "lo": 28.26,
+     "hi": 40.65
+    },
+    {
+     "annee": 2028,
+     "yhat": 33.44,
+     "lo": 26.86,
+     "hi": 40.02
+    }
+   ],
+   "metriques": {
+    "mae": 3.15,
+    "rmse": 3.87,
+    "mape": 9.2,
+    "mae_naif": 5.05,
+    "gain_vs_naif": 37.7
+   },
+   "tendance_annuelle": -1.01,
+   "fiabilite": "élevée",
+   "n_observations": 9,
+   "indicateur_label": "Taux d'emploi"
+  },
+  {
+   "code": "MDF",
+   "nom": "M'diq-Fnideq",
+   "indicateur": "chomage",
+   "historique": [
+    {
+     "annee": 2017,
+     "valeur": 10.1
+    },
+    {
+     "annee": 2018,
+     "valeur": 11.3
+    },
+    {
+     "annee": 2019,
+     "valeur": 13.1
+    },
+    {
+     "annee": 2020,
+     "valeur": 18.8
+    },
+    {
+     "annee": 2021,
+     "valeur": 19.7
+    },
+    {
+     "annee": 2022,
+     "valeur": 14.9
+    },
+    {
+     "annee": 2023,
+     "valeur": 18.4
+    },
+    {
+     "annee": 2024,
+     "valeur": 18.0
+    },
+    {
+     "annee": 2025,
+     "valeur": 15.3
+    }
+   ],
+   "prevision": [
+    {
+     "annee": 2026,
+     "yhat": 19.48,
+     "lo": 11.05,
+     "hi": 27.9
+    },
+    {
+     "annee": 2027,
+     "yhat": 20.27,
+     "lo": 11.36,
+     "hi": 29.19
+    },
+    {
+     "annee": 2028,
+     "yhat": 21.06,
+     "lo": 11.6,
+     "hi": 30.53
+    }
+   ],
+   "metriques": {
+    "mae": 4.76,
+    "rmse": 5.17,
+    "mape": 29.8,
+    "mae_naif": 1.75,
+    "gain_vs_naif": -171.7
+   },
+   "tendance_annuelle": 0.79,
+   "fiabilite": "faible",
+   "n_observations": 9,
+   "indicateur_label": "Taux de chômage"
+  },
+  {
+   "code": "MDF",
+   "nom": "M'diq-Fnideq",
+   "indicateur": "emploi",
+   "historique": [
+    {
+     "annee": 2017,
+     "valeur": 42.2
+    },
+    {
+     "annee": 2018,
+     "valeur": 41.8
+    },
+    {
+     "annee": 2019,
+     "valeur": 41.8
+    },
+    {
+     "annee": 2020,
+     "valeur": 38.5
+    },
+    {
+     "annee": 2021,
+     "valeur": 38.8
+    },
+    {
+     "annee": 2022,
+     "valeur": 39.4
+    },
+    {
+     "annee": 2023,
+     "valeur": 37.0
+    },
+    {
+     "annee": 2024,
+     "valeur": 36.5
+    },
+    {
+     "annee": 2025,
+     "valeur": 38.4
+    }
+   ],
+   "prevision": [
+    {
+     "annee": 2026,
+     "yhat": 36.06,
+     "lo": 32.7,
+     "hi": 39.42
+    },
+    {
+     "annee": 2027,
+     "yhat": 35.4,
+     "lo": 31.84,
+     "hi": 38.96
+    },
+    {
+     "annee": 2028,
+     "yhat": 34.73,
+     "lo": 30.96,
+     "hi": 38.51
+    }
+   ],
+   "metriques": {
+    "mae": 1.37,
+    "rmse": 1.87,
+    "mape": 3.6,
+    "mae_naif": 0.95,
+    "gain_vs_naif": -44.0
+   },
+   "tendance_annuelle": -0.66,
+   "fiabilite": "élevée",
+   "n_observations": 9,
+   "indicateur_label": "Taux d'emploi"
+  },
+  {
+   "code": "TET",
+   "nom": "Tétouan",
+   "indicateur": "chomage",
+   "historique": [
+    {
+     "annee": 2017,
+     "valeur": 11.4
+    },
+    {
+     "annee": 2018,
+     "valeur": 11.1
+    },
+    {
+     "annee": 2019,
+     "valeur": 11.7
+    },
+    {
+     "annee": 2020,
+     "valeur": 13.2
+    },
+    {
+     "annee": 2021,
+     "valeur": 11.7
+    },
+    {
+     "annee": 2022,
+     "valeur": 11.1
+    },
+    {
+     "annee": 2023,
+     "valeur": 12.8
+    },
+    {
+     "annee": 2024,
+     "valeur": 12.0
+    },
+    {
+     "annee": 2025,
+     "valeur": 11.2
+    }
+   ],
+   "prevision": [
+    {
+     "annee": 2026,
+     "yhat": 11.97,
+     "lo": 9.64,
+     "hi": 14.29
+    },
+    {
+     "annee": 2027,
+     "yhat": 12.0,
+     "lo": 9.54,
+     "hi": 14.46
+    },
+    {
+     "annee": 2028,
+     "yhat": 12.03,
+     "lo": 9.42,
+     "hi": 14.65
+    }
+   ],
+   "metriques": {
+    "mae": 0.93,
+    "rmse": 1.05,
+    "mape": 8.2,
+    "mae_naif": 1.2,
+    "gain_vs_naif": 22.3
+   },
+   "tendance_annuelle": 0.03,
+   "fiabilite": "élevée",
+   "n_observations": 9,
+   "indicateur_label": "Taux de chômage"
+  },
+  {
+   "code": "TET",
+   "nom": "Tétouan",
+   "indicateur": "emploi",
+   "historique": [
+    {
+     "annee": 2017,
+     "valeur": 41.9
+    },
+    {
+     "annee": 2018,
+     "valeur": 41.6
+    },
+    {
+     "annee": 2019,
+     "valeur": 41.6
+    },
+    {
+     "annee": 2020,
+     "valeur": 41.7
+    },
+    {
+     "annee": 2021,
+     "valeur": 43.9
+    },
+    {
+     "annee": 2022,
+     "valeur": 43.9
+    },
+    {
+     "annee": 2023,
+     "valeur": 41.0
+    },
+    {
+     "annee": 2024,
+     "valeur": 41.1
+    },
+    {
+     "annee": 2025,
+     "valeur": 41.7
+    }
+   ],
+   "prevision": [
+    {
+     "annee": 2026,
+     "yhat": 41.94,
+     "lo": 38.54,
+     "hi": 45.33
+    },
+    {
+     "annee": 2027,
+     "yhat": 41.91,
+     "lo": 38.32,
+     "hi": 45.51
+    },
+    {
+     "annee": 2028,
+     "yhat": 41.89,
+     "lo": 38.08,
+     "hi": 45.71
+    }
+   ],
+   "metriques": {
+    "mae": 1.5,
+    "rmse": 1.52,
+    "mape": 3.6,
+    "mae_naif": 0.4,
+    "gain_vs_naif": -275.9
+   },
+   "tendance_annuelle": -0.02,
+   "fiabilite": "élevée",
+   "n_observations": 9,
+   "indicateur_label": "Taux d'emploi"
+  },
+  {
+   "code": "CHE",
+   "nom": "Chefchaouen",
+   "indicateur": "chomage",
+   "historique": [
+    {
+     "annee": 2017,
+     "valeur": 3.9
+    },
+    {
+     "annee": 2018,
+     "valeur": 3.8
+    },
+    {
+     "annee": 2019,
+     "valeur": 4.7
+    },
+    {
+     "annee": 2020,
+     "valeur": 5.5
+    },
+    {
+     "annee": 2021,
+     "valeur": 4.6
+    },
+    {
+     "annee": 2022,
+     "valeur": 5.0
+    },
+    {
+     "annee": 2023,
+     "valeur": 6.0
+    },
+    {
+     "annee": 2024,
+     "valeur": 6.0
+    },
+    {
+     "annee": 2025,
+     "valeur": 4.6
+    }
+   ],
+   "prevision": [
+    {
+     "annee": 2026,
+     "yhat": 5.86,
+     "lo": 3.94,
+     "hi": 7.77
+    },
+    {
+     "annee": 2027,
+     "yhat": 6.05,
+     "lo": 4.02,
+     "hi": 8.08
+    },
+    {
+     "annee": 2028,
+     "yhat": 6.24,
+     "lo": 4.09,
+     "hi": 8.39
+    }
+   ],
+   "metriques": {
+    "mae": 0.87,
+    "rmse": 1.22,
+    "mape": 18.8,
+    "mae_naif": 0.7,
+    "gain_vs_naif": -24.0
+   },
+   "tendance_annuelle": 0.19,
+   "fiabilite": "moyenne",
+   "n_observations": 9,
+   "indicateur_label": "Taux de chômage"
+  },
+  {
+   "code": "CHE",
+   "nom": "Chefchaouen",
+   "indicateur": "emploi",
+   "historique": [
+    {
+     "annee": 2017,
+     "valeur": 52.8
+    },
+    {
+     "annee": 2018,
+     "valeur": 52.6
+    },
+    {
+     "annee": 2019,
+     "valeur": 49.6
+    },
+    {
+     "annee": 2020,
+     "valeur": 46.4
+    },
+    {
+     "annee": 2021,
+     "valeur": 56.0
+    },
+    {
+     "annee": 2022,
+     "valeur": 57.2
+    },
+    {
+     "annee": 2023,
+     "valeur": 55.2
+    },
+    {
+     "annee": 2024,
+     "valeur": 56.5
+    },
+    {
+     "annee": 2025,
+     "valeur": 56.1
+    }
+   ],
+   "prevision": [
+    {
+     "annee": 2026,
+     "yhat": 57.51,
+     "lo": 48.37,
+     "hi": 66.65
+    },
+    {
+     "annee": 2027,
+     "yhat": 58.29,
+     "lo": 48.61,
+     "hi": 67.97
+    },
+    {
+     "annee": 2028,
+     "yhat": 59.07,
+     "lo": 48.8,
+     "hi": 69.34
+    }
+   ],
+   "metriques": {
+    "mae": 0.61,
+    "rmse": 0.64,
+    "mape": 1.1,
+    "mae_naif": 1.1,
+    "gain_vs_naif": 44.8
+   },
+   "tendance_annuelle": 0.78,
+   "fiabilite": "élevée",
+   "n_observations": 9,
+   "indicateur_label": "Taux d'emploi"
+  },
+  {
+   "code": "LAR",
+   "nom": "Larache",
+   "indicateur": "chomage",
+   "historique": [
+    {
+     "annee": 2017,
+     "valeur": 9.1
+    },
+    {
+     "annee": 2018,
+     "valeur": 6.5
+    },
+    {
+     "annee": 2019,
+     "valeur": 6.5
+    },
+    {
+     "annee": 2020,
+     "valeur": 9.2
+    },
+    {
+     "annee": 2021,
+     "valeur": 9.2
+    },
+    {
+     "annee": 2022,
+     "valeur": 9.6
+    },
+    {
+     "annee": 2023,
+     "valeur": 10.1
+    },
+    {
+     "annee": 2024,
+     "valeur": 9.1
+    },
+    {
+     "annee": 2025,
+     "valeur": 8.7
+    }
+   ],
+   "prevision": [
+    {
+     "annee": 2026,
+     "yhat": 9.82,
+     "lo": 6.32,
+     "hi": 13.32
+    },
+    {
+     "annee": 2027,
+     "yhat": 10.05,
+     "lo": 6.34,
+     "hi": 13.75
+    },
+    {
+     "annee": 2028,
+     "yhat": 10.28,
+     "lo": 6.34,
+     "hi": 14.21
+    }
+   ],
+   "metriques": {
+    "mae": 1.61,
+    "rmse": 1.66,
+    "mape": 18.2,
+    "mae_naif": 1.2,
+    "gain_vs_naif": -34.4
+   },
+   "tendance_annuelle": 0.23,
+   "fiabilite": "moyenne",
+   "n_observations": 9,
+   "indicateur_label": "Taux de chômage"
+  },
+  {
+   "code": "LAR",
+   "nom": "Larache",
+   "indicateur": "emploi",
+   "historique": [
+    {
+     "annee": 2017,
+     "valeur": 38.9
+    },
+    {
+     "annee": 2018,
+     "valeur": 40.5
+    },
+    {
+     "annee": 2019,
+     "valeur": 39.7
+    },
+    {
+     "annee": 2020,
+     "valeur": 42.5
+    },
+    {
+     "annee": 2021,
+     "valeur": 44.6
+    },
+    {
+     "annee": 2022,
+     "valeur": 42.9
+    },
+    {
+     "annee": 2023,
+     "valeur": 41.5
+    },
+    {
+     "annee": 2024,
+     "valeur": 41.4
+    },
+    {
+     "annee": 2025,
+     "valeur": 42.1
+    }
+   ],
+   "prevision": [
+    {
+     "annee": 2026,
+     "yhat": 43.19,
+     "lo": 38.57,
+     "hi": 47.81
+    },
+    {
+     "annee": 2027,
+     "yhat": 43.52,
+     "lo": 38.63,
+     "hi": 48.41
+    },
+    {
+     "annee": 2028,
+     "yhat": 43.84,
+     "lo": 38.65,
+     "hi": 49.03
+    }
+   ],
+   "metriques": {
+    "mae": 2.58,
+    "rmse": 2.58,
+    "mape": 6.2,
+    "mae_naif": 0.35,
+    "gain_vs_naif": -636.2
+   },
+   "tendance_annuelle": 0.32,
+   "fiabilite": "élevée",
+   "n_observations": 9,
+   "indicateur_label": "Taux d'emploi"
+  },
+  {
+   "code": "HOC",
+   "nom": "Al Hoceïma",
+   "indicateur": "chomage",
+   "historique": [
+    {
+     "annee": 2017,
+     "valeur": 7.8
+    },
+    {
+     "annee": 2018,
+     "valeur": 7.0
+    },
+    {
+     "annee": 2019,
+     "valeur": 8.4
+    },
+    {
+     "annee": 2020,
+     "valeur": 11.4
+    },
+    {
+     "annee": 2021,
+     "valeur": 10.0
+    },
+    {
+     "annee": 2022,
+     "valeur": 8.5
+    },
+    {
+     "annee": 2023,
+     "valeur": 10.2
+    },
+    {
+     "annee": 2024,
+     "valeur": 8.0
+    },
+    {
+     "annee": 2025,
+     "valeur": 6.7
+    }
+   ],
+   "prevision": [
+    {
+     "annee": 2026,
+     "yhat": 8.61,
+     "lo": 3.74,
+     "hi": 13.48
+    },
+    {
+     "annee": 2027,
+     "yhat": 8.6,
+     "lo": 3.44,
+     "hi": 13.75
+    },
+    {
+     "annee": 2028,
+     "yhat": 8.59,
+     "lo": 3.11,
+     "hi": 14.06
+    }
+   ],
+   "metriques": {
+    "mae": 3.59,
+    "rmse": 3.69,
+    "mape": 50.3,
+    "mae_naif": 2.85,
+    "gain_vs_naif": -25.9
+   },
+   "tendance_annuelle": -0.01,
+   "fiabilite": "faible",
+   "n_observations": 9,
+   "indicateur_label": "Taux de chômage"
+  },
+  {
+   "code": "HOC",
+   "nom": "Al Hoceïma",
+   "indicateur": "emploi",
+   "historique": [
+    {
+     "annee": 2017,
+     "valeur": 48.3
+    },
+    {
+     "annee": 2018,
+     "valeur": 48.6
+    },
+    {
+     "annee": 2019,
+     "valeur": 44.1
+    },
+    {
+     "annee": 2020,
+     "valeur": 40.2
+    },
+    {
+     "annee": 2021,
+     "valeur": 45.4
+    },
+    {
+     "annee": 2022,
+     "valeur": 48.1
+    },
+    {
+     "annee": 2023,
+     "valeur": 44.8
+    },
+    {
+     "annee": 2024,
+     "valeur": 45.2
+    },
+    {
+     "annee": 2025,
+     "valeur": 44.8
+    }
+   ],
+   "prevision": [
+    {
+     "annee": 2026,
+     "yhat": 44.26,
+     "lo": 36.34,
+     "hi": 52.18
+    },
+    {
+     "annee": 2027,
+     "yhat": 44.01,
+     "lo": 35.63,
+     "hi": 52.39
+    },
+    {
+     "annee": 2028,
+     "yhat": 43.76,
+     "lo": 34.86,
+     "hi": 52.66
+    }
+   ],
+   "metriques": {
+    "mae": 1.0,
+    "rmse": 1.0,
+    "mape": 2.2,
+    "mae_naif": 0.2,
+    "gain_vs_naif": -398.2
+   },
+   "tendance_annuelle": -0.25,
+   "fiabilite": "élevée",
+   "n_observations": 9,
+   "indicateur_label": "Taux d'emploi"
+  },
+  {
+   "code": "OUZ",
+   "nom": "Ouezzane",
+   "indicateur": "chomage",
+   "historique": [
+    {
+     "annee": 2017,
+     "valeur": 7.2
+    },
+    {
+     "annee": 2018,
+     "valeur": 7.2
+    },
+    {
+     "annee": 2019,
+     "valeur": 8.4
+    },
+    {
+     "annee": 2020,
+     "valeur": 4.5
+    },
+    {
+     "annee": 2021,
+     "valeur": 5.5
+    },
+    {
+     "annee": 2022,
+     "valeur": 4.3
+    },
+    {
+     "annee": 2023,
+     "valeur": 4.9
+    },
+    {
+     "annee": 2024,
+     "valeur": 6.4
+    },
+    {
+     "annee": 2025,
+     "valeur": 7.4
+    }
+   ],
+   "prevision": [
+    {
+     "annee": 2026,
+     "yhat": 5.47,
+     "lo": 1.1,
+     "hi": 9.84
+    },
+    {
+     "annee": 2027,
+     "yhat": 5.32,
+     "lo": 0.7,
+     "hi": 9.94
+    },
+    {
+     "annee": 2028,
+     "yhat": 5.17,
+     "lo": 0.26,
+     "hi": 10.08
+    }
+   ],
+   "metriques": {
+    "mae": 3.41,
+    "rmse": 3.49,
+    "mape": 48.8,
+    "mae_naif": 2.0,
+    "gain_vs_naif": -70.4
+   },
+   "tendance_annuelle": -0.15,
+   "fiabilite": "faible",
+   "n_observations": 9,
+   "indicateur_label": "Taux de chômage"
+  },
+  {
+   "code": "OUZ",
+   "nom": "Ouezzane",
+   "indicateur": "emploi",
+   "historique": [
+    {
+     "annee": 2017,
+     "valeur": 43.6
+    },
+    {
+     "annee": 2018,
+     "valeur": 41.7
+    },
+    {
+     "annee": 2019,
+     "valeur": 39.8
+    },
+    {
+     "annee": 2020,
+     "valeur": 44.7
+    },
+    {
+     "annee": 2021,
+     "valeur": 51.7
+    },
+    {
+     "annee": 2022,
+     "valeur": 50.4
+    },
+    {
+     "annee": 2023,
+     "valeur": 47.9
+    },
+    {
+     "annee": 2024,
+     "valeur": 44.7
+    },
+    {
+     "annee": 2025,
+     "valeur": 44.3
+    }
+   ],
+   "prevision": [
+    {
+     "annee": 2026,
+     "yhat": 48.23,
+     "lo": 37.07,
+     "hi": 59.39
+    },
+    {
+     "annee": 2027,
+     "yhat": 48.79,
+     "lo": 36.98,
+     "hi": 60.6
+    },
+    {
+     "annee": 2028,
+     "yhat": 49.35,
+     "lo": 36.82,
+     "hi": 61.89
+    }
+   ],
+   "metriques": {
+    "mae": 7.97,
+    "rmse": 8.02,
+    "mape": 17.9,
+    "mae_naif": 3.4,
+    "gain_vs_naif": -134.3
+   },
+   "tendance_annuelle": 0.56,
+   "fiabilite": "moyenne",
+   "n_observations": 9,
+   "indicateur_label": "Taux d'emploi"
+  }
+ ],
+ "metiers": [
+  {
+   "code": "M01",
+   "nom": "Agent d'exploitation portuaire",
+   "secteur": "LOG",
+   "famille": "Exploitation",
+   "niveau": "Technicien",
+   "description": "Coordonne les opérations de chargement, de déchargement et de passage portuaire.",
+   "competences": [
+    {
+     "code": "C001",
+     "nom": "Manutention portuaire"
+    },
+    {
+     "code": "C002",
+     "nom": "Procédures douanières"
+    },
+    {
+     "code": "C003",
+     "nom": "Sécurité portuaire"
+    },
+    {
+     "code": "C004",
+     "nom": "Systèmes d'information portuaire"
+    },
+    {
+     "code": "C005",
+     "nom": "Anglais professionnel"
+    }
+   ]
+  },
+  {
+   "code": "M02",
+   "nom": "Technicien transport multimodal",
+   "secteur": "LOG",
+   "famille": "Transport",
+   "niveau": "Technicien",
+   "description": "Organise l'acheminement des marchandises entre mer, rail et route.",
+   "competences": [
+    {
+     "code": "C006",
+     "nom": "Transport maritime"
+    },
+    {
+     "code": "C007",
+     "nom": "Transport ferroviaire"
+    },
+    {
+     "code": "C008",
+     "nom": "Gestion des flux"
+    },
+    {
+     "code": "C009",
+     "nom": "Réglementation transport"
+    },
+    {
+     "code": "C010",
+     "nom": "Planification logistique"
+    }
+   ]
+  },
+  {
+   "code": "M03",
+   "nom": "Gestionnaire d'entrepôt",
+   "secteur": "LOG",
+   "famille": "Entreposage",
+   "niveau": "Technicien",
+   "description": "Pilote les flux physiques et informatisés d'un entrepôt.",
+   "competences": [
+    {
+     "code": "C011",
+     "nom": "Gestion des stocks"
+    },
+    {
+     "code": "C012",
+     "nom": "WMS"
+    },
+    {
+     "code": "C013",
+     "nom": "Préparation de commandes"
+    },
+    {
+     "code": "C014",
+     "nom": "Optimisation d'entrepôt"
+    },
+    {
+     "code": "C015",
+     "nom": "Excel avancé"
+    }
+   ]
+  },
+  {
+   "code": "M04",
+   "nom": "Technicien maintenance équipements logistiques",
+   "secteur": "LOG",
+   "famille": "Maintenance",
+   "niveau": "Technicien",
+   "description": "Assure la disponibilité des portiques, chariots et convoyeurs.",
+   "competences": [
+    {
+     "code": "C016",
+     "nom": "Maintenance préventive"
+    },
+    {
+     "code": "C017",
+     "nom": "Électricité industrielle"
+    },
+    {
+     "code": "C018",
+     "nom": "Hydraulique"
+    },
+    {
+     "code": "C019",
+     "nom": "Diagnostic de pannes"
+    },
+    {
+     "code": "C020",
+     "nom": "GMAO"
+    }
+   ]
+  },
+  {
+   "code": "M05",
+   "nom": "Analyste supply chain & données",
+   "secteur": "LOG",
+   "famille": "Données",
+   "niveau": "Bac+5",
+   "description": "Analyse les flux et construit les indicateurs de performance logistique.",
+   "competences": [
+    {
+     "code": "C021",
+     "nom": "SQL"
+    },
+    {
+     "code": "C022",
+     "nom": "Python"
+    },
+    {
+     "code": "C023",
+     "nom": "Tableaux de bord"
+    },
+    {
+     "code": "C024",
+     "nom": "Prévision de la demande"
+    },
+    {
+     "code": "C025",
+     "nom": "Optimisation des coûts logistiques"
+    }
+   ]
+  },
+  {
+   "code": "M06",
+   "nom": "Déclarant en douane",
+   "secteur": "LOG",
+   "famille": "Commerce international",
+   "niveau": "Technicien",
+   "description": "Prépare et dépose les déclarations douanières des marchandises.",
+   "competences": [
+    {
+     "code": "C026",
+     "nom": "Code des douanes"
+    },
+    {
+     "code": "C027",
+     "nom": "Nomenclature tarifaire"
+    },
+    {
+     "code": "C028",
+     "nom": "Documents d'import-export"
+    },
+    {
+     "code": "C005",
+     "nom": "Anglais professionnel"
+    },
+    {
+     "code": "C029",
+     "nom": "Dédouanement"
+    }
+   ]
+  },
+  {
+   "code": "M07",
+   "nom": "Opérateur câblage automobile",
+   "secteur": "AUT",
+   "famille": "Production",
+   "niveau": "CAP",
+   "description": "Réalise l'assemblage de faisceaux électriques selon les gammes.",
+   "competences": [
+    {
+     "code": "C030",
+     "nom": "Lecture de schémas"
+    },
+    {
+     "code": "C031",
+     "nom": "Assemblage de faisceaux"
+    },
+    {
+     "code": "C032",
+     "nom": "Contrôle visuel"
+    },
+    {
+     "code": "C033",
+     "nom": "Respect des standards qualité"
+    },
+    {
+     "code": "C034",
+     "nom": "Sécurité au poste"
+    }
+   ]
+  },
+  {
+   "code": "M08",
+   "nom": "Technicien mécatronique",
+   "secteur": "AUT",
+   "famille": "Maintenance",
+   "niveau": "Technicien",
+   "description": "Intervient sur les équipements électromécaniques et automatisés.",
+   "competences": [
+    {
+     "code": "C035",
+     "nom": "Électromécanique"
+    },
+    {
+     "code": "C036",
+     "nom": "Automatisme industriel"
+    },
+    {
+     "code": "C019",
+     "nom": "Diagnostic de pannes"
+    },
+    {
+     "code": "C016",
+     "nom": "Maintenance préventive"
+    },
+    {
+     "code": "C037",
+     "nom": "Lecture de plans"
+    }
+   ]
+  },
+  {
+   "code": "M09",
+   "nom": "Technicien robotique industrielle",
+   "secteur": "AUT",
+   "famille": "Automatisation",
+   "niveau": "Bac+3",
+   "description": "Programme et maintient les cellules robotisées de production.",
+   "competences": [
+    {
+     "code": "C038",
+     "nom": "Programmation robot"
+    },
+    {
+     "code": "C036",
+     "nom": "Automatisme industriel"
+    },
+    {
+     "code": "C039",
+     "nom": "Vision industrielle"
+    },
+    {
+     "code": "C040",
+     "nom": "Sécurité machine"
+    },
+    {
+     "code": "C016",
+     "nom": "Maintenance préventive"
+    }
+   ]
+  },
+  {
+   "code": "M10",
+   "nom": "Contrôleur qualité automobile",
+   "secteur": "AUT",
+   "famille": "Qualité",
+   "niveau": "Technicien",
+   "description": "Contrôle la conformité des pièces et anime les plans d'action qualité.",
+   "competences": [
+    {
+     "code": "C041",
+     "nom": "Contrôle dimensionnel"
+    },
+    {
+     "code": "C042",
+     "nom": "Métrologie"
+    },
+    {
+     "code": "C043",
+     "nom": "AMDEC"
+    },
+    {
+     "code": "C044",
+     "nom": "Normes IATF 16949"
+    },
+    {
+     "code": "C045",
+     "nom": "Analyse des causes racines"
+    }
+   ]
+  },
+  {
+   "code": "M11",
+   "nom": "Ingénieur procédés industriels",
+   "secteur": "AUT",
+   "famille": "Ingénierie",
+   "niveau": "Bac+5",
+   "description": "Optimise les procédés de production et les implantations d'atelier.",
+   "competences": [
+    {
+     "code": "C046",
+     "nom": "Lean manufacturing"
+    },
+    {
+     "code": "C047",
+     "nom": "Étude de temps et mouvements"
+    },
+    {
+     "code": "C048",
+     "nom": "Amélioration continue"
+    },
+    {
+     "code": "C049",
+     "nom": "Gestion de projet industriel"
+    },
+    {
+     "code": "C050",
+     "nom": "Analyse de données"
+    }
+   ]
+  },
+  {
+   "code": "M12",
+   "nom": "Technicien maintenance industrielle",
+   "secteur": "AUT",
+   "famille": "Maintenance",
+   "niveau": "Technicien",
+   "description": "Garantit la disponibilité des lignes de production.",
+   "competences": [
+    {
+     "code": "C016",
+     "nom": "Maintenance préventive"
+    },
+    {
+     "code": "C051",
+     "nom": "Pneumatique"
+    },
+    {
+     "code": "C020",
+     "nom": "GMAO"
+    },
+    {
+     "code": "C019",
+     "nom": "Diagnostic de pannes"
+    },
+    {
+     "code": "C052",
+     "nom": "Habilitation électrique"
+    }
+   ]
+  },
+  {
+   "code": "M13",
+   "nom": "Opérateur assemblage aéronautique",
+   "secteur": "AERO",
+   "famille": "Production",
+   "niveau": "Technicien",
+   "description": "Assemble des sous-ensembles de structure selon les gammes clients.",
+   "competences": [
+    {
+     "code": "C053",
+     "nom": "Assemblage structural"
+    },
+    {
+     "code": "C037",
+     "nom": "Lecture de plans"
+    },
+    {
+     "code": "C054",
+     "nom": "Perçage et rivetage"
+    },
+    {
+     "code": "C055",
+     "nom": "Standards qualité aéronautique"
+    },
+    {
+     "code": "C056",
+     "nom": "Anglais technique"
+    }
+   ]
+  },
+  {
+   "code": "M14",
+   "nom": "Technicien matériaux composites",
+   "secteur": "AERO",
+   "famille": "Production",
+   "niveau": "Technicien",
+   "description": "Fabrique et contrôle des pièces composites aéronautiques.",
+   "competences": [
+    {
+     "code": "C057",
+     "nom": "Mise en œuvre composite"
+    },
+    {
+     "code": "C058",
+     "nom": "Drapage"
+    },
+    {
+     "code": "C059",
+     "nom": "Cuisson autoclave"
+    },
+    {
+     "code": "C060",
+     "nom": "Contrôle non destructif"
+    },
+    {
+     "code": "C037",
+     "nom": "Lecture de plans"
+    }
+   ]
+  },
+  {
+   "code": "M15",
+   "nom": "Contrôleur qualité aéronautique",
+   "secteur": "AERO",
+   "famille": "Qualité",
+   "niveau": "Bac+3",
+   "description": "Vérifie la conformité des pièces aux exigences clients et normatives.",
+   "competences": [
+    {
+     "code": "C061",
+     "nom": "Normes EN 9100"
+    },
+    {
+     "code": "C041",
+     "nom": "Contrôle dimensionnel"
+    },
+    {
+     "code": "C042",
+     "nom": "Métrologie"
+    },
+    {
+     "code": "C062",
+     "nom": "Traçabilité"
+    },
+    {
+     "code": "C045",
+     "nom": "Analyse des causes racines"
+    }
+   ]
+  },
+  {
+   "code": "M16",
+   "nom": "Technicien usinage CNC",
+   "secteur": "AERO",
+   "famille": "Usinage",
+   "niveau": "Technicien",
+   "description": "Usine des pièces de précision sur centres à commande numérique.",
+   "competences": [
+    {
+     "code": "C063",
+     "nom": "Programmation CNC"
+    },
+    {
+     "code": "C037",
+     "nom": "Lecture de plans"
+    },
+    {
+     "code": "C042",
+     "nom": "Métrologie"
+    },
+    {
+     "code": "C064",
+     "nom": "Outillage"
+    },
+    {
+     "code": "C040",
+     "nom": "Sécurité machine"
+    }
+   ]
+  },
+  {
+   "code": "M17",
+   "nom": "Ingénieur méthodes aéronautique",
+   "secteur": "AERO",
+   "famille": "Ingénierie",
+   "niveau": "Bac+5",
+   "description": "Prépare les dossiers de fabrication et industrialise les pièces.",
+   "competences": [
+    {
+     "code": "C065",
+     "nom": "Industrialisation"
+    },
+    {
+     "code": "C049",
+     "nom": "Gestion de projet industriel"
+    },
+    {
+     "code": "C046",
+     "nom": "Lean manufacturing"
+    },
+    {
+     "code": "C061",
+     "nom": "Normes EN 9100"
+    },
+    {
+     "code": "C056",
+     "nom": "Anglais technique"
+    }
+   ]
+  },
+  {
+   "code": "M18",
+   "nom": "Opérateur confection textile",
+   "secteur": "TEX",
+   "famille": "Production",
+   "niveau": "CAP",
+   "description": "Réalise les opérations de confection sur machines industrielles.",
+   "competences": [
+    {
+     "code": "C066",
+     "nom": "Couture industrielle"
+    },
+    {
+     "code": "C067",
+     "nom": "Lecture de fiches techniques"
+    },
+    {
+     "code": "C032",
+     "nom": "Contrôle visuel"
+    },
+    {
+     "code": "C068",
+     "nom": "Cadence de production"
+    },
+    {
+     "code": "C034",
+     "nom": "Sécurité au poste"
+    }
+   ]
+  },
+  {
+   "code": "M19",
+   "nom": "Modéliste textile",
+   "secteur": "TEX",
+   "famille": "Conception",
+   "niveau": "Bac+3",
+   "description": "Conçoit les patrons et accompagne la mise au point produit.",
+   "competences": [
+    {
+     "code": "C069",
+     "nom": "Patronage"
+    },
+    {
+     "code": "C070",
+     "nom": "Tissus et matières"
+    },
+    {
+     "code": "C071",
+     "nom": "Logiciels de modélisme"
+    },
+    {
+     "code": "C067",
+     "nom": "Lecture de fiches techniques"
+    },
+    {
+     "code": "C072",
+     "nom": "Tendance et produit"
+    }
+   ]
+  },
+  {
+   "code": "M20",
+   "nom": "Technicien qualité textile",
+   "secteur": "TEX",
+   "famille": "Qualité",
+   "niveau": "Technicien",
+   "description": "Contrôle la conformité des articles et suit les réclamations clients.",
+   "competences": [
+    {
+     "code": "C073",
+     "nom": "Contrôle qualité textile"
+    },
+    {
+     "code": "C042",
+     "nom": "Métrologie"
+    },
+    {
+     "code": "C045",
+     "nom": "Analyse des causes racines"
+    },
+    {
+     "code": "C074",
+     "nom": "Normes ISO 9001"
+    },
+    {
+     "code": "C075",
+     "nom": "Fiches techniques"
+    }
+   ]
+  },
+  {
+   "code": "M21",
+   "nom": "Responsable de production textile",
+   "secteur": "TEX",
+   "famille": "Management",
+   "niveau": "Bac+5",
+   "description": "Pilote les ateliers, les délais et la productivité.",
+   "competences": [
+    {
+     "code": "C076",
+     "nom": "Gestion de production"
+    },
+    {
+     "code": "C046",
+     "nom": "Lean manufacturing"
+    },
+    {
+     "code": "C077",
+     "nom": "Management d'équipe"
+    },
+    {
+     "code": "C078",
+     "nom": "Planification des ordres"
+    },
+    {
+     "code": "C079",
+     "nom": "Indicateurs de performance"
+    }
+   ]
+  },
+  {
+   "code": "M22",
+   "nom": "Technicien qualité agroalimentaire",
+   "secteur": "AGRO",
+   "famille": "Qualité",
+   "niveau": "Technicien",
+   "description": "Met en œuvre le plan de maîtrise sanitaire et les contrôles qualité.",
+   "competences": [
+    {
+     "code": "C080",
+     "nom": "HACCP"
+    },
+    {
+     "code": "C081",
+     "nom": "Normes ISO 22000"
+    },
+    {
+     "code": "C082",
+     "nom": "Analyses microbiologiques"
+    },
+    {
+     "code": "C062",
+     "nom": "Traçabilité"
+    },
+    {
+     "code": "C042",
+     "nom": "Métrologie"
+    }
+   ]
+  },
+  {
+   "code": "M23",
+   "nom": "Conducteur de ligne agroalimentaire",
+   "secteur": "AGRO",
+   "famille": "Production",
+   "niveau": "CAP",
+   "description": "Conduit et surveille une ligne de transformation ou de conditionnement.",
+   "competences": [
+    {
+     "code": "C083",
+     "nom": "Conduite de ligne"
+    },
+    {
+     "code": "C084",
+     "nom": "Maintenance de premier niveau"
+    },
+    {
+     "code": "C032",
+     "nom": "Contrôle visuel"
+    },
+    {
+     "code": "C062",
+     "nom": "Traçabilité"
+    },
+    {
+     "code": "C034",
+     "nom": "Sécurité au poste"
+    }
+   ]
+  },
+  {
+   "code": "M24",
+   "nom": "Technicien froid industriel",
+   "secteur": "AGRO",
+   "famille": "Maintenance",
+   "niveau": "Technicien",
+   "description": "Maintient les installations frigorifiques et la chaîne du froid.",
+   "competences": [
+    {
+     "code": "C085",
+     "nom": "Froid industriel"
+    },
+    {
+     "code": "C016",
+     "nom": "Maintenance préventive"
+    },
+    {
+     "code": "C086",
+     "nom": "Habilitation fluides frigorigènes"
+    },
+    {
+     "code": "C019",
+     "nom": "Diagnostic de pannes"
+    },
+    {
+     "code": "C020",
+     "nom": "GMAO"
+    }
+   ]
+  },
+  {
+   "code": "M25",
+   "nom": "Responsable HACCP",
+   "secteur": "AGRO",
+   "famille": "Qualité",
+   "niveau": "Bac+5",
+   "description": "Pilote le système de management de la sécurité des aliments.",
+   "competences": [
+    {
+     "code": "C080",
+     "nom": "HACCP"
+    },
+    {
+     "code": "C087",
+     "nom": "Audit qualité"
+    },
+    {
+     "code": "C081",
+     "nom": "Normes ISO 22000"
+    },
+    {
+     "code": "C077",
+     "nom": "Management d'équipe"
+    },
+    {
+     "code": "C088",
+     "nom": "Gestion des risques"
+    }
+   ]
+  },
+  {
+   "code": "M26",
+   "nom": "Réceptionniste d'hôtel",
+   "secteur": "TOUR",
+   "famille": "Hébergement",
+   "niveau": "Technicien",
+   "description": "Assure l'accueil, les réservations et la relation client.",
+   "competences": [
+    {
+     "code": "C089",
+     "nom": "Accueil client"
+    },
+    {
+     "code": "C090",
+     "nom": "Logiciel de gestion hôtelière"
+    },
+    {
+     "code": "C091",
+     "nom": "Français et anglais"
+    },
+    {
+     "code": "C092",
+     "nom": "Espagnol"
+    },
+    {
+     "code": "C093",
+     "nom": "Gestion des réservations"
+    }
+   ]
+  },
+  {
+   "code": "M27",
+   "nom": "Chef de partie",
+   "secteur": "TOUR",
+   "famille": "Restauration",
+   "niveau": "Technicien",
+   "description": "Dirige un poste de cuisine et garantit la qualité des assiettes.",
+   "competences": [
+    {
+     "code": "C094",
+     "nom": "Techniques culinaires"
+    },
+    {
+     "code": "C080",
+     "nom": "HACCP"
+    },
+    {
+     "code": "C077",
+     "nom": "Management d'équipe"
+    },
+    {
+     "code": "C095",
+     "nom": "Coût matière"
+    },
+    {
+     "code": "C096",
+     "nom": "Hygiène alimentaire"
+    }
+   ]
+  },
+  {
+   "code": "M28",
+   "nom": "Gouvernante d'hôtel",
+   "secteur": "TOUR",
+   "famille": "Hébergement",
+   "niveau": "Technicien",
+   "description": "Supervise l'entretien et la qualité des chambres.",
+   "competences": [
+    {
+     "code": "C077",
+     "nom": "Management d'équipe"
+    },
+    {
+     "code": "C097",
+     "nom": "Standards d'entretien"
+    },
+    {
+     "code": "C011",
+     "nom": "Gestion des stocks"
+    },
+    {
+     "code": "C098",
+     "nom": "Hygiène et sécurité"
+    },
+    {
+     "code": "C089",
+     "nom": "Accueil client"
+    }
+   ]
+  },
+  {
+   "code": "M29",
+   "nom": "Chargé de développement touristique",
+   "secteur": "TOUR",
+   "famille": "Développement",
+   "niveau": "Bac+5",
+   "description": "Conçoit et anime les produits touristiques d'un territoire.",
+   "competences": [
+    {
+     "code": "C099",
+     "nom": "Ingénierie touristique"
+    },
+    {
+     "code": "C100",
+     "nom": "Marketing territorial"
+    },
+    {
+     "code": "C101",
+     "nom": "Gestion de projet"
+    },
+    {
+     "code": "C091",
+     "nom": "Français et anglais"
+    },
+    {
+     "code": "C050",
+     "nom": "Analyse de données"
+    }
+   ]
+  },
+  {
+   "code": "M30",
+   "nom": "Développeur web full-stack",
+   "secteur": "NUM",
+   "famille": "Développement",
+   "niveau": "Bac+3",
+   "description": "Développe des applications web et leurs interfaces de programmation.",
+   "competences": [
+    {
+     "code": "C102",
+     "nom": "JavaScript"
+    },
+    {
+     "code": "C103",
+     "nom": "React"
+    },
+    {
+     "code": "C104",
+     "nom": "API REST"
+    },
+    {
+     "code": "C021",
+     "nom": "SQL"
+    },
+    {
+     "code": "C105",
+     "nom": "Git"
+    }
+   ]
+  },
+  {
+   "code": "M31",
+   "nom": "Data analyst",
+   "secteur": "NUM",
+   "famille": "Données",
+   "niveau": "Bac+3",
+   "description": "Explore les données et produit des tableaux de bord d'aide à la décision.",
+   "competences": [
+    {
+     "code": "C021",
+     "nom": "SQL"
+    },
+    {
+     "code": "C022",
+     "nom": "Python"
+    },
+    {
+     "code": "C023",
+     "nom": "Tableaux de bord"
+    },
+    {
+     "code": "C106",
+     "nom": "Statistiques"
+    },
+    {
+     "code": "C107",
+     "nom": "Data visualisation"
+    }
+   ]
+  },
+  {
+   "code": "M32",
+   "nom": "Technicien cybersécurité",
+   "secteur": "NUM",
+   "famille": "Sécurité",
+   "niveau": "Bac+3",
+   "description": "Surveille, détecte et traite les incidents de sécurité.",
+   "competences": [
+    {
+     "code": "C108",
+     "nom": "Sécurité des réseaux"
+    },
+    {
+     "code": "C109",
+     "nom": "Gestion des identités"
+    },
+    {
+     "code": "C110",
+     "nom": "Analyse de vulnérabilités"
+    },
+    {
+     "code": "C111",
+     "nom": "Normes ISO 27001"
+    },
+    {
+     "code": "C056",
+     "nom": "Anglais technique"
+    }
+   ]
+  },
+  {
+   "code": "M33",
+   "nom": "Administrateur systèmes et réseaux",
+   "secteur": "NUM",
+   "famille": "Infrastructure",
+   "niveau": "Technicien",
+   "description": "Exploite et sécurise l'infrastructure informatique.",
+   "competences": [
+    {
+     "code": "C112",
+     "nom": "Administration Linux"
+    },
+    {
+     "code": "C113",
+     "nom": "Réseaux TCP/IP"
+    },
+    {
+     "code": "C114",
+     "nom": "Virtualisation"
+    },
+    {
+     "code": "C115",
+     "nom": "Sauvegarde et supervision"
+    },
+    {
+     "code": "C116",
+     "nom": "Scripting"
+    }
+   ]
+  },
+  {
+   "code": "M34",
+   "nom": "UX designer",
+   "secteur": "NUM",
+   "famille": "Conception",
+   "niveau": "Bac+3",
+   "description": "Conçoit des interfaces compréhensibles et accessibles.",
+   "competences": [
+    {
+     "code": "C117",
+     "nom": "Recherche utilisateur"
+    },
+    {
+     "code": "C118",
+     "nom": "Prototypage"
+    },
+    {
+     "code": "C119",
+     "nom": "Design system"
+    },
+    {
+     "code": "C120",
+     "nom": "Accessibilité"
+    },
+    {
+     "code": "C121",
+     "nom": "Tests utilisateurs"
+    }
+   ]
+  },
+  {
+   "code": "M35",
+   "nom": "Technicien installation solaire",
+   "secteur": "ENR",
+   "famille": "Installation",
+   "niveau": "Technicien",
+   "description": "Installe et met en service les centrales solaires photovoltaïques.",
+   "competences": [
+    {
+     "code": "C122",
+     "nom": "Photovoltaïque"
+    },
+    {
+     "code": "C123",
+     "nom": "Dimensionnement d'installations"
+    },
+    {
+     "code": "C052",
+     "nom": "Habilitation électrique"
+    },
+    {
+     "code": "C037",
+     "nom": "Lecture de plans"
+    },
+    {
+     "code": "C016",
+     "nom": "Maintenance préventive"
+    }
+   ]
+  },
+  {
+   "code": "M36",
+   "nom": "Technicien maintenance éolien",
+   "secteur": "ENR",
+   "famille": "Maintenance",
+   "niveau": "Bac+3",
+   "description": "Maintient les aérogénérateurs et leurs équipements électriques.",
+   "competences": [
+    {
+     "code": "C124",
+     "nom": "Maintenance éolienne"
+    },
+    {
+     "code": "C052",
+     "nom": "Habilitation électrique"
+    },
+    {
+     "code": "C125",
+     "nom": "Travail en hauteur"
+    },
+    {
+     "code": "C019",
+     "nom": "Diagnostic de pannes"
+    },
+    {
+     "code": "C020",
+     "nom": "GMAO"
+    }
+   ]
+  },
+  {
+   "code": "M37",
+   "nom": "Chargé d'études énergétiques",
+   "secteur": "ENR",
+   "famille": "Ingénierie",
+   "niveau": "Bac+5",
+   "description": "Réalise les études de faisabilité et d'efficacité énergétique.",
+   "competences": [
+    {
+     "code": "C126",
+     "nom": "Efficacité énergétique"
+    },
+    {
+     "code": "C127",
+     "nom": "Audit énergétique"
+    },
+    {
+     "code": "C128",
+     "nom": "Modélisation"
+    },
+    {
+     "code": "C101",
+     "nom": "Gestion de projet"
+    },
+    {
+     "code": "C129",
+     "nom": "Réglementation énergétique"
+    }
+   ]
+  }
+ ],
+ "competences": [
+  {
+   "code": "C001",
+   "nom": "Manutention portuaire",
+   "metiers": [
+    "M01"
+   ]
+  },
+  {
+   "code": "C002",
+   "nom": "Procédures douanières",
+   "metiers": [
+    "M01"
+   ]
+  },
+  {
+   "code": "C003",
+   "nom": "Sécurité portuaire",
+   "metiers": [
+    "M01"
+   ]
+  },
+  {
+   "code": "C004",
+   "nom": "Systèmes d'information portuaire",
+   "metiers": [
+    "M01"
+   ]
+  },
+  {
+   "code": "C005",
+   "nom": "Anglais professionnel",
+   "metiers": [
+    "M01",
+    "M06"
+   ]
+  },
+  {
+   "code": "C006",
+   "nom": "Transport maritime",
+   "metiers": [
+    "M02"
+   ]
+  },
+  {
+   "code": "C007",
+   "nom": "Transport ferroviaire",
+   "metiers": [
+    "M02"
+   ]
+  },
+  {
+   "code": "C008",
+   "nom": "Gestion des flux",
+   "metiers": [
+    "M02"
+   ]
+  },
+  {
+   "code": "C009",
+   "nom": "Réglementation transport",
+   "metiers": [
+    "M02"
+   ]
+  },
+  {
+   "code": "C010",
+   "nom": "Planification logistique",
+   "metiers": [
+    "M02"
+   ]
+  },
+  {
+   "code": "C011",
+   "nom": "Gestion des stocks",
+   "metiers": [
+    "M03",
+    "M28"
+   ]
+  },
+  {
+   "code": "C012",
+   "nom": "WMS",
+   "metiers": [
+    "M03"
+   ]
+  },
+  {
+   "code": "C013",
+   "nom": "Préparation de commandes",
+   "metiers": [
+    "M03"
+   ]
+  },
+  {
+   "code": "C014",
+   "nom": "Optimisation d'entrepôt",
+   "metiers": [
+    "M03"
+   ]
+  },
+  {
+   "code": "C015",
+   "nom": "Excel avancé",
+   "metiers": [
+    "M03"
+   ]
+  },
+  {
+   "code": "C016",
+   "nom": "Maintenance préventive",
+   "metiers": [
+    "M04",
+    "M08",
+    "M09",
+    "M12",
+    "M24",
+    "M35"
+   ]
+  },
+  {
+   "code": "C017",
+   "nom": "Électricité industrielle",
+   "metiers": [
+    "M04"
+   ]
+  },
+  {
+   "code": "C018",
+   "nom": "Hydraulique",
+   "metiers": [
+    "M04"
+   ]
+  },
+  {
+   "code": "C019",
+   "nom": "Diagnostic de pannes",
+   "metiers": [
+    "M04",
+    "M08",
+    "M12",
+    "M24",
+    "M36"
+   ]
+  },
+  {
+   "code": "C020",
+   "nom": "GMAO",
+   "metiers": [
+    "M04",
+    "M12",
+    "M24",
+    "M36"
+   ]
+  },
+  {
+   "code": "C021",
+   "nom": "SQL",
+   "metiers": [
+    "M05",
+    "M30",
+    "M31"
+   ]
+  },
+  {
+   "code": "C022",
+   "nom": "Python",
+   "metiers": [
+    "M05",
+    "M31"
+   ]
+  },
+  {
+   "code": "C023",
+   "nom": "Tableaux de bord",
+   "metiers": [
+    "M05",
+    "M31"
+   ]
+  },
+  {
+   "code": "C024",
+   "nom": "Prévision de la demande",
+   "metiers": [
+    "M05"
+   ]
+  },
+  {
+   "code": "C025",
+   "nom": "Optimisation des coûts logistiques",
+   "metiers": [
+    "M05"
+   ]
+  },
+  {
+   "code": "C026",
+   "nom": "Code des douanes",
+   "metiers": [
+    "M06"
+   ]
+  },
+  {
+   "code": "C027",
+   "nom": "Nomenclature tarifaire",
+   "metiers": [
+    "M06"
+   ]
+  },
+  {
+   "code": "C028",
+   "nom": "Documents d'import-export",
+   "metiers": [
+    "M06"
+   ]
+  },
+  {
+   "code": "C029",
+   "nom": "Dédouanement",
+   "metiers": [
+    "M06"
+   ]
+  },
+  {
+   "code": "C030",
+   "nom": "Lecture de schémas",
+   "metiers": [
+    "M07"
+   ]
+  },
+  {
+   "code": "C031",
+   "nom": "Assemblage de faisceaux",
+   "metiers": [
+    "M07"
+   ]
+  },
+  {
+   "code": "C032",
+   "nom": "Contrôle visuel",
+   "metiers": [
+    "M07",
+    "M18",
+    "M23"
+   ]
+  },
+  {
+   "code": "C033",
+   "nom": "Respect des standards qualité",
+   "metiers": [
+    "M07"
+   ]
+  },
+  {
+   "code": "C034",
+   "nom": "Sécurité au poste",
+   "metiers": [
+    "M07",
+    "M18",
+    "M23"
+   ]
+  },
+  {
+   "code": "C035",
+   "nom": "Électromécanique",
+   "metiers": [
+    "M08"
+   ]
+  },
+  {
+   "code": "C036",
+   "nom": "Automatisme industriel",
+   "metiers": [
+    "M08",
+    "M09"
+   ]
+  },
+  {
+   "code": "C037",
+   "nom": "Lecture de plans",
+   "metiers": [
+    "M08",
+    "M13",
+    "M14",
+    "M16",
+    "M35"
+   ]
+  },
+  {
+   "code": "C038",
+   "nom": "Programmation robot",
+   "metiers": [
+    "M09"
+   ]
+  },
+  {
+   "code": "C039",
+   "nom": "Vision industrielle",
+   "metiers": [
+    "M09"
+   ]
+  },
+  {
+   "code": "C040",
+   "nom": "Sécurité machine",
+   "metiers": [
+    "M09",
+    "M16"
+   ]
+  },
+  {
+   "code": "C041",
+   "nom": "Contrôle dimensionnel",
+   "metiers": [
+    "M10",
+    "M15"
+   ]
+  },
+  {
+   "code": "C042",
+   "nom": "Métrologie",
+   "metiers": [
+    "M10",
+    "M15",
+    "M16",
+    "M20",
+    "M22"
+   ]
+  },
+  {
+   "code": "C043",
+   "nom": "AMDEC",
+   "metiers": [
+    "M10"
+   ]
+  },
+  {
+   "code": "C044",
+   "nom": "Normes IATF 16949",
+   "metiers": [
+    "M10"
+   ]
+  },
+  {
+   "code": "C045",
+   "nom": "Analyse des causes racines",
+   "metiers": [
+    "M10",
+    "M15",
+    "M20"
+   ]
+  },
+  {
+   "code": "C046",
+   "nom": "Lean manufacturing",
+   "metiers": [
+    "M11",
+    "M17",
+    "M21"
+   ]
+  },
+  {
+   "code": "C047",
+   "nom": "Étude de temps et mouvements",
+   "metiers": [
+    "M11"
+   ]
+  },
+  {
+   "code": "C048",
+   "nom": "Amélioration continue",
+   "metiers": [
+    "M11"
+   ]
+  },
+  {
+   "code": "C049",
+   "nom": "Gestion de projet industriel",
+   "metiers": [
+    "M11",
+    "M17"
+   ]
+  },
+  {
+   "code": "C050",
+   "nom": "Analyse de données",
+   "metiers": [
+    "M11",
+    "M29"
+   ]
+  },
+  {
+   "code": "C051",
+   "nom": "Pneumatique",
+   "metiers": [
+    "M12"
+   ]
+  },
+  {
+   "code": "C052",
+   "nom": "Habilitation électrique",
+   "metiers": [
+    "M12",
+    "M35",
+    "M36"
+   ]
+  },
+  {
+   "code": "C053",
+   "nom": "Assemblage structural",
+   "metiers": [
+    "M13"
+   ]
+  },
+  {
+   "code": "C054",
+   "nom": "Perçage et rivetage",
+   "metiers": [
+    "M13"
+   ]
+  },
+  {
+   "code": "C055",
+   "nom": "Standards qualité aéronautique",
+   "metiers": [
+    "M13"
+   ]
+  },
+  {
+   "code": "C056",
+   "nom": "Anglais technique",
+   "metiers": [
+    "M13",
+    "M17",
+    "M32"
+   ]
+  },
+  {
+   "code": "C057",
+   "nom": "Mise en œuvre composite",
+   "metiers": [
+    "M14"
+   ]
+  },
+  {
+   "code": "C058",
+   "nom": "Drapage",
+   "metiers": [
+    "M14"
+   ]
+  },
+  {
+   "code": "C059",
+   "nom": "Cuisson autoclave",
+   "metiers": [
+    "M14"
+   ]
+  },
+  {
+   "code": "C060",
+   "nom": "Contrôle non destructif",
+   "metiers": [
+    "M14"
+   ]
+  },
+  {
+   "code": "C061",
+   "nom": "Normes EN 9100",
+   "metiers": [
+    "M15",
+    "M17"
+   ]
+  },
+  {
+   "code": "C062",
+   "nom": "Traçabilité",
+   "metiers": [
+    "M15",
+    "M22",
+    "M23"
+   ]
+  },
+  {
+   "code": "C063",
+   "nom": "Programmation CNC",
+   "metiers": [
+    "M16"
+   ]
+  },
+  {
+   "code": "C064",
+   "nom": "Outillage",
+   "metiers": [
+    "M16"
+   ]
+  },
+  {
+   "code": "C065",
+   "nom": "Industrialisation",
+   "metiers": [
+    "M17"
+   ]
+  },
+  {
+   "code": "C066",
+   "nom": "Couture industrielle",
+   "metiers": [
+    "M18"
+   ]
+  },
+  {
+   "code": "C067",
+   "nom": "Lecture de fiches techniques",
+   "metiers": [
+    "M18",
+    "M19"
+   ]
+  },
+  {
+   "code": "C068",
+   "nom": "Cadence de production",
+   "metiers": [
+    "M18"
+   ]
+  },
+  {
+   "code": "C069",
+   "nom": "Patronage",
+   "metiers": [
+    "M19"
+   ]
+  },
+  {
+   "code": "C070",
+   "nom": "Tissus et matières",
+   "metiers": [
+    "M19"
+   ]
+  },
+  {
+   "code": "C071",
+   "nom": "Logiciels de modélisme",
+   "metiers": [
+    "M19"
+   ]
+  },
+  {
+   "code": "C072",
+   "nom": "Tendance et produit",
+   "metiers": [
+    "M19"
+   ]
+  },
+  {
+   "code": "C073",
+   "nom": "Contrôle qualité textile",
+   "metiers": [
+    "M20"
+   ]
+  },
+  {
+   "code": "C074",
+   "nom": "Normes ISO 9001",
+   "metiers": [
+    "M20"
+   ]
+  },
+  {
+   "code": "C075",
+   "nom": "Fiches techniques",
+   "metiers": [
+    "M20"
+   ]
+  },
+  {
+   "code": "C076",
+   "nom": "Gestion de production",
+   "metiers": [
+    "M21"
+   ]
+  },
+  {
+   "code": "C077",
+   "nom": "Management d'équipe",
+   "metiers": [
+    "M21",
+    "M25",
+    "M27",
+    "M28"
+   ]
+  },
+  {
+   "code": "C078",
+   "nom": "Planification des ordres",
+   "metiers": [
+    "M21"
+   ]
+  },
+  {
+   "code": "C079",
+   "nom": "Indicateurs de performance",
+   "metiers": [
+    "M21"
+   ]
+  },
+  {
+   "code": "C080",
+   "nom": "HACCP",
+   "metiers": [
+    "M22",
+    "M25",
+    "M27"
+   ]
+  },
+  {
+   "code": "C081",
+   "nom": "Normes ISO 22000",
+   "metiers": [
+    "M22",
+    "M25"
+   ]
+  },
+  {
+   "code": "C082",
+   "nom": "Analyses microbiologiques",
+   "metiers": [
+    "M22"
+   ]
+  },
+  {
+   "code": "C083",
+   "nom": "Conduite de ligne",
+   "metiers": [
+    "M23"
+   ]
+  },
+  {
+   "code": "C084",
+   "nom": "Maintenance de premier niveau",
+   "metiers": [
+    "M23"
+   ]
+  },
+  {
+   "code": "C085",
+   "nom": "Froid industriel",
+   "metiers": [
+    "M24"
+   ]
+  },
+  {
+   "code": "C086",
+   "nom": "Habilitation fluides frigorigènes",
+   "metiers": [
+    "M24"
+   ]
+  },
+  {
+   "code": "C087",
+   "nom": "Audit qualité",
+   "metiers": [
+    "M25"
+   ]
+  },
+  {
+   "code": "C088",
+   "nom": "Gestion des risques",
+   "metiers": [
+    "M25"
+   ]
+  },
+  {
+   "code": "C089",
+   "nom": "Accueil client",
+   "metiers": [
+    "M26",
+    "M28"
+   ]
+  },
+  {
+   "code": "C090",
+   "nom": "Logiciel de gestion hôtelière",
+   "metiers": [
+    "M26"
+   ]
+  },
+  {
+   "code": "C091",
+   "nom": "Français et anglais",
+   "metiers": [
+    "M26",
+    "M29"
+   ]
+  },
+  {
+   "code": "C092",
+   "nom": "Espagnol",
+   "metiers": [
+    "M26"
+   ]
+  },
+  {
+   "code": "C093",
+   "nom": "Gestion des réservations",
+   "metiers": [
+    "M26"
+   ]
+  },
+  {
+   "code": "C094",
+   "nom": "Techniques culinaires",
+   "metiers": [
+    "M27"
+   ]
+  },
+  {
+   "code": "C095",
+   "nom": "Coût matière",
+   "metiers": [
+    "M27"
+   ]
+  },
+  {
+   "code": "C096",
+   "nom": "Hygiène alimentaire",
+   "metiers": [
+    "M27"
+   ]
+  },
+  {
+   "code": "C097",
+   "nom": "Standards d'entretien",
+   "metiers": [
+    "M28"
+   ]
+  },
+  {
+   "code": "C098",
+   "nom": "Hygiène et sécurité",
+   "metiers": [
+    "M28"
+   ]
+  },
+  {
+   "code": "C099",
+   "nom": "Ingénierie touristique",
+   "metiers": [
+    "M29"
+   ]
+  },
+  {
+   "code": "C100",
+   "nom": "Marketing territorial",
+   "metiers": [
+    "M29"
+   ]
+  },
+  {
+   "code": "C101",
+   "nom": "Gestion de projet",
+   "metiers": [
+    "M29",
+    "M37"
+   ]
+  },
+  {
+   "code": "C102",
+   "nom": "JavaScript",
+   "metiers": [
+    "M30"
+   ]
+  },
+  {
+   "code": "C103",
+   "nom": "React",
+   "metiers": [
+    "M30"
+   ]
+  },
+  {
+   "code": "C104",
+   "nom": "API REST",
+   "metiers": [
+    "M30"
+   ]
+  },
+  {
+   "code": "C105",
+   "nom": "Git",
+   "metiers": [
+    "M30"
+   ]
+  },
+  {
+   "code": "C106",
+   "nom": "Statistiques",
+   "metiers": [
+    "M31"
+   ]
+  },
+  {
+   "code": "C107",
+   "nom": "Data visualisation",
+   "metiers": [
+    "M31"
+   ]
+  },
+  {
+   "code": "C108",
+   "nom": "Sécurité des réseaux",
+   "metiers": [
+    "M32"
+   ]
+  },
+  {
+   "code": "C109",
+   "nom": "Gestion des identités",
+   "metiers": [
+    "M32"
+   ]
+  },
+  {
+   "code": "C110",
+   "nom": "Analyse de vulnérabilités",
+   "metiers": [
+    "M32"
+   ]
+  },
+  {
+   "code": "C111",
+   "nom": "Normes ISO 27001",
+   "metiers": [
+    "M32"
+   ]
+  },
+  {
+   "code": "C112",
+   "nom": "Administration Linux",
+   "metiers": [
+    "M33"
+   ]
+  },
+  {
+   "code": "C113",
+   "nom": "Réseaux TCP/IP",
+   "metiers": [
+    "M33"
+   ]
+  },
+  {
+   "code": "C114",
+   "nom": "Virtualisation",
+   "metiers": [
+    "M33"
+   ]
+  },
+  {
+   "code": "C115",
+   "nom": "Sauvegarde et supervision",
+   "metiers": [
+    "M33"
+   ]
+  },
+  {
+   "code": "C116",
+   "nom": "Scripting",
+   "metiers": [
+    "M33"
+   ]
+  },
+  {
+   "code": "C117",
+   "nom": "Recherche utilisateur",
+   "metiers": [
+    "M34"
+   ]
+  },
+  {
+   "code": "C118",
+   "nom": "Prototypage",
+   "metiers": [
+    "M34"
+   ]
+  },
+  {
+   "code": "C119",
+   "nom": "Design system",
+   "metiers": [
+    "M34"
+   ]
+  },
+  {
+   "code": "C120",
+   "nom": "Accessibilité",
+   "metiers": [
+    "M34"
+   ]
+  },
+  {
+   "code": "C121",
+   "nom": "Tests utilisateurs",
+   "metiers": [
+    "M34"
+   ]
+  },
+  {
+   "code": "C122",
+   "nom": "Photovoltaïque",
+   "metiers": [
+    "M35"
+   ]
+  },
+  {
+   "code": "C123",
+   "nom": "Dimensionnement d'installations",
+   "metiers": [
+    "M35"
+   ]
+  },
+  {
+   "code": "C124",
+   "nom": "Maintenance éolienne",
+   "metiers": [
+    "M36"
+   ]
+  },
+  {
+   "code": "C125",
+   "nom": "Travail en hauteur",
+   "metiers": [
+    "M36"
+   ]
+  },
+  {
+   "code": "C126",
+   "nom": "Efficacité énergétique",
+   "metiers": [
+    "M37"
+   ]
+  },
+  {
+   "code": "C127",
+   "nom": "Audit énergétique",
+   "metiers": [
+    "M37"
+   ]
+  },
+  {
+   "code": "C128",
+   "nom": "Modélisation",
+   "metiers": [
+    "M37"
+   ]
+  },
+  {
+   "code": "C129",
+   "nom": "Réglementation énergétique",
+   "metiers": [
+    "M37"
+   ]
+  }
+ ],
+ "secteurs": [
+  {
+   "code": "LOG",
+   "nom": "Logistique & portuaire",
+   "couleur": "#0E7C86",
+   "description": "Exploitation portuaire, transport multimodal, entreposage et chaînes d'approvisionnement autour de Tanger Med.",
+   "nb_metiers": 6,
+   "metiers": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06"
+   ]
+  },
+  {
+   "code": "AUT",
+   "nom": "Automobile & équipementiers",
+   "couleur": "#1E6FD9",
+   "description": "Câblage, mécatronique, robotique, qualité et ingénierie des procédés (Tanger Automotive City, équipementiers).",
+   "nb_metiers": 6,
+   "metiers": [
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12"
+   ]
+  },
+  {
+   "code": "AERO",
+   "nom": "Aéronautique & sous-traitance",
+   "couleur": "#5B4BC4",
+   "description": "Assemblage, composites, usinage CNC et qualité aéronautique dans les réseaux de fournisseurs.",
+   "nb_metiers": 5,
+   "metiers": [
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17"
+   ]
+  },
+  {
+   "code": "TEX",
+   "nom": "Textile & cuir",
+   "couleur": "#B4467A",
+   "description": "Confection, modélisme, qualité textile et gestion de production.",
+   "nb_metiers": 4,
+   "metiers": [
+    "M18",
+    "M19",
+    "M20",
+    "M21"
+   ]
+  },
+  {
+   "code": "AGRO",
+   "nom": "Agroalimentaire",
+   "couleur": "#3F8F4F",
+   "description": "Transformation, qualité HACCP, chaîne du froid et conduite de ligne.",
+   "nb_metiers": 4,
+   "metiers": [
+    "M22",
+    "M23",
+    "M24",
+    "M25"
+   ]
+  },
+  {
+   "code": "TOUR",
+   "nom": "Tourisme & services",
+   "couleur": "#C4622D",
+   "description": "Hôtellerie, restauration, animation et développement touristique.",
+   "nb_metiers": 4,
+   "metiers": [
+    "M26",
+    "M27",
+    "M28",
+    "M29"
+   ]
+  },
+  {
+   "code": "NUM",
+   "nom": "Numérique & données",
+   "couleur": "#0F8FA8",
+   "description": "Développement logiciel, données, cybersécurité, infrastructure et expérience utilisateur.",
+   "nb_metiers": 5,
+   "metiers": [
+    "M30",
+    "M31",
+    "M32",
+    "M33",
+    "M34"
+   ]
+  },
+  {
+   "code": "ENR",
+   "nom": "Énergies renouvelables",
+   "couleur": "#A8862B",
+   "description": "Solaire, éolien, efficacité énergétique et maintenance des installations.",
+   "nb_metiers": 3,
+   "metiers": [
+    "M35",
+    "M36",
+    "M37"
+   ]
+  }
+ ],
+ "formations": [
+  {
+   "code": "F001",
+   "organisme": "Université Abdelmalek Essaâdi — FST Tanger",
+   "type": "Université",
+   "province": "TNG"
+  },
+  {
+   "code": "F002",
+   "organisme": "Université Abdelmalek Essaâdi — ENSA Tanger",
+   "type": "Université",
+   "province": "TNG"
+  },
+  {
+   "code": "F003",
+   "organisme": "Université Abdelmalek Essaâdi — ENCG Tanger",
+   "type": "Université",
+   "province": "TNG"
+  },
+  {
+   "code": "F004",
+   "organisme": "Université Abdelmalek Essaâdi — FLSH Tétouan",
+   "type": "Université",
+   "province": "TET"
+  },
+  {
+   "code": "F005",
+   "organisme": "Université Abdelmalek Essaâdi — ENSA Al Hoceïma",
+   "type": "Université",
+   "province": "HOC"
+  },
+  {
+   "code": "F006",
+   "organisme": "Institut de Technologie Appliquée — Tanger Med",
+   "type": "Privé/partenarial",
+   "province": "FAH"
+  },
+  {
+   "code": "F007",
+   "organisme": "Centre de formation Tanger Automotive City",
+   "type": "Privé/partenarial",
+   "province": "TNG"
+  }
+ ],
+ "qualite": {
+  "cellules_attendues": 216,
+  "cellules_renseignees": 207,
+  "completude": 0.9583,
+  "provinces_couvertes": 8,
+  "annees_couvertes": 9,
+  "sources_verifiees": 5,
+  "controle_population": {
+   "somme_provinces": 4030222,
+   "total_region": 4030222,
+   "ecart": 0,
+   "coherent": true
+  },
+  "previsions_ajustees": 15,
+  "mape_moyen": 16.0
+ },
+ "kpi": [
+  {
+   "dimension": "Sources",
+   "objectif": "Traçabilité documentaire",
+   "mesure": "5 fichiers officiels, empreinte SHA-256 consignée",
+   "valeur": 5,
+   "unite": "sources"
+  },
+  {
+   "dimension": "Couverture",
+   "objectif": "Décrire les territoires",
+   "mesure": "8 provinces × 9 années",
+   "valeur": 8,
+   "unite": "provinces"
+  },
+  {
+   "dimension": "Complétude",
+   "objectif": "Fiabiliser les séries",
+   "mesure": "207 / 216 cellules renseignées",
+   "valeur": 95.8,
+   "unite": "%"
+  },
+  {
+   "dimension": "Prévision",
+   "objectif": "Estimer les tendances",
+   "mesure": "backtest 2024-2025, MAPE moyen 16.0 %",
+   "valeur": 16.0,
+   "unite": "% MAPE"
+  },
+  {
+   "dimension": "Transparence",
+   "objectif": "Assumer les manques",
+   "mesure": "2 sources identifiées mais non disponibles",
+   "valeur": 2,
+   "unite": "volets ouverts"
+  }
+ ]
+}

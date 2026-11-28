@@ -1,0 +1,130 @@
+code,nom,metiers
+C001,Manutention portuaire,M01
+C002,Procédures douanières,M01
+C003,Sécurité portuaire,M01
+C004,Systèmes d'information portuaire,M01
+C005,Anglais professionnel,M01;M06
+C006,Transport maritime,M02
+C007,Transport ferroviaire,M02
+C008,Gestion des flux,M02
+C009,Réglementation transport,M02
+C010,Planification logistique,M02
+C011,Gestion des stocks,M03;M28
+C012,WMS,M03
+C013,Préparation de commandes,M03
+C014,Optimisation d'entrepôt,M03
+C015,Excel avancé,M03
+C016,Maintenance préventive,M04;M08;M09;M12;M24;M35
+C017,Électricité industrielle,M04
+C018,Hydraulique,M04
+C019,Diagnostic de pannes,M04;M08;M12;M24;M36
+C020,GMAO,M04;M12;M24;M36
+C021,SQL,M05;M30;M31
+C022,Python,M05;M31
+C023,Tableaux de bord,M05;M31
+C024,Prévision de la demande,M05
+C025,Optimisation des coûts logistiques,M05
+C026,Code des douanes,M06
+C027,Nomenclature tarifaire,M06
+C028,Documents d'import-export,M06
+C029,Dédouanement,M06
+C030,Lecture de schémas,M07
+C031,Assemblage de faisceaux,M07
+C032,Contrôle visuel,M07;M18;M23
+C033,Respect des standards qualité,M07
+C034,Sécurité au poste,M07;M18;M23
+C035,Électromécanique,M08
+C036,Automatisme industriel,M08;M09
+C037,Lecture de plans,M08;M13;M14;M16;M35
+C038,Programmation robot,M09
+C039,Vision industrielle,M09
+C040,Sécurité machine,M09;M16
+C041,Contrôle dimensionnel,M10;M15
+C042,Métrologie,M10;M15;M16;M20;M22
+C043,AMDEC,M10
+C044,Normes IATF 16949,M10
+C045,Analyse des causes racines,M10;M15;M20
+C046,Lean manufacturing,M11;M17;M21
+C047,Étude de temps et mouvements,M11
+C048,Amélioration continue,M11
+C049,Gestion de projet industriel,M11;M17
+C050,Analyse de données,M11;M29
+C051,Pneumatique,M12
+C052,Habilitation électrique,M12;M35;M36
+C053,Assemblage structural,M13
+C054,Perçage et rivetage,M13
+C055,Standards qualité aéronautique,M13
+C056,Anglais technique,M13;M17;M32
+C057,Mise en œuvre composite,M14
+C058,Drapage,M14
+C059,Cuisson autoclave,M14
+C060,Contrôle non destructif,M14
+C061,Normes EN 9100,M15;M17
+C062,Traçabilité,M15;M22;M23
+C063,Programmation CNC,M16
+C064,Outillage,M16
+C065,Industrialisation,M17
+C066,Couture industrielle,M18
+C067,Lecture de fiches techniques,M18;M19
+C068,Cadence de production,M18
+C069,Patronage,M19
+C070,Tissus et matières,M19
+C071,Logiciels de modélisme,M19
+C072,Tendance et produit,M19
+C073,Contrôle qualité textile,M20
+C074,Normes ISO 9001,M20
+C075,Fiches techniques,M20
+C076,Gestion de production,M21
+C077,Management d'équipe,M21;M25;M27;M28
+C078,Planification des ordres,M21
+C079,Indicateurs de performance,M21
+C080,HACCP,M22;M25;M27
+C081,Normes ISO 22000,M22;M25
+C082,Analyses microbiologiques,M22
+C083,Conduite de ligne,M23
+C084,Maintenance de premier niveau,M23
+C085,Froid industriel,M24
+C086,Habilitation fluides frigorigènes,M24
+C087,Audit qualité,M25
+C088,Gestion des risques,M25
+C089,Accueil client,M26;M28
+C090,Logiciel de gestion hôtelière,M26
+C091,Français et anglais,M26;M29
+C092,Espagnol,M26
+C093,Gestion des réservations,M26
+C094,Techniques culinaires,M27
+C095,Coût matière,M27
+C096,Hygiène alimentaire,M27
+C097,Standards d'entretien,M28
+C098,Hygiène et sécurité,M28
+C099,Ingénierie touristique,M29
+C100,Marketing territorial,M29
+C101,Gestion de projet,M29;M37
+C102,JavaScript,M30
+C103,React,M30
+C104,API REST,M30
+C105,Git,M30
+C106,Statistiques,M31
+C107,Data visualisation,M31
+C108,Sécurité des réseaux,M32
+C109,Gestion des identités,M32
+C110,Analyse de vulnérabilités,M32
+C111,Normes ISO 27001,M32
+C112,Administration Linux,M33
+C113,Réseaux TCP/IP,M33
+C114,Virtualisation,M33
+C115,Sauvegarde et supervision,M33
+C116,Scripting,M33
+C117,Recherche utilisateur,M34
+C118,Prototypage,M34
+C119,Design system,M34
+C120,Accessibilité,M34
+C121,Tests utilisateurs,M34
+C122,Photovoltaïque,M35
+C123,Dimensionnement d'installations,M35
+C124,Maintenance éolienne,M36
+C125,Travail en hauteur,M36
+C126,Efficacité énergétique,M37
+C127,Audit énergétique,M37
+C128,Modélisation,M37
+C129,Réglementation énergétique,M37

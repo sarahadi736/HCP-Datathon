@@ -1,0 +1,97 @@
+{
+ "sources": [
+  {
+   "id": "HCP-RGPH2024-POP",
+   "nom": "Population légale du Royaume — RGPH 2024",
+   "url": "https://www.hcp.ma/file/242341/",
+   "institution": "Haut-Commissariat au Plan",
+   "licence": "Usage public avec citation (HCP)",
+   "millesime": "RGPH 2024",
+   "granularite": "Région / province / commune",
+   "usage": "Population légale et ménages par province",
+   "limites": "Recensement au 1er septembre 2024 : photographie, non une série annuelle.",
+   "fichier_local": "data_raw/population_rgph2024.xlsx",
+   "octets": 166693,
+   "sha256": "7e9d3d402cc2fd0d9c4fc941c4f23c6a5e5ddcbefbba80b7540267f8e2728dca",
+   "telecharge_le": "2026-11-11"
+  },
+  {
+   "id": "HCP-TXCH",
+   "nom": "Taux de chômage selon les provinces/préfectures et le milieu",
+   "url": "https://data.gov.ma/data/dataset/a5f57c4c-f82c-4e0b-afc4-1e09f5de98a4/resource/8ee85745-bf8c-4f50-a094-04c6af0afe4a/download/i_imt_txch_02_data.xlsx",
+   "institution": "Haut-Commissariat au Plan (via data.gov.ma)",
+   "licence": "Open Data Commons ODbL 1.0",
+   "millesime": "2017-2025",
+   "granularite": "Province / préfecture, milieu de résidence",
+   "usage": "Taux de chômage annuel par province",
+   "limites": "Estimations d'enquête : intervalle de confiance non nul, cases vides signalées par « - ».",
+   "fichier_local": "data_raw/taux_chomage_province.xlsx",
+   "octets": 12828,
+   "sha256": "3e64e5242a4b738533547b765c21bca0f509ceaedd84d448961e1992577eefc0",
+   "telecharge_le": "2026-11-11"
+  },
+  {
+   "id": "HCP-TXACT",
+   "nom": "Taux d'activité selon les provinces/préfectures et le milieu",
+   "url": "https://data.gov.ma/data/dataset/454e0139-311c-41f8-becf-6ce398a3169e/resource/1f7a4d39-2545-4082-b36c-1a9e9a803791/download/i_imt_txact_02_data.xlsx",
+   "institution": "Haut-Commissariat au Plan (via data.gov.ma)",
+   "licence": "Open Data Commons ODbL 1.0",
+   "millesime": "2017-2025",
+   "granularite": "Province / préfecture, milieu de résidence",
+   "usage": "Taux d'activité annuel par province",
+   "limites": "Estimations d'enquête ; rupture de série possible sur certaines provinces.",
+   "fichier_local": "data_raw/taux_activite_province.xlsx",
+   "octets": 14689,
+   "sha256": "f10d74f10113ac9fbcdf2d9c02d80c2b02b100d477e5e74aaf43cfa7f3c19c1b",
+   "telecharge_le": "2026-11-11"
+  },
+  {
+   "id": "HCP-TXEMP",
+   "nom": "Taux d'emploi selon les provinces/préfectures et le milieu",
+   "url": "https://data.gov.ma/data/dataset/ed1fd781-455c-4560-99e4-6fc52efe1d86/resource/6b4f1e7a-2f4a-42a5-b8ec-14c378534f5d/download/i_imt_txemp_02_data.xlsx",
+   "institution": "Haut-Commissariat au Plan (via data.gov.ma)",
+   "licence": "Open Data Commons ODbL 1.0",
+   "millesime": "2017-2025",
+   "granularite": "Province / préfecture, milieu de résidence",
+   "usage": "Taux d'emploi annuel par province",
+   "limites": "Estimations d'enquête ; cohérence avec le taux de chômage à vérifier province par province.",
+   "fichier_local": "data_raw/taux_emploi_province.xlsx",
+   "octets": 14726,
+   "sha256": "dd0500f81a70a8490575af83d0c20d7b4d9b9edf16843132cd1b64cc62a413ed",
+   "telecharge_le": "2026-11-11"
+  },
+  {
+   "id": "GEO-BOUNDARIES",
+   "nom": "Limites administratives ADM2 — Maroc",
+   "url": "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/MAR/ADM2/geoBoundaries-MAR-ADM2_simplified.geojson",
+   "institution": "geoBoundaries (OpenStreetMap, Wambacher)",
+   "licence": "ODbL 1.0",
+   "millesime": "2023",
+   "granularite": "Province / préfecture",
+   "usage": "Fond cartographique des provinces",
+   "limites": "Géométries simplifiées ; ne vaut pas document officiel de délimitation.",
+   "fichier_local": "data_raw/mar-adm2.geojson",
+   "octets": 587169,
+   "sha256": "0486dad7e941c1f9ec494a1106a7789737ff4224b878fc2081a1e30b88164dff",
+   "telecharge_le": "2026-11-11"
+  }
+ ],
+ "indisponibles": [
+  {
+   "id": "ANAPEC-OFFRES",
+   "nom": "Offres d'emploi publiées par l'ANAPEC",
+   "institution": "ANAPEC",
+   "statut": "non disponible en open data",
+   "constat": "Le portail anapec.org n'expose ni API ni fichier ouvert ; une extraction nécessite une convention de partenariat.",
+   "consequence": "Aucun volume d'offres n'est affiché dans le prototype."
+  },
+  {
+   "id": "OFPPT-CARTE",
+   "nom": "Carte de formation et places pédagogiques par filière",
+   "institution": "OFPPT",
+   "statut": "non disponible en open data",
+   "constat": "Les capacités sont communiquées au niveau national ou régional dans des communiqués, sans fichier structuré par filière et par province.",
+   "consequence": "Aucune capacité de formation n'est affichée ; le module reste à instruire avec l'OFPPT."
+  }
+ ]
+}

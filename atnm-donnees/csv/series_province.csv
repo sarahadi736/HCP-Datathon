@@ -1,0 +1,361 @@
+code,province,indicateur,annee,valeur
+TNG,Tanger-Assilah,chomage,2017,8.4
+TNG,Tanger-Assilah,chomage,2018,7.4
+TNG,Tanger-Assilah,chomage,2019,8.9
+TNG,Tanger-Assilah,chomage,2020,11.0
+TNG,Tanger-Assilah,chomage,2021,12.9
+TNG,Tanger-Assilah,chomage,2022,12.4
+TNG,Tanger-Assilah,chomage,2023,10.5
+TNG,Tanger-Assilah,chomage,2024,12.1
+TNG,Tanger-Assilah,chomage,2025,10.9
+TNG,Tanger-Assilah,activite,2017,41.9
+TNG,Tanger-Assilah,activite,2018,42.7
+TNG,Tanger-Assilah,activite,2019,43.4
+TNG,Tanger-Assilah,activite,2020,44.8
+TNG,Tanger-Assilah,activite,2021,45.8
+TNG,Tanger-Assilah,activite,2022,47.0
+TNG,Tanger-Assilah,activite,2023,46.8
+TNG,Tanger-Assilah,activite,2024,46.8
+TNG,Tanger-Assilah,activite,2025,44.4
+TNG,Tanger-Assilah,emploi,2017,38.4
+TNG,Tanger-Assilah,emploi,2018,39.6
+TNG,Tanger-Assilah,emploi,2019,39.5
+TNG,Tanger-Assilah,emploi,2020,39.9
+TNG,Tanger-Assilah,emploi,2021,39.9
+TNG,Tanger-Assilah,emploi,2022,41.2
+TNG,Tanger-Assilah,emploi,2023,41.9
+TNG,Tanger-Assilah,emploi,2024,41.2
+TNG,Tanger-Assilah,emploi,2025,39.6
+TNG,Tanger-Assilah,chomage_urbain,2017,8.4
+TNG,Tanger-Assilah,chomage_urbain,2018,7.5
+TNG,Tanger-Assilah,chomage_urbain,2019,9.3
+TNG,Tanger-Assilah,chomage_urbain,2020,11.2
+TNG,Tanger-Assilah,chomage_urbain,2021,13.4
+TNG,Tanger-Assilah,chomage_urbain,2022,12.6
+TNG,Tanger-Assilah,chomage_urbain,2023,10.7
+TNG,Tanger-Assilah,chomage_urbain,2024,12.4
+TNG,Tanger-Assilah,chomage_urbain,2025,11.1
+TNG,Tanger-Assilah,chomage_rural,2017,
+TNG,Tanger-Assilah,chomage_rural,2018,
+TNG,Tanger-Assilah,chomage_rural,2019,
+TNG,Tanger-Assilah,chomage_rural,2020,
+TNG,Tanger-Assilah,chomage_rural,2021,
+TNG,Tanger-Assilah,chomage_rural,2022,
+TNG,Tanger-Assilah,chomage_rural,2023,
+TNG,Tanger-Assilah,chomage_rural,2024,
+TNG,Tanger-Assilah,chomage_rural,2025,
+FAH,Fahs-Anjra,chomage,2017,
+FAH,Fahs-Anjra,chomage,2018,
+FAH,Fahs-Anjra,chomage,2019,
+FAH,Fahs-Anjra,chomage,2020,
+FAH,Fahs-Anjra,chomage,2021,
+FAH,Fahs-Anjra,chomage,2022,
+FAH,Fahs-Anjra,chomage,2023,
+FAH,Fahs-Anjra,chomage,2024,
+FAH,Fahs-Anjra,chomage,2025,
+FAH,Fahs-Anjra,activite,2017,45.8
+FAH,Fahs-Anjra,activite,2018,48.1
+FAH,Fahs-Anjra,activite,2019,41.9
+FAH,Fahs-Anjra,activite,2020,47.0
+FAH,Fahs-Anjra,activite,2021,41.2
+FAH,Fahs-Anjra,activite,2022,44.7
+FAH,Fahs-Anjra,activite,2023,45.5
+FAH,Fahs-Anjra,activite,2024,41.8
+FAH,Fahs-Anjra,activite,2025,38.2
+FAH,Fahs-Anjra,emploi,2017,43.4
+FAH,Fahs-Anjra,emploi,2018,44.4
+FAH,Fahs-Anjra,emploi,2019,41.4
+FAH,Fahs-Anjra,emploi,2020,43.1
+FAH,Fahs-Anjra,emploi,2021,38.6
+FAH,Fahs-Anjra,emploi,2022,40.9
+FAH,Fahs-Anjra,emploi,2023,41.0
+FAH,Fahs-Anjra,emploi,2024,38.5
+FAH,Fahs-Anjra,emploi,2025,33.4
+FAH,Fahs-Anjra,chomage_urbain,2017,
+FAH,Fahs-Anjra,chomage_urbain,2018,
+FAH,Fahs-Anjra,chomage_urbain,2019,
+FAH,Fahs-Anjra,chomage_urbain,2020,
+FAH,Fahs-Anjra,chomage_urbain,2021,
+FAH,Fahs-Anjra,chomage_urbain,2022,
+FAH,Fahs-Anjra,chomage_urbain,2023,
+FAH,Fahs-Anjra,chomage_urbain,2024,
+FAH,Fahs-Anjra,chomage_urbain,2025,
+FAH,Fahs-Anjra,chomage_rural,2017,
+FAH,Fahs-Anjra,chomage_rural,2018,
+FAH,Fahs-Anjra,chomage_rural,2019,
+FAH,Fahs-Anjra,chomage_rural,2020,
+FAH,Fahs-Anjra,chomage_rural,2021,
+FAH,Fahs-Anjra,chomage_rural,2022,
+FAH,Fahs-Anjra,chomage_rural,2023,
+FAH,Fahs-Anjra,chomage_rural,2024,
+FAH,Fahs-Anjra,chomage_rural,2025,
+MDF,M'diq-Fnideq,chomage,2017,10.1
+MDF,M'diq-Fnideq,chomage,2018,11.3
+MDF,M'diq-Fnideq,chomage,2019,13.1
+MDF,M'diq-Fnideq,chomage,2020,18.8
+MDF,M'diq-Fnideq,chomage,2021,19.7
+MDF,M'diq-Fnideq,chomage,2022,14.9
+MDF,M'diq-Fnideq,chomage,2023,18.4
+MDF,M'diq-Fnideq,chomage,2024,18.0
+MDF,M'diq-Fnideq,chomage,2025,15.3
+MDF,M'diq-Fnideq,activite,2017,46.9
+MDF,M'diq-Fnideq,activite,2018,47.1
+MDF,M'diq-Fnideq,activite,2019,48.1
+MDF,M'diq-Fnideq,activite,2020,47.4
+MDF,M'diq-Fnideq,activite,2021,48.3
+MDF,M'diq-Fnideq,activite,2022,46.3
+MDF,M'diq-Fnideq,activite,2023,45.4
+MDF,M'diq-Fnideq,activite,2024,44.5
+MDF,M'diq-Fnideq,activite,2025,45.3
+MDF,M'diq-Fnideq,emploi,2017,42.2
+MDF,M'diq-Fnideq,emploi,2018,41.8
+MDF,M'diq-Fnideq,emploi,2019,41.8
+MDF,M'diq-Fnideq,emploi,2020,38.5
+MDF,M'diq-Fnideq,emploi,2021,38.8
+MDF,M'diq-Fnideq,emploi,2022,39.4
+MDF,M'diq-Fnideq,emploi,2023,37.0
+MDF,M'diq-Fnideq,emploi,2024,36.5
+MDF,M'diq-Fnideq,emploi,2025,38.4
+MDF,M'diq-Fnideq,chomage_urbain,2017,10.2
+MDF,M'diq-Fnideq,chomage_urbain,2018,11.4
+MDF,M'diq-Fnideq,chomage_urbain,2019,12.8
+MDF,M'diq-Fnideq,chomage_urbain,2020,19.0
+MDF,M'diq-Fnideq,chomage_urbain,2021,20.7
+MDF,M'diq-Fnideq,chomage_urbain,2022,15.4
+MDF,M'diq-Fnideq,chomage_urbain,2023,18.8
+MDF,M'diq-Fnideq,chomage_urbain,2024,18.1
+MDF,M'diq-Fnideq,chomage_urbain,2025,15.6
+MDF,M'diq-Fnideq,chomage_rural,2017,
+MDF,M'diq-Fnideq,chomage_rural,2018,
+MDF,M'diq-Fnideq,chomage_rural,2019,
+MDF,M'diq-Fnideq,chomage_rural,2020,
+MDF,M'diq-Fnideq,chomage_rural,2021,
+MDF,M'diq-Fnideq,chomage_rural,2022,
+MDF,M'diq-Fnideq,chomage_rural,2023,
+MDF,M'diq-Fnideq,chomage_rural,2024,
+MDF,M'diq-Fnideq,chomage_rural,2025,
+TET,Tétouan,chomage,2017,11.4
+TET,Tétouan,chomage,2018,11.1
+TET,Tétouan,chomage,2019,11.7
+TET,Tétouan,chomage,2020,13.2
+TET,Tétouan,chomage,2021,11.7
+TET,Tétouan,chomage,2022,11.1
+TET,Tétouan,chomage,2023,12.8
+TET,Tétouan,chomage,2024,12.0
+TET,Tétouan,chomage,2025,11.2
+TET,Tétouan,activite,2017,47.3
+TET,Tétouan,activite,2018,46.8
+TET,Tétouan,activite,2019,47.2
+TET,Tétouan,activite,2020,48.0
+TET,Tétouan,activite,2021,49.7
+TET,Tétouan,activite,2022,49.3
+TET,Tétouan,activite,2023,47.0
+TET,Tétouan,activite,2024,46.7
+TET,Tétouan,activite,2025,46.9
+TET,Tétouan,emploi,2017,41.9
+TET,Tétouan,emploi,2018,41.6
+TET,Tétouan,emploi,2019,41.6
+TET,Tétouan,emploi,2020,41.7
+TET,Tétouan,emploi,2021,43.9
+TET,Tétouan,emploi,2022,43.9
+TET,Tétouan,emploi,2023,41.0
+TET,Tétouan,emploi,2024,41.1
+TET,Tétouan,emploi,2025,41.7
+TET,Tétouan,chomage_urbain,2017,15.1
+TET,Tétouan,chomage_urbain,2018,14.4
+TET,Tétouan,chomage_urbain,2019,15.3
+TET,Tétouan,chomage_urbain,2020,16.5
+TET,Tétouan,chomage_urbain,2021,15.6
+TET,Tétouan,chomage_urbain,2022,14.3
+TET,Tétouan,chomage_urbain,2023,16.5
+TET,Tétouan,chomage_urbain,2024,15.5
+TET,Tétouan,chomage_urbain,2025,14.5
+TET,Tétouan,chomage_rural,2017,
+TET,Tétouan,chomage_rural,2018,
+TET,Tétouan,chomage_rural,2019,
+TET,Tétouan,chomage_rural,2020,
+TET,Tétouan,chomage_rural,2021,
+TET,Tétouan,chomage_rural,2022,
+TET,Tétouan,chomage_rural,2023,
+TET,Tétouan,chomage_rural,2024,
+TET,Tétouan,chomage_rural,2025,
+CHE,Chefchaouen,chomage,2017,3.9
+CHE,Chefchaouen,chomage,2018,3.8
+CHE,Chefchaouen,chomage,2019,4.7
+CHE,Chefchaouen,chomage,2020,5.5
+CHE,Chefchaouen,chomage,2021,4.6
+CHE,Chefchaouen,chomage,2022,5.0
+CHE,Chefchaouen,chomage,2023,6.0
+CHE,Chefchaouen,chomage,2024,6.0
+CHE,Chefchaouen,chomage,2025,4.6
+CHE,Chefchaouen,activite,2017,55.0
+CHE,Chefchaouen,activite,2018,54.6
+CHE,Chefchaouen,activite,2019,52.1
+CHE,Chefchaouen,activite,2020,49.1
+CHE,Chefchaouen,activite,2021,58.7
+CHE,Chefchaouen,activite,2022,60.2
+CHE,Chefchaouen,activite,2023,58.7
+CHE,Chefchaouen,activite,2024,60.1
+CHE,Chefchaouen,activite,2025,58.8
+CHE,Chefchaouen,emploi,2017,52.8
+CHE,Chefchaouen,emploi,2018,52.6
+CHE,Chefchaouen,emploi,2019,49.6
+CHE,Chefchaouen,emploi,2020,46.4
+CHE,Chefchaouen,emploi,2021,56.0
+CHE,Chefchaouen,emploi,2022,57.2
+CHE,Chefchaouen,emploi,2023,55.2
+CHE,Chefchaouen,emploi,2024,56.5
+CHE,Chefchaouen,emploi,2025,56.1
+CHE,Chefchaouen,chomage_urbain,2017,
+CHE,Chefchaouen,chomage_urbain,2018,13.8
+CHE,Chefchaouen,chomage_urbain,2019,14.8
+CHE,Chefchaouen,chomage_urbain,2020,18.0
+CHE,Chefchaouen,chomage_urbain,2021,21.5
+CHE,Chefchaouen,chomage_urbain,2022,25.6
+CHE,Chefchaouen,chomage_urbain,2023,27.9
+CHE,Chefchaouen,chomage_urbain,2024,29.0
+CHE,Chefchaouen,chomage_urbain,2025,19.4
+CHE,Chefchaouen,chomage_rural,2017,2.8
+CHE,Chefchaouen,chomage_rural,2018,
+CHE,Chefchaouen,chomage_rural,2019,3.2
+CHE,Chefchaouen,chomage_rural,2020,3.2
+CHE,Chefchaouen,chomage_rural,2021,2.5
+CHE,Chefchaouen,chomage_rural,2022,2.2
+CHE,Chefchaouen,chomage_rural,2023,2.8
+CHE,Chefchaouen,chomage_rural,2024,2.8
+CHE,Chefchaouen,chomage_rural,2025,2.3
+LAR,Larache,chomage,2017,9.1
+LAR,Larache,chomage,2018,6.5
+LAR,Larache,chomage,2019,6.5
+LAR,Larache,chomage,2020,9.2
+LAR,Larache,chomage,2021,9.2
+LAR,Larache,chomage,2022,9.6
+LAR,Larache,chomage,2023,10.1
+LAR,Larache,chomage,2024,9.1
+LAR,Larache,chomage,2025,8.7
+LAR,Larache,activite,2017,42.8
+LAR,Larache,activite,2018,43.4
+LAR,Larache,activite,2019,42.5
+LAR,Larache,activite,2020,46.8
+LAR,Larache,activite,2021,49.1
+LAR,Larache,activite,2022,47.5
+LAR,Larache,activite,2023,46.1
+LAR,Larache,activite,2024,45.5
+LAR,Larache,activite,2025,46.1
+LAR,Larache,emploi,2017,38.9
+LAR,Larache,emploi,2018,40.5
+LAR,Larache,emploi,2019,39.7
+LAR,Larache,emploi,2020,42.5
+LAR,Larache,emploi,2021,44.6
+LAR,Larache,emploi,2022,42.9
+LAR,Larache,emploi,2023,41.5
+LAR,Larache,emploi,2024,41.4
+LAR,Larache,emploi,2025,42.1
+LAR,Larache,chomage_urbain,2017,12.5
+LAR,Larache,chomage_urbain,2018,10.2
+LAR,Larache,chomage_urbain,2019,10.2
+LAR,Larache,chomage_urbain,2020,14.0
+LAR,Larache,chomage_urbain,2021,15.0
+LAR,Larache,chomage_urbain,2022,13.7
+LAR,Larache,chomage_urbain,2023,14.4
+LAR,Larache,chomage_urbain,2024,11.7
+LAR,Larache,chomage_urbain,2025,12.4
+LAR,Larache,chomage_rural,2017,5.2
+LAR,Larache,chomage_rural,2018,
+LAR,Larache,chomage_rural,2019,
+LAR,Larache,chomage_rural,2020,4.0
+LAR,Larache,chomage_rural,2021,
+LAR,Larache,chomage_rural,2022,4.7
+LAR,Larache,chomage_rural,2023,4.8
+LAR,Larache,chomage_rural,2024,6.1
+LAR,Larache,chomage_rural,2025,4.4
+HOC,Al Hoceïma,chomage,2017,7.8
+HOC,Al Hoceïma,chomage,2018,7.0
+HOC,Al Hoceïma,chomage,2019,8.4
+HOC,Al Hoceïma,chomage,2020,11.4
+HOC,Al Hoceïma,chomage,2021,10.0
+HOC,Al Hoceïma,chomage,2022,8.5
+HOC,Al Hoceïma,chomage,2023,10.2
+HOC,Al Hoceïma,chomage,2024,8.0
+HOC,Al Hoceïma,chomage,2025,6.7
+HOC,Al Hoceïma,activite,2017,52.4
+HOC,Al Hoceïma,activite,2018,52.3
+HOC,Al Hoceïma,activite,2019,48.2
+HOC,Al Hoceïma,activite,2020,45.4
+HOC,Al Hoceïma,activite,2021,50.5
+HOC,Al Hoceïma,activite,2022,52.5
+HOC,Al Hoceïma,activite,2023,49.9
+HOC,Al Hoceïma,activite,2024,49.1
+HOC,Al Hoceïma,activite,2025,48.1
+HOC,Al Hoceïma,emploi,2017,48.3
+HOC,Al Hoceïma,emploi,2018,48.6
+HOC,Al Hoceïma,emploi,2019,44.1
+HOC,Al Hoceïma,emploi,2020,40.2
+HOC,Al Hoceïma,emploi,2021,45.4
+HOC,Al Hoceïma,emploi,2022,48.1
+HOC,Al Hoceïma,emploi,2023,44.8
+HOC,Al Hoceïma,emploi,2024,45.2
+HOC,Al Hoceïma,emploi,2025,44.8
+HOC,Al Hoceïma,chomage_urbain,2017,15.6
+HOC,Al Hoceïma,chomage_urbain,2018,14.3
+HOC,Al Hoceïma,chomage_urbain,2019,15.7
+HOC,Al Hoceïma,chomage_urbain,2020,17.0
+HOC,Al Hoceïma,chomage_urbain,2021,21.0
+HOC,Al Hoceïma,chomage_urbain,2022,19.4
+HOC,Al Hoceïma,chomage_urbain,2023,21.8
+HOC,Al Hoceïma,chomage_urbain,2024,16.8
+HOC,Al Hoceïma,chomage_urbain,2025,14.5
+HOC,Al Hoceïma,chomage_rural,2017,4.6
+HOC,Al Hoceïma,chomage_rural,2018,4.0
+HOC,Al Hoceïma,chomage_rural,2019,4.9
+HOC,Al Hoceïma,chomage_rural,2020,7.7
+HOC,Al Hoceïma,chomage_rural,2021,4.8
+HOC,Al Hoceïma,chomage_rural,2022,3.7
+HOC,Al Hoceïma,chomage_rural,2023,5.0
+HOC,Al Hoceïma,chomage_rural,2024,3.9
+HOC,Al Hoceïma,chomage_rural,2025,
+OUZ,Ouezzane,chomage,2017,7.2
+OUZ,Ouezzane,chomage,2018,7.2
+OUZ,Ouezzane,chomage,2019,8.4
+OUZ,Ouezzane,chomage,2020,4.5
+OUZ,Ouezzane,chomage,2021,5.5
+OUZ,Ouezzane,chomage,2022,4.3
+OUZ,Ouezzane,chomage,2023,4.9
+OUZ,Ouezzane,chomage,2024,6.4
+OUZ,Ouezzane,chomage,2025,7.4
+OUZ,Ouezzane,activite,2017,47.0
+OUZ,Ouezzane,activite,2018,44.9
+OUZ,Ouezzane,activite,2019,43.5
+OUZ,Ouezzane,activite,2020,46.8
+OUZ,Ouezzane,activite,2021,54.8
+OUZ,Ouezzane,activite,2022,52.7
+OUZ,Ouezzane,activite,2023,50.4
+OUZ,Ouezzane,activite,2024,47.8
+OUZ,Ouezzane,activite,2025,47.9
+OUZ,Ouezzane,emploi,2017,43.6
+OUZ,Ouezzane,emploi,2018,41.7
+OUZ,Ouezzane,emploi,2019,39.8
+OUZ,Ouezzane,emploi,2020,44.7
+OUZ,Ouezzane,emploi,2021,51.7
+OUZ,Ouezzane,emploi,2022,50.4
+OUZ,Ouezzane,emploi,2023,47.9
+OUZ,Ouezzane,emploi,2024,44.7
+OUZ,Ouezzane,emploi,2025,44.3
+OUZ,Ouezzane,chomage_urbain,2017,18.8
+OUZ,Ouezzane,chomage_urbain,2018,
+OUZ,Ouezzane,chomage_urbain,2019,18.5
+OUZ,Ouezzane,chomage_urbain,2020,
+OUZ,Ouezzane,chomage_urbain,2021,14.7
+OUZ,Ouezzane,chomage_urbain,2022,11.8
+OUZ,Ouezzane,chomage_urbain,2023,
+OUZ,Ouezzane,chomage_urbain,2024,14.8
+OUZ,Ouezzane,chomage_urbain,2025,18.4
+OUZ,Ouezzane,chomage_rural,2017,
+OUZ,Ouezzane,chomage_rural,2018,4.4
+OUZ,Ouezzane,chomage_rural,2019,5.1
+OUZ,Ouezzane,chomage_rural,2020,
+OUZ,Ouezzane,chomage_rural,2021,
+OUZ,Ouezzane,chomage_rural,2022,
+OUZ,Ouezzane,chomage_rural,2023,
+OUZ,Ouezzane,chomage_rural,2024,
+OUZ,Ouezzane,chomage_rural,2025,

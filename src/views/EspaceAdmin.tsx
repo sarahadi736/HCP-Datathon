@@ -1,0 +1,229 @@
+import { useCallback, useEffect, useState } from "react";
+import { api, ErreurApi, type CompteAdmin, type Entreprise, type Role } from "../api";
+import { useSession } from "../session";
+import { Badge, Card, Empty, Kpi } from "../components/ui";
+import { Avatar } from "../components/Icons";
+
+type EntrepriseAdmin = Entreprise & { email: string; creeLe: string };
+
+const LABELS_ROLE: Record<Role, string> = {
+  candidat: "Candidat",
+  recruteur: "Recruteur",
+  admin: "Administrateur",
+};
+
+export default function EspaceAdmin() {
+  const { session } = useSession();
+  const [entreprises, setEntreprises] = useState<EntrepriseAdmin[]>([]);
+  const [comptes, setComptes] = useState<CompteAdmin[]>([]);
+  const [rechercheCompte, setRechercheCompte] = useState("");
+  const [rolesChoisis, setRolesChoisis] = useState<Record<string, Role>>({});
+  const [stats, setStats] = useState<{
+    comptes: Record<string, number>;
+    offres: Record<string, number>;
+    entreprises: Record<string, number>;
+    candidatures: number;
+  } | null>(null);
+  const [filtre, setFiltre] = useState("en_attente");
+  const [message, setMessage] = useState<string | null>(null);
+  const [erreur, setErreur] = useState<string | null>(null);
+  const [motifs, setMotifs] = useState<Record<string, string>>({});
+
+  const charger = useCallback(async () => {
+    try {
+      const [liste, statistiques, utilisateurs] = await Promise.all([
+        api.entreprisesAdmin(filtre),
+        api.statistiquesAdmin(),
+        api.utilisateursAdmin(rechercheCompte),
+      ]);
+      setEntreprises(liste.entreprises);
+      setStats(statistiques);
+      setComptes(utilisateurs.utilisateurs);
+    } catch (e) {
+      setErreur(e instanceof ErreurApi ? e.message : "Chargement impossible.");
+    }
+  }, [filtre, rechercheCompte]);
+
+  useEffect(() => {
+    void charger();
+  }, [charger]);
+
+  async function appliquerRole(compte: CompteAdmin, role: Role) {
+    setErreur(null);
+    try {
+      await api.changerRole(compte.id, role);
+      setMessage(`Rôle de ${compte.email} : ${LABELS_ROLE[role].toLowerCase()}.`);
+      await charger();
+    } catch (e) {
+      setErreur(e instanceof ErreurApi ? e.message : "Changement de rôle impossible.");
+    }
+  }
+
+  async function decider(id: string, statut: "verifiee" | "refusee") {
+    setErreur(null);
+    try {
+      await api.verifierEntreprise(id, statut, motifs[id] ?? "");
+      setMessage(statut === "verifiee" ? "Entreprise vérifiée." : "Entreprise refusée.");
+      await charger();
+    } catch (e) {
+      setErreur(e instanceof ErreurApi ? e.message : "Action impossible.");
+    }
+  }
+
+  return (
+    <div className="view">
+      <div className="space-greeting">
+        <Avatar nom="Administration ATNM" size={54} />
+        <div>
+          <h1>Recruteurs et vérification</h1>
+          <p>
+            Consultez les comptes recruteurs, vérifiez l'identité de l'entreprise, puis autorisez la
+            publication des offres.
+          </p>
+        </div>
+      </div>
+
+      {message && <p className="small" role="status">{message}</p>}
+      {erreur && <p className="small error-text" role="alert">{erreur}</p>}
+
+      <div className="grid grid-4">
+        <Kpi label="Comptes" value={`${Object.values(stats?.comptes ?? {}).reduce((a, b) => a + b, 0)}`} foot={`${stats?.comptes.recruteur ?? 0} recruteurs · ${stats?.comptes.candidat ?? 0} candidats`} />
+        <Kpi label="Entreprises vérifiées" value={`${stats?.entreprises.verifiee ?? 0}`} foot={`${stats?.entreprises.en_attente ?? 0} en attente`} />
+        <Kpi label="Offres publiées" value={`${stats?.offres.publiee ?? 0}`} foot={`${stats?.offres.cloturee ?? 0} clôturée(s)`} />
+        <Kpi label="Candidatures" value={`${stats?.candidatures ?? 0}`} foot="Toutes offres confondues" />
+      </div>
+
+      <div className="row">
+        {[
+          ["en_attente", "En attente"],
+          ["verifiee", "Vérifiées"],
+          ["refusee", "Refusées"],
+          ["", "Toutes"],
+        ].map(([cle, label]) => (
+          <button key={cle || "toutes"} className={`chip ${filtre === cle ? "active" : ""}`} onClick={() => setFiltre(cle)}>
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <Card title="Entreprises et recruteurs" sub="Vérifier l'identifiant légal et le représentant avant validation." flush>
+        {entreprises.length === 0 ? (
+          <Empty>Aucune entreprise dans cette catégorie.</Empty>
+        ) : (
+          <div className="stack" style={{ padding: 16 }}>
+            {entreprises.map((e) => (
+              <div key={e.id} className="exp-card">
+                <div className="row" style={{ justifyContent: "space-between" }}>
+                  <div>
+                    <div className="strong">{e.nom}</div>
+                    <div className="small muted">
+                      {e.secteur || "Secteur non précisé"} · {e.ville || "Ville non précisée"} · {e.email}
+                    </div>
+                  </div>
+                  <Badge tone={e.statut === "verifiee" ? "ok" : e.statut === "refusee" ? "critical" : "warn"}>
+                    {e.statut === "verifiee" ? "Vérifiée" : e.statut === "refusee" ? "Refusée" : "En attente"}
+                  </Badge>
+                </div>
+                <div className="form-2" style={{ marginTop: 10 }}>
+                  <div className="small"><span className="muted">ICE :</span> {e.identifiantLegal || "—"}</div>
+                  <div className="small"><span className="muted">Représentant :</span> {e.representant || "—"}</div>
+                  <div className="small"><span className="muted">Téléphone :</span> {e.telephone || "—"}</div>
+                  <div className="small"><span className="muted">Inscrite le :</span> {new Date(e.creeLe).toLocaleDateString("fr-FR")}</div>
+                </div>
+                <div className="row" style={{ marginTop: 10 }}>
+                  <input
+                    className="input grow"
+                    placeholder="Motif (obligatoire en cas de refus)"
+                    value={motifs[e.id] ?? ""}
+                    onChange={(ev) => setMotifs({ ...motifs, [e.id]: ev.target.value })}
+                  />
+                  <button className="btn primary" onClick={() => decider(e.id, "verifiee")}>Vérifier</button>
+                  <button className="btn danger" onClick={() => decider(e.id, "refusee")}>Refuser</button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </Card>
+
+      <Card
+        title="Comptes de la plateforme"
+        sub="Seul un administrateur peut nommer un autre administrateur ; chaque changement est journalisé."
+        flush
+      >
+        <div style={{ padding: 16 }}>
+          <div className="row" style={{ marginBottom: 10 }}>
+            <input
+              className="input grow"
+              placeholder="Rechercher un email…"
+              value={rechercheCompte}
+              onChange={(e) => setRechercheCompte(e.target.value)}
+            />
+            <button className="btn" onClick={() => void charger()}>Rechercher</button>
+          </div>
+          {comptes.length === 0 ? (
+            <Empty>Aucun compte.</Empty>
+          ) : (
+            <div className="table-wrap">
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>Email</th>
+                    <th>Rôle actuel</th>
+                    <th>Inscrit le</th>
+                    <th>Nouveau rôle</th>
+                    <th />
+                  </tr>
+                </thead>
+                <tbody>
+                  {comptes.map((c) => {
+                    const choisi = rolesChoisis[c.id] ?? c.role;
+                    const soiMeme = c.id === session?.utilisateur?.id;
+                    return (
+                      <tr key={c.id}>
+                        <td className="strong">
+                          {c.email}
+                          {soiMeme && <span className="small muted"> (vous)</span>}
+                        </td>
+                        <td>
+                          <Badge tone={c.role === "admin" ? "ok" : "neutral"}>{LABELS_ROLE[c.role]}</Badge>
+                        </td>
+                        <td className="nowrap">{new Date(c.creeLe).toLocaleDateString("fr-FR")}</td>
+                        <td>
+                          <select
+                            className="select"
+                            value={choisi}
+                            disabled={soiMeme}
+                            onChange={(e) =>
+                              setRolesChoisis({ ...rolesChoisis, [c.id]: e.target.value as Role })
+                            }
+                          >
+                            {(
+                              ["candidat", "recruteur", "admin"] as Role[]
+                            ).map((r) => (
+                              <option key={r} value={r}>{LABELS_ROLE[r]}</option>
+                            ))}
+                          </select>
+                        </td>
+                        <td>
+                          <button
+                            className="btn"
+                            disabled={soiMeme || choisi === c.role}
+                            onClick={() => void appliquerRole(c, choisi)}
+                          >
+                            Appliquer
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </Card>
+
+    </div>
+  );
+}

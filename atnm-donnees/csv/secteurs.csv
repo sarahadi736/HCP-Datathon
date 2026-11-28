@@ -1,0 +1,9 @@
+code,nom,couleur,description,nb_metiers,metiers
+LOG,Logistique & portuaire,#0E7C86,"Exploitation portuaire, transport multimodal, entreposage et chaînes d'approvisionnement autour de Tanger Med.",6,M01;M02;M03;M04;M05;M06
+AUT,Automobile & équipementiers,#1E6FD9,"Câblage, mécatronique, robotique, qualité et ingénierie des procédés (Tanger Automotive City, équipementiers).",6,M07;M08;M09;M10;M11;M12
+AERO,Aéronautique & sous-traitance,#5B4BC4,"Assemblage, composites, usinage CNC et qualité aéronautique dans les réseaux de fournisseurs.",5,M13;M14;M15;M16;M17
+TEX,Textile & cuir,#B4467A,"Confection, modélisme, qualité textile et gestion de production.",4,M18;M19;M20;M21
+AGRO,Agroalimentaire,#3F8F4F,"Transformation, qualité HACCP, chaîne du froid et conduite de ligne.",4,M22;M23;M24;M25
+TOUR,Tourisme & services,#C4622D,"Hôtellerie, restauration, animation et développement touristique.",4,M26;M27;M28;M29
+NUM,Numérique & données,#0F8FA8,"Développement logiciel, données, cybersécurité, infrastructure et expérience utilisateur.",5,M30;M31;M32;M33;M34
+ENR,Énergies renouvelables,#A8862B,"Solaire, éolien, efficacité énergétique et maintenance des installations.",3,M35;M36;M37

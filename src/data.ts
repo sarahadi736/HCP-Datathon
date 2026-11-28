@@ -1,0 +1,230 @@
+/** Types et accès aux données du prototype ATNM (sources officielles HCP). */
+
+export type Niveau = "CAP" | "Technicien" | "Bac+3" | "Bac+5";
+export type Annee = string;
+
+export interface SourceItem {
+  id: string;
+  nom: string;
+  institution: string;
+  licence: string;
+  millesime: string;
+  granularite: string;
+  usage: string;
+  limites: string;
+  url: string;
+  fichier_local: string;
+  octets: number;
+  sha256: string;
+  telecharge_le: string;
+}
+
+export type Serie = Record<Annee, number | null>;
+
+export interface Province {
+  code: string;
+  nom: string;
+  type: string;
+  pole: string;
+  population: number;
+  menages: number | null;
+  part_population: number;
+  series: {
+    chomage: Serie;
+    activite: Serie;
+    emploi: Serie;
+    chomage_urbain: Serie;
+    chomage_rural: Serie;
+  };
+  dernier: {
+    annee: number;
+    taux_chomage: number | null;
+    taux_activite: number | null;
+    taux_emploi: number | null;
+  };
+  evolution: {
+    delta_chomage_pts: number | null;
+    delta_activite_pts: number | null;
+    delta_emploi_pts: number | null;
+  };
+  ecart_urbain_rural: { urbain: number | null; rural: number | null; ecart: number | null };
+  rang_chomage?: number;
+}
+
+export interface Metier {
+  code: string;
+  nom: string;
+  secteur: string;
+  famille: string;
+  niveau: Niveau;
+  description: string;
+  competences: { code: string; nom: string }[];
+}
+
+export interface Secteur {
+  code: string;
+  nom: string;
+  couleur: string;
+  description: string;
+  nb_metiers: number;
+  metiers: string[];
+}
+
+export interface Competence {
+  code: string;
+  nom: string;
+  metiers: string[];
+}
+
+export interface Formation {
+  code: string;
+  organisme: string;
+  type: string;
+  province: string;
+}
+
+export interface Prevision {
+  code: string;
+  nom: string;
+  indicateur: "chomage" | "emploi";
+  indicateur_label: string;
+  historique: { annee: number; valeur: number }[];
+  prevision: { annee: number; yhat: number; lo: number; hi: number }[];
+  metriques: { mae: number; rmse: number; mape: number; mae_naif: number; gain_vs_naif: number };
+  tendance_annuelle: number;
+  fiabilite: "élevée" | "moyenne" | "faible";
+  n_observations: number;
+}
+
+export interface Dataset {
+  meta: {
+    titre: string;
+    sous_titre: string;
+    region: string;
+    perimetre: string[];
+    version: string;
+    genere_le: string;
+    annees: number[];
+    annee_reference: number;
+    population_region: number;
+    avertissement: string;
+    limites_principales: string[];
+  };
+  sources: SourceItem[];
+  annees: number[];
+  region: {
+    series: { chomage: Serie; activite: Serie; emploi: Serie };
+    dernier: { annee: number; taux_chomage: number | null; taux_activite: number | null; taux_emploi: number | null };
+    evolution: { delta_chomage_pts: number | null };
+    population: number;
+  };
+  provinces: Province[];
+  previsions: Prevision[];
+  metiers: Metier[];
+  competences: Competence[];
+  secteurs: Secteur[];
+  formations: Formation[];
+  qualite: {
+    cellules_attendues: number;
+    cellules_renseignees: number;
+    completude: number;
+    provinces_couvertes: number;
+    annees_couvertes: number;
+    sources_verifiees: number;
+    controle_population: { somme_provinces: number; total_region: number; ecart: number; coherent: boolean };
+    previsions_ajustees: number;
+    mape_moyen: number;
+  };
+  kpi: { dimension: string; objectif: string; mesure: string; valeur: number; unite: string }[];
+}
+
+export const fr = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
+export const fr1 = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+export const fmt = (n: number | null | undefined): string =>
+  n === null || n === undefined || Number.isNaN(n) ? "—" : fr.format(n);
+
+export const fmt2 = (n: number | null | undefined): string =>
+  n === null || n === undefined || Number.isNaN(n) ? "—" : n.toFixed(2).replace(".", ",");
+
+export const fmt1 = (n: number | null | undefined): string =>
+  n === null || n === undefined || Number.isNaN(n) ? "—" : fr1.format(n);
+
+export const pct = (n: number | null | undefined, digits = 1): string =>
+  n === null || n === undefined || Number.isNaN(n) ? "—" : `${n.toFixed(digits).replace(".", ",")} %`;
+
+export const delta = (n: number | null | undefined): string =>
+  n === null || n === undefined || Number.isNaN(n) ? "—" : `${n > 0 ? "+" : ""}${n.toFixed(1).replace(".", ",")} pts`;
+
+/** Niveau de tension sociale d'un taux de chômage (seuils de lecture, non officiels). */
+export function chomageTone(taux: number | null | undefined): "critical" | "warn" | "ok" | "low" | "neutral" {
+  if (taux === null || taux === undefined) return "neutral";
+  if (taux >= 18) return "critical";
+  if (taux >= 12) return "warn";
+  if (taux >= 8) return "ok";
+  return "low";
+}
+
+export const INDICATEURS = [
+  { key: "chomage", label: "Taux de chômage", unite: "%", aide: "Part des chômeurs dans la population active" },
+  { key: "activite", label: "Taux d'activité", unite: "%", aide: "Part des actifs dans la population de 15 ans et plus" },
+  { key: "emploi", label: "Taux d'emploi", unite: "%", aide: "Part des personnes en emploi dans la population de 15 ans et plus" },
+] as const;
+
+export type IndicateurKey = (typeof INDICATEURS)[number]["key"];
+
+/** Offres collectées par scraping sur les portails d'emploi (ReKrute, Emploi.ma). */
+export interface OffreMarche {
+  id: string;
+  titre: string;
+  entreprise: string;
+  ville: string;
+  province: string;
+  region: string;
+  source: string;
+  url: string;
+  date_publication?: string;
+  origine?: "collecte" | "import";
+}
+
+export interface Compteur {
+  libelle: string;
+  nb: number;
+}
+
+export interface OffresMarche {
+  meta: {
+    collecte_le: string;
+    sources: Compteur[];
+    nb_offres: number;
+    perimetre: string;
+    methode: string;
+    limites: string;
+    fichier?: string;
+    nouvelles?: number;
+    statuts_sources?: Record<string, string>;
+  };
+  agregats: {
+    par_source: Compteur[];
+    par_ville: Compteur[];
+    par_province: Compteur[];
+  };
+  offres: OffreMarche[];
+}
+
+/** Renvoie null si le fichier n'a pas encore été produit par le pipeline. */
+export async function loadOffresMarche(): Promise<OffresMarche | null> {
+  const res = await fetch(`${import.meta.env.BASE_URL}data/offres_marche.json`, { cache: "no-cache" });
+  if (!res.ok) return null;
+  return (await res.json()) as OffresMarche;
+}
+
+export async function loadData(): Promise<{ data: Dataset; geo: GeoJSON.FeatureCollection }> {
+  const [dataRes, geoRes] = await Promise.all([
+    fetch(`${import.meta.env.BASE_URL}data/dataset.json`),
+    fetch(`${import.meta.env.BASE_URL}data/provinces.geojson`),
+  ]);
+  if (!dataRes.ok) throw new Error(`dataset.json introuvable (${dataRes.status})`);
+  if (!geoRes.ok) throw new Error(`provinces.geojson introuvable (${geoRes.status})`);
+  return { data: (await dataRes.json()) as Dataset, geo: (await geoRes.json()) as GeoJSON.FeatureCollection };
+}

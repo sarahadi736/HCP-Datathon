@@ -1,0 +1,17 @@
+node_modules
+dist
+.DS_Store
+*.log
+__pycache__
+.venv
+.dev-server.log
+.dev-server.pid
+.api-server.log
+.api-server.pid
+worker/.wrangler
+worker/dist
+pipeline/.cache
+/freebuff-sites-build/
+atnm-base.sql
+comptes.sql
+comptes.csv

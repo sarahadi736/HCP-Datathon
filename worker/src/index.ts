@@ -1,0 +1,1128 @@
+/**
+ * API ATNM — Worker Cloudflare.
+ * Trois espaces : candidat, recruteur, administration.
+ * Le Worker sert aussi les assets statiques (build Vite) via env.ASSETS.
+ */
+
+import {
+  booleen, cookieSupprime, emailValide, entier, ErreurApi, erreur, identifiant, json,
+  listeTexte, lireCorps, lireListeJson, maintenant, origineAutorisee, texte, type Env,
+} from "./http";
+import {
+  creerSession, detruireSession, hacherMotDePasse, utilisateurCourant, verifierMotDePasse,
+  type Role, type Utilisateur,
+} from "./auth";
+
+type Ligne = Record<string, any>;
+
+const ROLES_PUBLICS: Role[] = ["candidat", "recruteur"];
+const STATUTS_CANDIDATURE = ["recue", "etudiee", "entretien", "acceptee", "refusee"] as const;
+const TAILLE_MAX_CV = 5 * 1024 * 1024;
+
+/* ------------------------------------------------------------------ outils */
+
+function exiger(utilisateur: Utilisateur | null, ...roles: Role[]): Utilisateur {
+  if (!utilisateur) throw new ErreurApi(401, "Connexion requise.");
+  if (roles.length && !roles.includes(utilisateur.role)) {
+    throw new ErreurApi(403, "Cet espace n'est pas accessible avec ce compte.");
+  }
+  return utilisateur;
+}
+
+async function entrepriseDe(env: Env, id: string): Promise<Ligne | null> {
+  return env.DB.prepare("SELECT * FROM entreprises WHERE id = ?").bind(id).first<Ligne>();
+}
+
+function entrepriseVerifiee(ligne: Ligne | null): Ligne {
+  if (!ligne) throw new ErreurApi(404, "Entreprise introuvable.");
+  if (ligne.statut !== "verifiee") {
+    throw new ErreurApi(
+      403,
+      "Votre entreprise doit être vérifiée avant d'accéder à cette fonctionnalité.",
+      { statut: ligne.statut, motif: ligne.motif || null },
+    );
+  }
+  return ligne;
+}
+
+async function journaliser(
+  env: Env,
+  acteur: Utilisateur | null,
+  action: string,
+  cible = "",
+  meta: Record<string, unknown> = {},
+): Promise<void> {
+  await env.DB.prepare(
+    "INSERT INTO journal (id, acteur_id, role, action, cible, meta, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?)",
+  )
+    .bind(
+      identifiant(),
+      acteur?.id ?? "anonyme",
+      acteur?.role ?? "anonyme",
+      action,
+      cible,
+      JSON.stringify(meta).slice(0, 2000),
+      maintenant(),
+    )
+    .run();
+}
+
+/* ------------------------------------------------------------- sérialisation */
+
+function versProfilCandidat(ligne: Ligne, proprietaire: boolean): Record<string, unknown> {
+  const base: Record<string, unknown> = {
+    id: ligne.id,
+    prenom: ligne.prenom,
+    nom: ligne.nom,
+    ville: ligne.ville,
+    province: ligne.province,
+    categorie: ligne.categorie,
+    niveauEtudes: ligne.niveau_etudes,
+    diplome: ligne.diplome,
+    specialite: ligne.specialite,
+    anneesExperience: ligne.annees_experience,
+    experiences: lireListeJson(ligne.experiences),
+    competences: lireListeJson(ligne.competences),
+    langues: lireListeJson(ligne.langues),
+    typesEmploi: lireListeJson(ligne.types_emploi),
+    secteurs: lireListeJson(ligne.secteurs),
+    disponibilite: ligne.disponibilite,
+    cv: ligne.cv_cle ? { nom: ligne.cv_nom, type: ligne.cv_type, taille: ligne.cv_taille } : null,
+    partage: {
+      profil: !!ligne.partage_profil,
+      email: !!ligne.partage_email,
+      telephone: !!ligne.partage_telephone,
+    },
+    consentementLe: ligne.consentement_le,
+    majLe: ligne.maj_le,
+  };
+  if (proprietaire) {
+    base.telephone = ligne.telephone;
+    base.email = ligne.email ?? null;
+    return base;
+  }
+  if (ligne.partage_telephone) base.telephone = ligne.telephone;
+  if (ligne.partage_email) base.email = ligne.email;
+  return base;
+}
+
+function versOffre(ligne: Ligne): Record<string, unknown> {
+  return {
+    id: ligne.id,
+    titre: ligne.titre,
+    description: ligne.description,
+    typeContrat: ligne.type_contrat,
+    secteur: ligne.secteur,
+    metierCode: ligne.metier_code,
+    ville: ligne.ville,
+    province: ligne.province,
+    niveauRequis: ligne.niveau_requis,
+    experienceMin: ligne.experience_min,
+    competences: lireListeJson(ligne.competences),
+    salaire: ligne.salaire,
+    places: ligne.places,
+    statut: ligne.statut,
+    creeLe: ligne.cree_le,
+    expireLe: ligne.expire_le,
+    entreprise: ligne.entreprise_nom
+      ? { id: ligne.entreprise_id, nom: ligne.entreprise_nom, ville: ligne.entreprise_ville, secteur: ligne.entreprise_secteur }
+      : undefined,
+  };
+}
+
+/* ------------------------------------------------------------------ routes */
+
+async function route(req: Request, env: Env, url: URL): Promise<Response> {
+  const methode = req.method.toUpperCase();
+  const chemin = url.pathname.replace(/\/+$/, "") || "/api";
+  const utilisateur = await utilisateurCourant(env, req);
+
+  if (methode !== "GET" && methode !== "HEAD" && !origineAutorisee(req, env)) {
+    return erreur(403, "Origine non autorisée.");
+  }
+
+  /* ---- santé ---------------------------------------------------------- */
+  if (methode === "GET" && chemin === "/api/sante") {
+    return json({ ok: true, service: "atnm", version: "1.0.0", maintenant: maintenant() });
+  }
+
+  /* ---- inscription / connexion ---------------------------------------- */
+  if (methode === "POST" && chemin === "/api/auth/inscription") {
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    const email = texte(corps.email, 190).toLowerCase();
+    const motDePasse = typeof corps.motDePasse === "string" ? corps.motDePasse : "";
+    const roleDemande = texte(corps.role, 20) as Role;
+
+    if (!emailValide(email)) throw new ErreurApi(400, "Adresse email invalide.");
+    if (motDePasse.length < 8) throw new ErreurApi(400, "Le mot de passe doit contenir au moins 8 caractères.");
+    if (!ROLES_PUBLICS.includes(roleDemande)) throw new ErreurApi(400, "Type de compte inconnu.");
+
+    // Aucun rôle privilégié n'est attribué à l'inscription : l'administration est créée par
+    // provisionnement serveur (scripts/creer-admin.mjs) ou nommée par un administrateur existant.
+    const role: Role = roleDemande;
+
+    const existe = await env.DB.prepare("SELECT id FROM utilisateurs WHERE email = ?").bind(email).first();
+    if (existe) throw new ErreurApi(409, "Un compte existe déjà avec cette adresse email.");
+
+    const id = identifiant();
+    const date = maintenant();
+    const hash = await hacherMotDePasse(motDePasse);
+    const requetes = [
+      env.DB.prepare(
+        "INSERT INTO utilisateurs (id, email, role, mot_de_passe, cree_le, actif) VALUES (?, ?, ?, ?, ?, 1)",
+      ).bind(id, email, role, hash, date),
+    ];
+
+    if (role === "candidat") {
+      requetes.push(
+        env.DB.prepare(
+          `INSERT INTO candidats (id, prenom, nom, ville, province, partage_profil, consentement_le, cree_le, maj_le)
+           VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?)`,
+        ).bind(
+          id,
+          texte(corps.prenom, 60),
+          texte(corps.nom, 60),
+          texte(corps.ville, 80),
+          texte(corps.province, 80),
+          date,
+          date,
+          date,
+        ),
+      );
+    } else if (role === "recruteur") {
+      requetes.push(
+        env.DB.prepare(
+          `INSERT INTO entreprises (id, nom, secteur, ville, adresse, identifiant_legal, representant,
+             telephone, email_pro, statut, cree_le, maj_le)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'en_attente', ?, ?)`,
+        ).bind(
+          id,
+          texte(corps.nomEntreprise, 140) || "Entreprise à compléter",
+          texte(corps.secteur, 80),
+          texte(corps.ville, 80),
+          texte(corps.adresse, 200),
+          texte(corps.identifiantLegal, 40),
+          texte(corps.representant, 120),
+          texte(corps.telephone, 30),
+          email,
+          date,
+          date,
+        ),
+      );
+    }
+
+    await env.DB.batch(requetes);
+    await journaliser(env, { id, email, role, cree_le: date, actif: 1 }, "compte.creation", id, { role });
+    const reponse = await creerSession(env, req, id);
+    const donnees = await reponse.json<Record<string, unknown>>();
+    return json({ ...donnees, utilisateur: { id, email, role } }, { headers: reponse.headers });
+  }
+
+  if (methode === "POST" && chemin === "/api/auth/connexion") {
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    const email = texte(corps.email, 190).toLowerCase();
+    const motDePasse = typeof corps.motDePasse === "string" ? corps.motDePasse : "";
+    const ligne = await env.DB.prepare("SELECT * FROM utilisateurs WHERE email = ?").bind(email).first<Ligne>();
+    const valide = ligne ? await verifierMotDePasse(motDePasse, ligne.mot_de_passe) : false;
+    if (!ligne || !valide || !ligne.actif) {
+      throw new ErreurApi(401, "Email ou mot de passe incorrect.");
+    }
+    await env.DB.prepare("UPDATE utilisateurs SET derniere_connexion = ? WHERE id = ?")
+      .bind(maintenant(), ligne.id)
+      .run();
+    const reponse = await creerSession(env, req, ligne.id);
+    const donnees = await reponse.json<Record<string, unknown>>();
+    return json(
+      { ...donnees, utilisateur: { id: ligne.id, email: ligne.email, role: ligne.role } },
+      { headers: reponse.headers },
+    );
+  }
+
+  if (methode === "POST" && chemin === "/api/auth/deconnexion") {
+    await detruireSession(env, req);
+    return json({ ok: true }, { headers: { "set-cookie": cookieSupprime() } });
+  }
+
+  // Initialisation du tout premier administrateur : possible uniquement tant qu'aucun
+  // compte administrateur n'existe. Ensuite, seuls les admins nomment les autres admins.
+  if (methode === "GET" && chemin === "/api/auth/etat-admin") {
+    const ligne = await env.DB.prepare("SELECT COUNT(*) AS n FROM utilisateurs WHERE role = 'admin'").first<{ n: number }>();
+    return json({ initialisationRequise: (ligne?.n ?? 0) === 0 });
+  }
+
+  if (methode === "POST" && chemin === "/api/auth/admin-initial") {
+    const deja = await env.DB.prepare("SELECT COUNT(*) AS n FROM utilisateurs WHERE role = 'admin'").first<{ n: number }>();
+    if ((deja?.n ?? 0) > 0) {
+      throw new ErreurApi(409, "Un administrateur existe déjà : connectez-vous avec son compte.");
+    }
+
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    const email = texte(corps.email, 190).toLowerCase();
+    const motDePasse = typeof corps.motDePasse === "string" ? corps.motDePasse : "";
+    if (!emailValide(email)) throw new ErreurApi(400, "Adresse email invalide.");
+    if (motDePasse.length < 8) throw new ErreurApi(400, "Le mot de passe doit contenir au moins 8 caractères.");
+
+    const existe = await env.DB.prepare("SELECT id FROM utilisateurs WHERE email = ?").bind(email).first();
+    if (existe) throw new ErreurApi(409, "Un compte existe déjà avec cette adresse email.");
+
+    const id = identifiant();
+    const date = maintenant();
+    await env.DB.prepare(
+      "INSERT INTO utilisateurs (id, email, role, mot_de_passe, cree_le, actif) VALUES (?, ?, 'admin', ?, ?, 1)",
+    )
+      .bind(id, email, await hacherMotDePasse(motDePasse), date)
+      .run();
+
+    // Deux initialisations simultanées ne doivent pas créer deux administrateurs.
+    const apres = await env.DB.prepare("SELECT COUNT(*) AS n FROM utilisateurs WHERE role = 'admin'").first<{ n: number }>();
+    if ((apres?.n ?? 0) > 1) {
+      await env.DB.prepare("DELETE FROM utilisateurs WHERE id = ?").bind(id).run();
+      throw new ErreurApi(409, "Un administrateur existe déjà : connectez-vous avec son compte.");
+    }
+
+    await journaliser(env, { id, email, role: "admin", cree_le: date, actif: 1 }, "compte.creation", id, {
+      role: "admin",
+      initial: true,
+    });
+    const reponse = await creerSession(env, req, id);
+    const donnees = await reponse.json<Record<string, unknown>>();
+    return json({ ...donnees, utilisateur: { id, email, role: "admin" } }, { headers: reponse.headers });
+  }
+
+  if (methode === "GET" && chemin === "/api/auth/moi") {
+    if (!utilisateur) return json({ utilisateur: null });
+    const charge: Record<string, unknown> = { utilisateur };
+    if (utilisateur.role === "candidat") {
+      const profil = await env.DB.prepare(
+        "SELECT c.*, u.email FROM candidats c JOIN utilisateurs u ON u.id = c.id WHERE c.id = ?",
+      )
+        .bind(utilisateur.id)
+        .first<Ligne>();
+      charge.profil = profil ? versProfilCandidat(profil, true) : null;
+    } else if (utilisateur.role === "recruteur" || utilisateur.role === "admin") {
+      const entreprise = await entrepriseDe(env, utilisateur.id);
+      charge.entreprise = entreprise
+        ? {
+            id: entreprise.id,
+            nom: entreprise.nom,
+            secteur: entreprise.secteur,
+            ville: entreprise.ville,
+            adresse: entreprise.adresse,
+            identifiantLegal: entreprise.identifiant_legal,
+            representant: entreprise.representant,
+            telephone: entreprise.telephone,
+            emailPro: entreprise.email_pro,
+            siteWeb: entreprise.site_web,
+            taille: entreprise.taille,
+            statut: entreprise.statut,
+            motif: entreprise.motif,
+            verifieLe: entreprise.verifie_le,
+          }
+        : null;
+    }
+    return json(charge);
+  }
+
+  /* ---- offres publiques ------------------------------------------------ */
+  if (methode === "GET" && chemin === "/api/offres") {
+    const q = texte(url.searchParams.get("q"), 120);
+    const ville = texte(url.searchParams.get("ville"), 80);
+    const secteur = texte(url.searchParams.get("secteur"), 80);
+    const typeContrat = texte(url.searchParams.get("type"), 40);
+    const limite = entier(url.searchParams.get("limite"), 1, 100, 50);
+
+    const filtres = [
+      "o.statut = 'publiee'",
+      "e.statut = 'verifiee'",
+      "(o.expire_le IS NULL OR o.expire_le > ?)",
+    ];
+    const valeurs: unknown[] = [maintenant()];
+    if (q) {
+      filtres.push("(o.titre LIKE ? OR o.description LIKE ? OR o.competences LIKE ?)");
+      valeurs.push(`%${q}%`, `%${q}%`, `%${q}%`);
+    }
+    if (ville) {
+      filtres.push("o.ville = ?");
+      valeurs.push(ville);
+    }
+    if (secteur) {
+      filtres.push("o.secteur = ?");
+      valeurs.push(secteur);
+    }
+    if (typeContrat) {
+      filtres.push("o.type_contrat = ?");
+      valeurs.push(typeContrat);
+    }
+    valeurs.push(limite);
+
+    const resultat = await env.DB.prepare(
+      `SELECT o.*, e.nom AS entreprise_nom, e.ville AS entreprise_ville, e.secteur AS entreprise_secteur
+         FROM offres o JOIN entreprises e ON e.id = o.entreprise_id
+        WHERE ${filtres.join(" AND ")}
+        ORDER BY o.cree_le DESC LIMIT ?`,
+    )
+      .bind(...valeurs)
+      .all<Ligne>();
+
+    return json({ offres: (resultat.results ?? []).map(versOffre), total: resultat.results?.length ?? 0 });
+  }
+
+  const offreDetail = /^\/api\/offres\/([0-9a-f-]{36})$/.exec(chemin);
+  if (methode === "GET" && offreDetail) {
+    const ligne = await env.DB.prepare(
+      `SELECT o.*, e.nom AS entreprise_nom, e.ville AS entreprise_ville, e.secteur AS entreprise_secteur
+         FROM offres o JOIN entreprises e ON e.id = o.entreprise_id
+        WHERE o.id = ? AND o.statut = 'publiee' AND e.statut = 'verifiee'`,
+    )
+      .bind(offreDetail[1])
+      .first<Ligne>();
+    if (!ligne) throw new ErreurApi(404, "Offre introuvable ou non publiée.");
+    const charge: Record<string, unknown> = { offre: versOffre(ligne) };
+    if (utilisateur?.role === "candidat") {
+      const candidature = await env.DB.prepare(
+        "SELECT id, statut, cree_le FROM candidatures WHERE offre_id = ? AND candidat_id = ?",
+      )
+        .bind(offreDetail[1], utilisateur.id)
+        .first();
+      charge.candidature = candidature ?? null;
+    }
+    return json(charge);
+  }
+
+  /* ---- espace candidat ------------------------------------------------- */
+  if (methode === "GET" && chemin === "/api/candidat/profil") {
+    const u = exiger(utilisateur, "candidat");
+    const ligne = await env.DB.prepare(
+      "SELECT c.*, u.email FROM candidats c JOIN utilisateurs u ON u.id = c.id WHERE c.id = ?",
+    )
+      .bind(u.id)
+      .first<Ligne>();
+    if (!ligne) throw new ErreurApi(404, "Profil introuvable.");
+    return json({ profil: versProfilCandidat(ligne, true) });
+  }
+
+  if (methode === "PUT" && chemin === "/api/candidat/profil") {
+    const u = exiger(utilisateur, "candidat");
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    const date = maintenant();
+
+    const prenom = texte(corps.prenom, 60);
+    const nom = texte(corps.nom, 60);
+    if (!prenom || !nom) throw new ErreurApi(400, "Le prénom et le nom sont obligatoires.");
+
+    const partage = (corps.partage ?? {}) as Record<string, unknown>;
+    // Opt-in : sans case cochée explicitement, le profil reste hors de la CVthèque.
+    const partageProfil = booleen(partage.profil ?? corps.partageProfil, false);
+    const partageEmail = booleen(partage.email ?? corps.partageEmail, false);
+    const partageTelephone = booleen(partage.telephone ?? corps.partageTelephone, false);
+
+    const experiences = Array.isArray(corps.experiences)
+      ? corps.experiences.slice(0, 12).map((x) => {
+          const e = (x ?? {}) as Record<string, unknown>;
+          return {
+            poste: texte(e.poste, 120),
+            organisation: texte(e.organisation, 120),
+            debut: texte(e.debut, 10),
+            fin: texte(e.fin, 10),
+            description: texte(e.description, 600),
+          };
+        })
+      : [];
+    const langues = Array.isArray(corps.langues)
+      ? corps.langues.slice(0, 10).map((x) => {
+          const l = (x ?? {}) as Record<string, unknown>;
+          return { langue: texte(l.langue, 60), niveau: texte(l.niveau, 40) };
+        })
+      : [];
+
+    await env.DB.prepare(
+      `UPDATE candidats SET
+         prenom = ?, nom = ?, telephone = ?, ville = ?, province = ?, categorie = ?,
+         niveau_etudes = ?, diplome = ?, specialite = ?, annees_experience = ?,
+         experiences = ?, competences = ?, langues = ?, types_emploi = ?, secteurs = ?,
+         disponibilite = ?, partage_profil = ?, partage_email = ?, partage_telephone = ?,
+         consentement_le = COALESCE(consentement_le, ?), maj_le = ?
+       WHERE id = ?`,
+    )
+      .bind(
+        prenom,
+        nom,
+        texte(corps.telephone, 30),
+        texte(corps.ville, 80),
+        texte(corps.province, 80),
+        texte(corps.categorie, 80),
+        texte(corps.niveauEtudes, 60),
+        texte(corps.diplome, 140),
+        texte(corps.specialite, 140),
+        entier(corps.anneesExperience, 0, 60, 0),
+        JSON.stringify(experiences),
+        JSON.stringify(listeTexte(corps.competences, 40, 80)),
+        JSON.stringify(langues),
+        JSON.stringify(listeTexte(corps.typesEmploi, 6, 40)),
+        JSON.stringify(listeTexte(corps.secteurs, 8, 40)),
+        texte(corps.disponibilite, 60),
+        partageProfil ? 1 : 0,
+        partageEmail ? 1 : 0,
+        partageTelephone ? 1 : 0,
+        date,
+        date,
+        u.id,
+      )
+      .run();
+
+    const ligne = await env.DB.prepare(
+      "SELECT c.*, u.email FROM candidats c JOIN utilisateurs u ON u.id = c.id WHERE c.id = ?",
+    )
+      .bind(u.id)
+      .first<Ligne>();
+    return json({ profil: ligne ? versProfilCandidat(ligne, true) : null });
+  }
+
+  if (methode === "POST" && chemin === "/api/candidat/cv") {
+    const u = exiger(utilisateur, "candidat");
+    const type = req.headers.get("content-type") ?? "";
+    if (!type.includes("multipart/form-data")) throw new ErreurApi(415, "Envoi de fichier attendu.");
+
+    const form = await req.formData();
+    const fichier = form.get("cv");
+    if (!(fichier instanceof File)) throw new ErreurApi(400, "Aucun fichier reçu.");
+    if (fichier.size === 0) throw new ErreurApi(400, "Fichier vide.");
+    if (fichier.size > TAILLE_MAX_CV) throw new ErreurApi(413, "Le CV ne doit pas dépasser 5 Mo.");
+
+    const debut = new Uint8Array(await fichier.slice(0, 4).arrayBuffer());
+    const estPdf = debut[0] === 0x25 && debut[1] === 0x50 && debut[2] === 0x44 && debut[3] === 0x46;
+    const estDocx = debut[0] === 0x50 && debut[1] === 0x4b && debut[2] === 0x03 && debut[3] === 0x04;
+    if (!estPdf && !estDocx) throw new ErreurApi(415, "Formats acceptés : PDF ou DOCX.");
+
+    const extension = estPdf ? "pdf" : "docx";
+    const cle = `cv/${u.id}/${crypto.randomUUID()}.${extension}`;
+    const ancien = await env.DB.prepare("SELECT cv_cle FROM candidats WHERE id = ?").bind(u.id).first<{ cv_cle: string | null }>();
+
+    await env.FILES.put(cle, await fichier.arrayBuffer(), {
+      httpMetadata: {
+        contentType: estPdf ? "application/pdf" : "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        contentDisposition: `attachment; filename="CV-ATNM.${extension}"`,
+      },
+    });
+    await env.DB.prepare(
+      "UPDATE candidats SET cv_cle = ?, cv_nom = ?, cv_type = ?, cv_taille = ?, maj_le = ? WHERE id = ?",
+    )
+      .bind(cle, texte(fichier.name, 140) || `CV.${extension}`, extension, fichier.size, maintenant(), u.id)
+      .run();
+    if (ancien?.cv_cle) await env.FILES.delete(ancien.cv_cle);
+
+    return json({ ok: true, cv: { nom: fichier.name, type: extension, taille: fichier.size } });
+  }
+
+  if (methode === "GET" && chemin === "/api/candidat/cv") {
+    const u = exiger(utilisateur);
+    const cible = url.searchParams.get("candidat");
+    let cle: string | null = null;
+
+    if (u.role === "candidat") {
+      const ligne = await env.DB.prepare("SELECT cv_cle FROM candidats WHERE id = ?").bind(u.id).first<{ cv_cle: string | null }>();
+      cle = ligne?.cv_cle ?? null;
+    } else if (u.role === "recruteur" && cible) {
+      await entrepriseVerifiee(await entrepriseDe(env, u.id));
+      const autorise = await env.DB.prepare(
+        `SELECT 1 FROM candidatures ca JOIN offres o ON o.id = ca.offre_id
+          WHERE ca.candidat_id = ? AND o.entreprise_id = ? LIMIT 1`,
+      )
+        .bind(cible, u.id)
+        .first();
+      if (!autorise) throw new ErreurApi(403, "Le CV n'est accessible qu'après une candidature.");
+      const ligne = await env.DB.prepare("SELECT cv_cle FROM candidats WHERE id = ?").bind(cible).first<{ cv_cle: string | null }>();
+      cle = ligne?.cv_cle ?? null;
+      await journaliser(env, u, "cv.consultation", cible);
+    } else {
+      throw new ErreurApi(403, "Accès refusé.");
+    }
+
+    if (!cle) throw new ErreurApi(404, "Aucun CV déposé.");
+    const objet = await env.FILES.get(cle);
+    if (!objet) throw new ErreurApi(404, "Fichier introuvable.");
+    return new Response(objet.body, {
+      headers: {
+        "content-type": objet.httpMetadata?.contentType ?? "application/octet-stream",
+        "content-disposition": `inline; filename="${(objet.httpMetadata?.contentDisposition ?? "CV").replace(/[^\w.\- ]/g, "")}"`,
+        "cache-control": "private, no-store",
+      },
+    });
+  }
+
+  if (methode === "DELETE" && chemin === "/api/candidat/cv") {
+    const u = exiger(utilisateur, "candidat");
+    const ligne = await env.DB.prepare("SELECT cv_cle FROM candidats WHERE id = ?").bind(u.id).first<{ cv_cle: string | null }>();
+    if (ligne?.cv_cle) await env.FILES.delete(ligne.cv_cle);
+    await env.DB.prepare(
+      "UPDATE candidats SET cv_cle = NULL, cv_nom = NULL, cv_type = NULL, cv_taille = NULL, maj_le = ? WHERE id = ?",
+    )
+      .bind(maintenant(), u.id)
+      .run();
+    return json({ ok: true });
+  }
+
+  if (methode === "POST" && chemin === "/api/candidat/candidatures") {
+    const u = exiger(utilisateur, "candidat");
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    const offreId = texte(corps.offreId, 36);
+    const message = texte(corps.message, 1500);
+
+    const offre = await env.DB.prepare(
+      `SELECT o.id, o.statut, e.statut AS entreprise_statut
+         FROM offres o JOIN entreprises e ON e.id = o.entreprise_id WHERE o.id = ?`,
+    )
+      .bind(offreId)
+      .first<Ligne>();
+    if (!offre || offre.statut !== "publiee" || offre.entreprise_statut !== "verifiee") {
+      throw new ErreurApi(404, "Cette offre n'est plus disponible.");
+    }
+
+    const deja = await env.DB.prepare(
+      "SELECT id FROM candidatures WHERE offre_id = ? AND candidat_id = ?",
+    )
+      .bind(offreId, u.id)
+      .first();
+    if (deja) throw new ErreurApi(409, "Vous avez déjà postulé à cette offre.");
+
+    const date = maintenant();
+    await env.DB.prepare(
+      "INSERT INTO candidatures (id, offre_id, candidat_id, message, statut, cree_le, maj_le) VALUES (?, ?, ?, ?, 'recue', ?, ?)",
+    )
+      .bind(identifiant(), offreId, u.id, message, date, date)
+      .run();
+    await journaliser(env, u, "candidature.depot", offreId);
+    return json({ ok: true }, { status: 201 });
+  }
+
+  if (methode === "GET" && chemin === "/api/candidat/candidatures") {
+    const u = exiger(utilisateur, "candidat");
+    const resultat = await env.DB.prepare(
+      `SELECT ca.*, o.titre, o.ville, o.type_contrat, e.nom AS entreprise_nom
+         FROM candidatures ca JOIN offres o ON o.id = ca.offre_id
+         JOIN entreprises e ON e.id = o.entreprise_id
+        WHERE ca.candidat_id = ? ORDER BY ca.cree_le DESC`,
+    )
+      .bind(u.id)
+      .all<Ligne>();
+    return json({
+      candidatures: (resultat.results ?? []).map((l) => ({
+        id: l.id,
+        offreId: l.offre_id,
+        titre: l.titre,
+        ville: l.ville,
+        typeContrat: l.type_contrat,
+        entreprise: l.entreprise_nom,
+        statut: l.statut,
+        message: l.message,
+        creeLe: l.cree_le,
+        majLe: l.maj_le,
+      })),
+    });
+  }
+
+  if (methode === "GET" && chemin === "/api/candidat/contacts") {
+    const u = exiger(utilisateur, "candidat");
+    const resultat = await env.DB.prepare(
+      `SELECT ct.*, e.nom AS entreprise_nom FROM contacts ct
+         JOIN entreprises e ON e.id = ct.entreprise_id
+        WHERE ct.candidat_id = ? ORDER BY ct.cree_le DESC`,
+    )
+      .bind(u.id)
+      .all<Ligne>();
+    return json({
+      contacts: (resultat.results ?? []).map((l) => ({
+        id: l.id,
+        entreprise: l.entreprise_nom,
+        message: l.message,
+        statut: l.statut,
+        creeLe: l.cree_le,
+      })),
+    });
+  }
+
+  const reponseContact = /^\/api\/candidat\/contacts\/([0-9a-f-]{36})$/.exec(chemin);
+  if (methode === "PATCH" && reponseContact) {
+    const u = exiger(utilisateur, "candidat");
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    const statut = texte(corps.statut, 20);
+    if (statut !== "acceptee" && statut !== "refusee") throw new ErreurApi(400, "Statut invalide.");
+    await env.DB.prepare("UPDATE contacts SET statut = ? WHERE id = ? AND candidat_id = ?")
+      .bind(statut, reponseContact[1], u.id)
+      .run();
+    return json({ ok: true });
+  }
+
+  // Droit à l'effacement : ouvert à tous les rôles, avec suppression explicite des données
+  // liées (les contraintes de clé étrangère ne sont pas garanties activées dans D1).
+  if (methode === "DELETE" && (chemin === "/api/candidat/compte" || chemin === "/api/compte")) {
+    const u = exiger(utilisateur);
+    const ligne = await env.DB.prepare("SELECT cv_cle FROM candidats WHERE id = ?").bind(u.id).first<{ cv_cle: string | null }>();
+    if (ligne?.cv_cle) await env.FILES.delete(ligne.cv_cle);
+    await journaliser(env, u, "compte.suppression", u.id, { role: u.role });
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM candidatures WHERE candidat_id = ?").bind(u.id),
+      env.DB.prepare("DELETE FROM contacts WHERE candidat_id = ?").bind(u.id),
+      env.DB.prepare("DELETE FROM contacts WHERE entreprise_id = ?").bind(u.id),
+      env.DB.prepare(
+        "DELETE FROM candidatures WHERE offre_id IN (SELECT id FROM offres WHERE entreprise_id = ?)",
+      ).bind(u.id),
+      env.DB.prepare("DELETE FROM offres WHERE entreprise_id = ?").bind(u.id),
+      env.DB.prepare("DELETE FROM candidats WHERE id = ?").bind(u.id),
+      env.DB.prepare("DELETE FROM entreprises WHERE id = ?").bind(u.id),
+      env.DB.prepare("DELETE FROM sessions WHERE utilisateur_id = ?").bind(u.id),
+      env.DB.prepare("DELETE FROM utilisateurs WHERE id = ?").bind(u.id),
+    ]);
+    return json({ ok: true }, { headers: { "set-cookie": cookieSupprime() } });
+  }
+
+  /* ---- espace recruteur ------------------------------------------------ */
+  if (methode === "GET" && chemin === "/api/recruteur/entreprise") {
+    const u = exiger(utilisateur, "recruteur", "admin");
+    return json({ entreprise: await entrepriseDe(env, u.id) });
+  }
+
+  if (methode === "PUT" && chemin === "/api/recruteur/entreprise") {
+    const u = exiger(utilisateur, "recruteur", "admin");
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    const nom = texte(corps.nom, 140);
+    if (!nom) throw new ErreurApi(400, "Le nom de l'entreprise est obligatoire.");
+    await env.DB.prepare(
+      `UPDATE entreprises SET nom = ?, secteur = ?, ville = ?, adresse = ?, identifiant_legal = ?,
+         representant = ?, telephone = ?, email_pro = ?, site_web = ?, taille = ?, maj_le = ?
+       WHERE id = ?`,
+    )
+      .bind(
+        nom,
+        texte(corps.secteur, 80),
+        texte(corps.ville, 80),
+        texte(corps.adresse, 200),
+        texte(corps.identifiantLegal, 40),
+        texte(corps.representant, 120),
+        texte(corps.telephone, 30),
+        texte(corps.emailPro, 190),
+        texte(corps.siteWeb, 200),
+        texte(corps.taille, 40),
+        maintenant(),
+        u.id,
+      )
+      .run();
+    return json({ entreprise: await entrepriseDe(env, u.id) });
+  }
+
+  if (methode === "GET" && chemin === "/api/recruteur/offres") {
+    const u = exiger(utilisateur, "recruteur", "admin");
+    const resultat = await env.DB.prepare(
+      `SELECT o.*, e.nom AS entreprise_nom,
+              (SELECT COUNT(*) FROM candidatures c WHERE c.offre_id = o.id) AS nb_candidatures
+         FROM offres o JOIN entreprises e ON e.id = o.entreprise_id
+        WHERE o.entreprise_id = ? ORDER BY o.cree_le DESC`,
+    )
+      .bind(u.id)
+      .all<Ligne>();
+    return json({
+      offres: (resultat.results ?? []).map((l) => ({ ...versOffre(l), nbCandidatures: l.nb_candidatures })),
+    });
+  }
+
+  if (methode === "POST" && chemin === "/api/recruteur/offres") {
+    const u = exiger(utilisateur, "recruteur", "admin");
+    await entrepriseVerifiee(await entrepriseDe(env, u.id));
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    const titre = texte(corps.titre, 140);
+    if (!titre) throw new ErreurApi(400, "Le titre de l'offre est obligatoire.");
+
+    const statut = corps.statut === "brouillon" ? "brouillon" : "publiee";
+    const id = identifiant();
+    await env.DB.prepare(
+      `INSERT INTO offres (id, entreprise_id, titre, description, type_contrat, secteur, metier_code,
+         ville, province, niveau_requis, experience_min, competences, salaire, places, statut, cree_le, expire_le)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    )
+      .bind(
+        id,
+        u.id,
+        titre,
+        texte(corps.description, 4000),
+        texte(corps.typeContrat, 40) || "CDI",
+        texte(corps.secteur, 80),
+        texte(corps.metierCode, 60),
+        texte(corps.ville, 80),
+        texte(corps.province, 80),
+        texte(corps.niveauRequis, 60),
+        entier(corps.experienceMin, 0, 40, 0),
+        JSON.stringify(listeTexte(corps.competences, 20, 80)),
+        texte(corps.salaire, 60),
+        entier(corps.places, 1, 999, 1),
+        statut,
+        maintenant(),
+        texte(corps.expireLe, 10) || null,
+      )
+      .run();
+    await journaliser(env, u, "offre.creation", id);
+    return json({ ok: true, id }, { status: 201 });
+  }
+
+  const offreRecruteur = /^\/api\/recruteur\/offres\/([0-9a-f-]{36})$/.exec(chemin);
+  if (offreRecruteur && methode === "PATCH") {
+    const u = exiger(utilisateur, "recruteur", "admin");
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    const statut = texte(corps.statut, 20);
+    if (!["brouillon", "publiee", "cloturee"].includes(statut)) throw new ErreurApi(400, "Statut invalide.");
+    const resultat = await env.DB.prepare("UPDATE offres SET statut = ? WHERE id = ? AND entreprise_id = ?")
+      .bind(statut, offreRecruteur[1], u.id)
+      .run();
+    if (!resultat.meta.changes) throw new ErreurApi(404, "Offre introuvable.");
+    return json({ ok: true });
+  }
+
+  if (methode === "GET" && chemin === "/api/recruteur/candidats") {
+    const u = exiger(utilisateur, "recruteur", "admin");
+    await entrepriseVerifiee(await entrepriseDe(env, u.id));
+
+    const q = texte(url.searchParams.get("q"), 120);
+    const ville = texte(url.searchParams.get("ville"), 80);
+    const competence = texte(url.searchParams.get("competence"), 80);
+    const niveau = texte(url.searchParams.get("niveau"), 60);
+    const categorie = texte(url.searchParams.get("categorie"), 80);
+    const secteur = texte(url.searchParams.get("secteur"), 40);
+
+    const filtres = ["c.partage_profil = 1"];
+    const valeurs: unknown[] = [];
+    if (q) {
+      filtres.push("(c.prenom LIKE ? OR c.nom LIKE ? OR c.specialite LIKE ?)");
+      valeurs.push(`%${q}%`, `%${q}%`, `%${q}%`);
+    }
+    if (ville) {
+      filtres.push("c.ville = ?");
+      valeurs.push(ville);
+    }
+    if (niveau) {
+      filtres.push("c.niveau_etudes = ?");
+      valeurs.push(niveau);
+    }
+    if (categorie) {
+      filtres.push("c.categorie = ?");
+      valeurs.push(categorie);
+    }
+    if (competence) {
+      filtres.push("EXISTS (SELECT 1 FROM json_each(c.competences) WHERE lower(value) LIKE ?)");
+      valeurs.push(`%${competence.toLowerCase()}%`);
+    }
+    if (secteur) {
+      filtres.push("EXISTS (SELECT 1 FROM json_each(c.secteurs) WHERE value = ?)");
+      valeurs.push(secteur);
+    }
+
+    const resultat = await env.DB.prepare(
+      `SELECT c.*, u.email FROM candidats c JOIN utilisateurs u ON u.id = c.id
+        WHERE ${filtres.join(" AND ")}
+        ORDER BY c.maj_le DESC LIMIT 60`,
+    )
+      .bind(...valeurs)
+      .all<Ligne>();
+
+    return json({
+      seuilConsentement: true,
+      candidats: (resultat.results ?? []).map((l) => versProfilCandidat(l, false)),
+    });
+  }
+
+  const candidatRecruteur = /^\/api\/recruteur\/candidats\/([0-9a-f-]{36})$/.exec(chemin);
+  if (methode === "GET" && candidatRecruteur) {
+    const u = exiger(utilisateur, "recruteur", "admin");
+    await entrepriseVerifiee(await entrepriseDe(env, u.id));
+    const ligne = await env.DB.prepare(
+      "SELECT c.*, u.email FROM candidats c JOIN utilisateurs u ON u.id = c.id WHERE c.id = ?",
+    )
+      .bind(candidatRecruteur[1])
+      .first<Ligne>();
+    if (!ligne) throw new ErreurApi(404, "Profil introuvable.");
+
+    const aPostule = await env.DB.prepare(
+      `SELECT 1 FROM candidatures ca JOIN offres o ON o.id = ca.offre_id
+        WHERE ca.candidat_id = ? AND o.entreprise_id = ? LIMIT 1`,
+    )
+      .bind(candidatRecruteur[1], u.id)
+      .first();
+    if (!ligne.partage_profil && !aPostule) {
+      throw new ErreurApi(403, "Ce candidat n'autorise pas le partage de son profil.");
+    }
+    if (aPostule) await journaliser(env, u, "profil.consultation", candidatRecruteur[1]);
+    return json({ candidat: versProfilCandidat(ligne, false), aPostule: !!aPostule });
+  }
+
+  if (methode === "POST" && chemin === "/api/recruteur/contacts") {
+    const u = exiger(utilisateur, "recruteur", "admin");
+    await entrepriseVerifiee(await entrepriseDe(env, u.id));
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    const candidatId = texte(corps.candidatId, 36);
+    const message = texte(corps.message, 1200);
+    if (!message) throw new ErreurApi(400, "Le message est obligatoire.");
+
+    const candidat = await env.DB.prepare("SELECT partage_profil FROM candidats WHERE id = ?")
+      .bind(candidatId)
+      .first<{ partage_profil: number }>();
+    if (!candidat) throw new ErreurApi(404, "Candidat introuvable.");
+    if (!candidat.partage_profil) throw new ErreurApi(403, "Ce candidat n'autorise pas le partage de son profil.");
+
+    await env.DB.prepare(
+      "INSERT INTO contacts (id, entreprise_id, candidat_id, message, statut, cree_le) VALUES (?, ?, ?, ?, 'envoyee', ?)",
+    )
+      .bind(identifiant(), u.id, candidatId, message, maintenant())
+      .run();
+    await journaliser(env, u, "contact.envoi", candidatId);
+    return json({ ok: true }, { status: 201 });
+  }
+
+  if (methode === "GET" && chemin === "/api/recruteur/candidatures") {
+    const u = exiger(utilisateur, "recruteur", "admin");
+    const resultat = await env.DB.prepare(
+      `SELECT ca.*, o.titre, o.ville, c.prenom, c.nom, c.niveau_etudes, c.competences, c.cv_cle
+         FROM candidatures ca JOIN offres o ON o.id = ca.offre_id
+         JOIN candidats c ON c.id = ca.candidat_id
+        WHERE o.entreprise_id = ? ORDER BY ca.cree_le DESC`,
+    )
+      .bind(u.id)
+      .all<Ligne>();
+    return json({
+      candidatures: (resultat.results ?? []).map((l) => ({
+        id: l.id,
+        offreId: l.offre_id,
+        offre: l.titre,
+        candidatId: l.candidat_id,
+        candidat: `${l.prenom} ${l.nom}`.trim() || "Candidat",
+        niveauEtudes: l.niveau_etudes,
+        competences: lireListeJson(l.competences),
+        cvDisponible: !!l.cv_cle,
+        message: l.message,
+        statut: l.statut,
+        creeLe: l.cree_le,
+      })),
+    });
+  }
+
+  const candidatureRecruteur = /^\/api\/recruteur\/candidatures\/([0-9a-f-]{36})$/.exec(chemin);
+  if (methode === "PATCH" && candidatureRecruteur) {
+    const u = exiger(utilisateur, "recruteur", "admin");
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    const statut = texte(corps.statut, 20);
+    if (!STATUTS_CANDIDATURE.includes(statut as (typeof STATUTS_CANDIDATURE)[number])) {
+      throw new ErreurApi(400, "Statut invalide.");
+    }
+    const resultat = await env.DB.prepare(
+      `UPDATE candidatures SET statut = ?, maj_le = ?
+        WHERE id = ? AND offre_id IN (SELECT id FROM offres WHERE entreprise_id = ?)`,
+    )
+      .bind(statut, maintenant(), candidatureRecruteur[1], u.id)
+      .run();
+    if (!resultat.meta.changes) throw new ErreurApi(404, "Candidature introuvable.");
+    return json({ ok: true });
+  }
+
+  if (methode === "GET" && chemin === "/api/recruteur/tableau-de-bord") {
+    const u = exiger(utilisateur, "recruteur", "admin");
+    const offres = await env.DB.prepare(
+      `SELECT COUNT(*) AS total,
+              SUM(CASE WHEN statut = 'publiee' THEN 1 ELSE 0 END) AS publiees,
+              SUM(CASE WHEN statut = 'cloturee' THEN 1 ELSE 0 END) AS cloturees
+         FROM offres WHERE entreprise_id = ?`,
+    )
+      .bind(u.id)
+      .first<Ligne>();
+    const candidatures = await env.DB.prepare(
+      `SELECT ca.statut, COUNT(*) AS n FROM candidatures ca
+         JOIN offres o ON o.id = ca.offre_id WHERE o.entreprise_id = ? GROUP BY ca.statut`,
+    )
+      .bind(u.id)
+      .all<{ statut: string; n: number }>();
+    const contacts = await env.DB.prepare(
+      "SELECT statut, COUNT(*) AS n FROM contacts WHERE entreprise_id = ? GROUP BY statut",
+    )
+      .bind(u.id)
+      .all<{ statut: string; n: number }>();
+
+    return json({
+      offres: {
+        total: offres?.total ?? 0,
+        publiees: offres?.publiees ?? 0,
+        cloturees: offres?.cloturees ?? 0,
+      },
+      candidatures: Object.fromEntries((candidatures.results ?? []).map((l) => [l.statut, l.n])),
+      contacts: Object.fromEntries((contacts.results ?? []).map((l) => [l.statut, l.n])),
+    });
+  }
+
+  /* ---- administration --------------------------------------------------- */
+  if (methode === "GET" && chemin === "/api/admin/entreprises") {
+    exiger(utilisateur, "admin");
+    const statut = texte(url.searchParams.get("statut"), 20);
+    const resultat = await env.DB.prepare(
+      `SELECT e.*, u.email FROM entreprises e JOIN utilisateurs u ON u.id = e.id
+        WHERE (? = '' OR e.statut = ?) ORDER BY e.cree_le DESC LIMIT 100`,
+    )
+      .bind(statut, statut)
+      .all<Ligne>();
+    return json({
+      entreprises: (resultat.results ?? []).map((l) => ({
+        id: l.id,
+        nom: l.nom,
+        secteur: l.secteur,
+        ville: l.ville,
+        adresse: l.adresse,
+        identifiantLegal: l.identifiant_legal,
+        representant: l.representant,
+        telephone: l.telephone,
+        email: l.email,
+        statut: l.statut,
+        motif: l.motif,
+        creeLe: l.cree_le,
+      })),
+    });
+  }
+
+  const entrepriseAdmin = /^\/api\/admin\/entreprises\/([0-9a-f-]{36})$/.exec(chemin);
+  if (methode === "PATCH" && entrepriseAdmin) {
+    const u = exiger(utilisateur, "admin");
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    const statut = texte(corps.statut, 20);
+    if (!["en_attente", "verifiee", "refusee"].includes(statut)) throw new ErreurApi(400, "Statut invalide.");
+    const resultat = await env.DB.prepare(
+      "UPDATE entreprises SET statut = ?, motif = ?, verifie_le = ?, maj_le = ? WHERE id = ?",
+    )
+      .bind(
+        statut,
+        texte(corps.motif, 300),
+        statut === "verifiee" ? maintenant() : null,
+        maintenant(),
+        entrepriseAdmin[1],
+      )
+      .run();
+    if (!resultat.meta.changes) throw new ErreurApi(404, "Entreprise introuvable.");
+    await journaliser(env, u, "entreprise.verification", entrepriseAdmin[1], { statut });
+    return json({ ok: true });
+  }
+
+  if (methode === "GET" && chemin === "/api/admin/statistiques") {
+    exiger(utilisateur, "admin");
+    const comptes = await env.DB.prepare(
+      "SELECT role, COUNT(*) AS n FROM utilisateurs GROUP BY role",
+    ).all<{ role: string; n: number }>();
+    const offres = await env.DB.prepare(
+      "SELECT statut, COUNT(*) AS n FROM offres GROUP BY statut",
+    ).all<{ statut: string; n: number }>();
+    const candidatures = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM candidatures",
+    ).first<Ligne>();
+    const entreprises = await env.DB.prepare(
+      "SELECT statut, COUNT(*) AS n FROM entreprises GROUP BY statut",
+    ).all<{ statut: string; n: number }>();
+    return json({
+      comptes: Object.fromEntries((comptes.results ?? []).map((l) => [l.role, l.n])),
+      offres: Object.fromEntries((offres.results ?? []).map((l) => [l.statut, l.n])),
+      entreprises: Object.fromEntries((entreprises.results ?? []).map((l) => [l.statut, l.n])),
+      candidatures: candidatures?.n ?? 0,
+    });
+  }
+
+  if (methode === "GET" && chemin === "/api/admin/utilisateurs") {
+    exiger(utilisateur, "admin");
+    const q = texte(url.searchParams.get("q"), 120);
+    const resultat = await env.DB.prepare(
+      `SELECT id, email, role, cree_le, derniere_connexion, actif FROM utilisateurs
+        WHERE (? = '' OR email LIKE ?) ORDER BY cree_le DESC LIMIT 100`,
+    )
+      .bind(q, `%${q}%`)
+      .all<Ligne>();
+    return json({
+      utilisateurs: (resultat.results ?? []).map((l) => ({
+        id: l.id,
+        email: l.email,
+        role: l.role,
+        creeLe: l.cree_le,
+        derniereConnexion: l.derniere_connexion,
+        actif: !!l.actif,
+      })),
+    });
+  }
+
+  const utilisateurAdmin = /^\/api\/admin\/utilisateurs\/([0-9a-f-]{36})$/.exec(chemin);
+  if (methode === "PATCH" && utilisateurAdmin) {
+    const u = exiger(utilisateur, "admin");
+    const cible = utilisateurAdmin[1];
+    if (cible === u.id) throw new ErreurApi(400, "Vous ne pouvez pas modifier votre propre rôle.");
+
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    const role = texte(corps.role, 20) as Role;
+    if (!["candidat", "recruteur", "admin"].includes(role)) {
+      throw new ErreurApi(400, "Rôle invalide.");
+    }
+
+    const existant = await env.DB.prepare("SELECT id, email, role FROM utilisateurs WHERE id = ?")
+      .bind(cible)
+      .first<Ligne>();
+    if (!existant) throw new ErreurApi(404, "Compte introuvable.");
+
+    if (existant.role === "admin" && role !== "admin") {
+      const autres = await env.DB.prepare(
+        "SELECT COUNT(*) AS n FROM utilisateurs WHERE role = 'admin' AND id <> ?",
+      )
+        .bind(cible)
+        .first<Ligne>();
+      if (!autres?.n) throw new ErreurApi(409, "Impossible de retirer le dernier administrateur.");
+    }
+
+    const requetes = [
+      env.DB.prepare("UPDATE utilisateurs SET role = ? WHERE id = ?").bind(role, cible),
+    ];
+
+    if (role === "recruteur") {
+      const fiche = await env.DB.prepare("SELECT id FROM entreprises WHERE id = ?").bind(cible).first();
+      if (!fiche) {
+        requetes.push(
+          env.DB.prepare(
+            `INSERT INTO entreprises (id, nom, email_pro, statut, cree_le, maj_le)
+             VALUES (?, ?, ?, 'en_attente', ?, ?)`,
+          ).bind(cible, "Entreprise à compléter", existant.email ?? "", maintenant(), maintenant()),
+        );
+      }
+    }
+
+    if (role === "candidat") {
+      const profil = await env.DB.prepare("SELECT id FROM candidats WHERE id = ?").bind(cible).first();
+      if (!profil) {
+        requetes.push(
+          env.DB.prepare(
+            "INSERT INTO candidats (id, cree_le, maj_le, consentement_le) VALUES (?, ?, ?, ?)",
+          ).bind(cible, maintenant(), maintenant(), maintenant()),
+        );
+      }
+    }
+
+    await env.DB.batch(requetes);
+    await journaliser(env, u, "compte.changement_role", cible, { role });
+    return json({ ok: true, role });
+  }
+
+  throw new ErreurApi(404, "Route inconnue.");
+}
+
+/* ------------------------------------------------------------------ entrée */
+
+export default {
+  async fetch(req: Request, env: Env): Promise<Response> {
+    const url = new URL(req.url);
+
+    if (!url.pathname.startsWith("/api/")) {
+      return env.ASSETS.fetch(req);
+    }
+
+    try {
+      return await route(req, env, url);
+    } catch (e) {
+      if (e instanceof ErreurApi) return erreur(e.statut, e.message, e.details);
+      console.error("ATNM API", e);
+      return erreur(500, "Erreur interne du serveur.");
+    }
+  },
+};

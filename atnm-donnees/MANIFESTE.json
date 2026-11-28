@@ -1,0 +1,164 @@
+{
+ "bundle": "ATNM — données du projet",
+ "genere_le": "2026-11-19",
+ "annee_reference": 2025,
+ "version_dataset": "0.2.0-donnees-officielles",
+ "perimetre": [
+  "Tanger-Assilah",
+  "Fahs-Anjra",
+  "M'diq-Fnideq",
+  "Tétouan",
+  "Chefchaouen",
+  "Larache",
+  "Al Hoceïma",
+  "Ouezzane"
+ ],
+ "lignes": {
+  "provinces": 8,
+  "metiers": 37,
+  "competences": 129,
+  "secteurs": 8,
+  "formations": 7,
+  "previsions": 15,
+  "sources": 5
+ },
+ "fichiers": [
+  {
+   "chemin": "README-DONNEES.md",
+   "octets": 8754,
+   "sha256": "b3ad7a23bbae00e02fd138de58befcf8da8d325ab42214a5933650a47f587590"
+  },
+  {
+   "chemin": "brut/mar-adm2.geojson",
+   "octets": 587169,
+   "sha256": "0486dad7e941c1f9ec494a1106a7789737ff4224b878fc2081a1e30b88164dff"
+  },
+  {
+   "chemin": "brut/population_rgph2024.xlsx",
+   "octets": 166693,
+   "sha256": "7e9d3d402cc2fd0d9c4fc941c4f23c6a5e5ddcbefbba80b7540267f8e2728dca"
+  },
+  {
+   "chemin": "brut/sources.json",
+   "octets": 4667,
+   "sha256": "55b0f4523a6afb5fcaf17345d506062d8d69db0b5c664a7aaa0f14f421305859"
+  },
+  {
+   "chemin": "brut/taux_activite_province.xlsx",
+   "octets": 14689,
+   "sha256": "f10d74f10113ac9fbcdf2d9c02d80c2b02b100d477e5e74aaf43cfa7f3c19c1b"
+  },
+  {
+   "chemin": "brut/taux_chomage_province.xlsx",
+   "octets": 12828,
+   "sha256": "3e64e5242a4b738533547b765c21bca0f509ceaedd84d448961e1992577eefc0"
+  },
+  {
+   "chemin": "brut/taux_emploi_province.xlsx",
+   "octets": 14726,
+   "sha256": "dd0500f81a70a8490575af83d0c20d7b4d9b9edf16843132cd1b64cc62a413ed"
+  },
+  {
+   "chemin": "consolide/dataset.json",
+   "octets": 77978,
+   "sha256": "6ba5bbc46e3ce3b098810cf1c2d0fc9d91d4866a6946c1a4ef7b773eb5704c66"
+  },
+  {
+   "chemin": "consolide/provinces.geojson",
+   "octets": 33102,
+   "sha256": "29d9f1ac02f68ec552a678b3d716b992262c423b22a835b19b8d52a297d59686"
+  },
+  {
+   "chemin": "csv/competences.csv",
+   "octets": 4088,
+   "sha256": "96442b0dc5dcf9911d3aec1678389dd13995cfad59cf6ee3a448710c95456ceb"
+  },
+  {
+   "chemin": "csv/donnees_indisponibles.csv",
+   "octets": 646,
+   "sha256": "3edccb40f11cc02ff3b4d28811da9213a52ab37183d12ebd3b5a1141e657f783"
+  },
+  {
+   "chemin": "csv/formations.csv",
+   "octets": 537,
+   "sha256": "1a74629260150a3d9d60b8dc9890db8632c773656ff6a1ba037b3e7f8b94d0a4"
+  },
+  {
+   "chemin": "csv/indicateurs_cles.csv",
+   "octets": 469,
+   "sha256": "65766a364c58b921e44167569e390f288005828383f28369b32ca1a3dd4d7209"
+  },
+  {
+   "chemin": "csv/metiers.csv",
+   "octets": 5607,
+   "sha256": "57b1e05b599639e9a434950e44e9f01aa6ef85eeb6a1bd4acd04940272d691fe"
+  },
+  {
+   "chemin": "csv/previsions_2026_2028.csv",
+   "octets": 3909,
+   "sha256": "1181e3e8ea34370fa80322b5e45c17e10b97c449396502225dba6fa50373537c"
+  },
+  {
+   "chemin": "csv/provinces.csv",
+   "octets": 2722,
+   "sha256": "fcf935a7aca19f7d51afc6e707fdfeb7b63988c99889a4650c31412f9de50e86"
+  },
+  {
+   "chemin": "csv/qualite.csv",
+   "octets": 308,
+   "sha256": "54796583ba550ecbe8a90f89e32e72361b78c3f135af573af19fefd9c651766b"
+  },
+  {
+   "chemin": "csv/secteurs.csv",
+   "octets": 1222,
+   "sha256": "dc97387ab25fadb63d1b1d3501ea4ba577289c36ff4426dd0f39850e7abfa845"
+  },
+  {
+   "chemin": "csv/series_province.csv",
+   "octets": 12918,
+   "sha256": "35b61f42364a74e6465d579f3573f0436eb5253472560675e4726bc74e7e7e69"
+  },
+  {
+   "chemin": "csv/series_region.csv",
+   "octets": 559,
+   "sha256": "3d1c97c00a83fc60aeb171bb099b2276a654470f991f5cb7110e6bc7442461f3"
+  },
+  {
+   "chemin": "csv/sources.csv",
+   "octets": 2801,
+   "sha256": "65f644211c1e4c12e065af6aa8e0ac73542c683023ec5bb8a6fcdd979e6b5d68"
+  },
+  {
+   "chemin": "pipeline/README.md",
+   "octets": 2498,
+   "sha256": "2996637805d560298867656277e730bc53faecca2f924bbae5af607bd2749c62"
+  },
+  {
+   "chemin": "pipeline/build_dataset.py",
+   "octets": 20846,
+   "sha256": "2032e0a0d74b63bf1990f3204c69df738744a2d753b6b02ed728ff606bf15d79"
+  },
+  {
+   "chemin": "pipeline/fetch_sources.py",
+   "octets": 6725,
+   "sha256": "0182008477aece5b945cd288d4ca610e8e2166cd5e9a24b4f0f84c68b4837759"
+  },
+  {
+   "chemin": "pipeline/requirements.txt",
+   "octets": 42,
+   "sha256": "2edf301e0bd19715cb03513872e3ee29fb95bc49b4dc8ee7f0d480eb18490d35"
+  },
+  {
+   "chemin": "pipeline/taxonomy.py",
+   "octets": 15926,
+   "sha256": "2572975815588ad617907bab43a71022bbef34367c24c552d43e7da190b32b00"
+  },
+  {
+   "chemin": "schema/0001_init.sql",
+   "octets": 5322,
+   "sha256": "f9b08a529de83a001321559da18e8e1d95654f9dc6538fa11b6380430888b6af"
+  }
+ ],
+ "total_octets": 1007751,
+ "nb_fichiers": 27
+}

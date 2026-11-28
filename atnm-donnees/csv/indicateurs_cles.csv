@@ -1,0 +1,6 @@
+dimension,objectif,mesure,valeur,unite
+Sources,Traçabilité documentaire,"5 fichiers officiels, empreinte SHA-256 consignée",5,sources
+Couverture,Décrire les territoires,8 provinces × 9 années,8,provinces
+Complétude,Fiabiliser les séries,207 / 216 cellules renseignées,95.8,%
+Prévision,Estimer les tendances,"backtest 2024-2025, MAPE moyen 16.0 %",16.0,% MAPE
+Transparence,Assumer les manques,2 sources identifiées mais non disponibles,2,volets ouverts

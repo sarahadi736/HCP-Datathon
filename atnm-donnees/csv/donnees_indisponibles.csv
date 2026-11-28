@@ -1,0 +1,3 @@
+id,nom,institution,statut,constat,consequence
+ANAPEC-OFFRES,Offres d'emploi publiées par l'ANAPEC,ANAPEC,non disponible en open data,Le portail anapec.org n'expose ni API ni fichier ouvert ; une extraction nécessite une convention de partenariat.,Aucun volume d'offres n'est affiché dans le prototype.
+OFPPT-CARTE,Carte de formation et places pédagogiques par filière,OFPPT,non disponible en open data,"Les capacités sont communiquées au niveau national ou régional dans des communiqués, sans fichier structuré par filière et par province.",Aucune capacité de formation n'est affichée ; le module reste à instruire avec l'OFPPT.

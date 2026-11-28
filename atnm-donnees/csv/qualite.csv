@@ -1,0 +1,10 @@
+indicateur,valeur
+cellules_attendues,216
+cellules_renseignees,207
+completude,0.9583
+provinces_couvertes,8
+annees_couvertes,9
+sources_verifiees,5
+controle_population,"{""somme_provinces"": 4030222, ""total_region"": 4030222, ""ecart"": 0, ""coherent"": true}"
+previsions_ajustees,15
+mape_moyen,16.0
