@@ -14,6 +14,7 @@ export function EspaceLayout({
   onSection,
   role,
   nom,
+  photo,
   sousTitre,
   tone = "candidat",
   image,
@@ -26,6 +27,7 @@ export function EspaceLayout({
   onSection: (cle: string) => void;
   role: string;
   nom: string;
+  photo?: string;
   sousTitre: string;
   tone?: "candidat" | "recruteur" | "admin";
   image?: string;
@@ -44,7 +46,7 @@ export function EspaceLayout({
         </div>
 
         <div className="sidebar-user">
-          <Avatar nom={nom} size={46} />
+          <Avatar nom={nom} size={46} image={photo} />
           <div style={{ minWidth: 0 }}>
             <div className="sidebar-role">{role}</div>
             <div className="sidebar-nom">{nom}</div>
@@ -89,7 +91,7 @@ export function EspaceLayout({
             <Icon name="bell" size={18} />
             <span className="dot" />
           </span>
-          <Avatar nom={nom} size={36} />
+          <Avatar nom={nom} size={36} image={photo} />
         </header>
         <main className="espace-content">{children}</main>
       </div>

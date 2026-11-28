@@ -18,6 +18,7 @@ type Ligne = Record<string, any>;
 const ROLES_PUBLICS: Role[] = ["candidat", "recruteur"];
 const STATUTS_CANDIDATURE = ["recue", "etudiee", "entretien", "acceptee", "refusee"] as const;
 const TAILLE_MAX_CV = 5 * 1024 * 1024;
+const TAILLE_MAX_PHOTO = 3 * 1024 * 1024;
 
 /* ------------------------------------------------------------------ outils */
 
@@ -88,10 +89,12 @@ function versProfilCandidat(ligne: Ligne, proprietaire: boolean): Record<string,
     secteurs: lireListeJson(ligne.secteurs),
     disponibilite: ligne.disponibilite,
     cv: ligne.cv_cle ? { nom: ligne.cv_nom, type: ligne.cv_type, taille: ligne.cv_taille } : null,
+    photo: ligne.photo_cle ? { nom: ligne.photo_nom, type: ligne.photo_type, taille: ligne.photo_taille } : null,
     partage: {
       profil: !!ligne.partage_profil,
       email: !!ligne.partage_email,
       telephone: !!ligne.partage_telephone,
+      photo: !!ligne.partage_photo,
     },
     consentementLe: ligne.consentement_le,
     majLe: ligne.maj_le,
@@ -291,7 +294,15 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
 
   if (methode === "GET" && chemin === "/api/auth/moi") {
     if (!utilisateur) return json({ utilisateur: null });
-    const charge: Record<string, unknown> = { utilisateur };
+    const compte = await env.DB.prepare(
+      "SELECT photo_cle, photo_nom, photo_type, photo_taille FROM utilisateurs WHERE id = ?",
+    ).bind(utilisateur.id).first<Ligne>();
+    const charge: Record<string, unknown> = {
+      utilisateur: {
+        ...utilisateur,
+        photo: !!compte?.photo_cle,
+      },
+    };
     if (utilisateur.role === "candidat") {
       const profil = await env.DB.prepare(
         "SELECT c.*, u.email FROM candidats c JOIN utilisateurs u ON u.id = c.id WHERE c.id = ?",
@@ -415,6 +426,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     const partageProfil = booleen(partage.profil ?? corps.partageProfil, false);
     const partageEmail = booleen(partage.email ?? corps.partageEmail, false);
     const partageTelephone = booleen(partage.telephone ?? corps.partageTelephone, false);
+    const partagePhoto = booleen(partage.photo ?? corps.partagePhoto, false);
 
     const experiences = Array.isArray(corps.experiences)
       ? corps.experiences.slice(0, 12).map((x) => {
@@ -440,7 +452,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
          prenom = ?, nom = ?, telephone = ?, ville = ?, province = ?, categorie = ?,
          niveau_etudes = ?, diplome = ?, specialite = ?, annees_experience = ?,
          experiences = ?, competences = ?, langues = ?, types_emploi = ?, secteurs = ?,
-         disponibilite = ?, partage_profil = ?, partage_email = ?, partage_telephone = ?,
+         disponibilite = ?, partage_profil = ?, partage_email = ?, partage_telephone = ?, partage_photo = ?,
          consentement_le = COALESCE(consentement_le, ?), maj_le = ?
        WHERE id = ?`,
     )
@@ -464,6 +476,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
         partageProfil ? 1 : 0,
         partageEmail ? 1 : 0,
         partageTelephone ? 1 : 0,
+        partagePhoto ? 1 : 0,
         date,
         date,
         u.id,
@@ -476,6 +489,148 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
       .bind(u.id)
       .first<Ligne>();
     return json({ profil: ligne ? versProfilCandidat(ligne, true) : null });
+  }
+
+  if (methode === "POST" && chemin === "/api/espace/photo") {
+    const u = exiger(utilisateur);
+    const type = req.headers.get("content-type") ?? "";
+    if (!type.includes("multipart/form-data")) throw new ErreurApi(415, "Envoi de fichier attendu.");
+    const form = await req.formData();
+    const fichier = form.get("photo");
+    if (!(fichier instanceof File)) throw new ErreurApi(400, "Aucune photo reçue.");
+    if (fichier.size === 0) throw new ErreurApi(400, "Photo vide.");
+    if (fichier.size > TAILLE_MAX_PHOTO) throw new ErreurApi(413, "La photo ne doit pas dépasser 3 Mo.");
+
+    const debut = new Uint8Array(await fichier.slice(0, 12).arrayBuffer());
+    const estJpeg = debut[0] === 0xff && debut[1] === 0xd8 && debut[2] === 0xff;
+    const estPng = debut[0] === 0x89 && debut[1] === 0x50 && debut[2] === 0x4e && debut[3] === 0x47;
+    const estWebp = debut[0] === 0x52 && debut[1] === 0x49 && debut[2] === 0x46 && debut[3] === 0x46
+      && debut[8] === 0x57 && debut[9] === 0x45 && debut[10] === 0x42 && debut[11] === 0x50;
+    if (!estJpeg && !estPng && !estWebp) throw new ErreurApi(415, "Formats acceptés : JPG, PNG ou WebP.");
+
+    const extension = estJpeg ? "jpg" : estPng ? "png" : "webp";
+    const cle = `photos-espace/${u.id}/${crypto.randomUUID()}.${extension}`;
+    const ancien = await env.DB.prepare("SELECT photo_cle FROM utilisateurs WHERE id = ?").bind(u.id).first<{ photo_cle: string | null }>();
+    await env.FILES.put(cle, await fichier.arrayBuffer(), {
+      httpMetadata: {
+        contentType: estJpeg ? "image/jpeg" : estPng ? "image/png" : "image/webp",
+        cacheControl: "private, no-store",
+      },
+    });
+    await env.DB.prepare(
+      "UPDATE utilisateurs SET photo_cle = ?, photo_nom = ?, photo_type = ?, photo_taille = ? WHERE id = ?",
+    ).bind(cle, texte(fichier.name, 140) || `Photo.${extension}`, extension, fichier.size, u.id).run();
+    if (ancien?.photo_cle) await env.FILES.delete(ancien.photo_cle);
+    return json({ ok: true });
+  }
+
+  if (methode === "GET" && chemin === "/api/espace/photo") {
+    const u = exiger(utilisateur);
+    const ligne = await env.DB.prepare("SELECT photo_cle, photo_type FROM utilisateurs WHERE id = ?").bind(u.id).first<{ photo_cle: string | null; photo_type: string | null }>();
+    if (!ligne?.photo_cle) throw new ErreurApi(404, "Aucune photo déposée.");
+    const objet = await env.FILES.get(ligne.photo_cle);
+    if (!objet) throw new ErreurApi(404, "Photo introuvable.");
+    const contentType = ligne.photo_type === "png" ? "image/png" : ligne.photo_type === "webp" ? "image/webp" : "image/jpeg";
+    return new Response(objet.body, {
+      headers: { "content-type": contentType, "cache-control": "private, no-store" },
+    });
+  }
+
+  if (methode === "DELETE" && chemin === "/api/espace/photo") {
+    const u = exiger(utilisateur);
+    const ligne = await env.DB.prepare("SELECT photo_cle FROM utilisateurs WHERE id = ?").bind(u.id).first<{ photo_cle: string | null }>();
+    if (ligne?.photo_cle) await env.FILES.delete(ligne.photo_cle);
+    await env.DB.prepare(
+      "UPDATE utilisateurs SET photo_cle = NULL, photo_nom = NULL, photo_type = NULL, photo_taille = NULL WHERE id = ?",
+    ).bind(u.id).run();
+    return json({ ok: true });
+  }
+
+  if (methode === "POST" && chemin === "/api/candidat/photo") {
+    const u = exiger(utilisateur, "candidat");
+    const type = req.headers.get("content-type") ?? "";
+    if (!type.includes("multipart/form-data")) throw new ErreurApi(415, "Envoi de fichier attendu.");
+
+    const form = await req.formData();
+    const fichier = form.get("photo");
+    if (!(fichier instanceof File)) throw new ErreurApi(400, "Aucune photo reçue.");
+    if (fichier.size === 0) throw new ErreurApi(400, "Photo vide.");
+    if (fichier.size > TAILLE_MAX_PHOTO) throw new ErreurApi(413, "La photo ne doit pas dépasser 3 Mo.");
+
+    const debut = new Uint8Array(await fichier.slice(0, 12).arrayBuffer());
+    const estJpeg = debut[0] === 0xff && debut[1] === 0xd8 && debut[2] === 0xff;
+    const estPng = debut[0] === 0x89 && debut[1] === 0x50 && debut[2] === 0x4e && debut[3] === 0x47;
+    const estWebp = debut[0] === 0x52 && debut[1] === 0x49 && debut[2] === 0x46 && debut[3] === 0x46
+      && debut[8] === 0x57 && debut[9] === 0x45 && debut[10] === 0x42 && debut[11] === 0x50;
+    if (!estJpeg && !estPng && !estWebp) throw new ErreurApi(415, "Formats acceptés : JPG, PNG ou WebP.");
+
+    const extension = estJpeg ? "jpg" : estPng ? "png" : "webp";
+    const cle = `photos/${u.id}/${crypto.randomUUID()}.${extension}`;
+    const ancien = await env.DB.prepare("SELECT photo_cle FROM candidats WHERE id = ?").bind(u.id).first<{ photo_cle: string | null }>();
+
+    await env.FILES.put(cle, await fichier.arrayBuffer(), {
+      httpMetadata: {
+        contentType: estJpeg ? "image/jpeg" : estPng ? "image/png" : "image/webp",
+        cacheControl: "private, no-store",
+      },
+    });
+    await env.DB.prepare(
+      "UPDATE candidats SET photo_cle = ?, photo_nom = ?, photo_type = ?, photo_taille = ?, maj_le = ? WHERE id = ?",
+    )
+      .bind(cle, texte(fichier.name, 140) || `Photo.${extension}`, extension, fichier.size, maintenant(), u.id)
+      .run();
+    if (ancien?.photo_cle) await env.FILES.delete(ancien.photo_cle);
+
+    return json({ ok: true, photo: { nom: fichier.name, type: extension, taille: fichier.size } });
+  }
+
+  if (methode === "GET" && chemin === "/api/candidat/photo") {
+    const u = exiger(utilisateur);
+    if (u.role !== "candidat" && u.role !== "recruteur" && u.role !== "admin") {
+      throw new ErreurApi(403, "Accès refusé.");
+    }
+    const cible = u.role === "candidat" ? u.id : url.searchParams.get("candidat");
+    if (!cible) throw new ErreurApi(400, "Candidat non spécifié.");
+    if (u.role === "recruteur") {
+      await entrepriseVerifiee(await entrepriseDe(env, u.id));
+      const autorise = await env.DB.prepare(
+        `SELECT 1 FROM candidatures ca JOIN offres o ON o.id = ca.offre_id
+         WHERE ca.candidat_id = ? AND o.entreprise_id = ? LIMIT 1`,
+      ).bind(cible, u.id).first();
+      const partage = await env.DB.prepare(
+        "SELECT partage_profil, partage_photo FROM candidats WHERE id = ?",
+      ).bind(cible).first<{ partage_profil: number; partage_photo: number }>();
+      if (!autorise && (!partage?.partage_profil || !partage.partage_photo)) {
+        throw new ErreurApi(403, "Ce candidat n'autorise pas les entreprises à voir sa photo.");
+      }
+      if (autorise && !partage?.partage_photo) {
+        throw new ErreurApi(403, "Ce candidat n'autorise pas les entreprises à voir sa photo.");
+      }
+    }
+
+    const ligne = await env.DB.prepare("SELECT photo_cle, photo_type FROM candidats WHERE id = ?").bind(cible).first<{ photo_cle: string | null; photo_type: string | null }>();
+    if (!ligne?.photo_cle) throw new ErreurApi(404, "Aucune photo déposée.");
+    const objet = await env.FILES.get(ligne.photo_cle);
+    if (!objet) throw new ErreurApi(404, "Photo introuvable.");
+    const contentType = ligne.photo_type === "png" ? "image/png" : ligne.photo_type === "webp" ? "image/webp" : "image/jpeg";
+    return new Response(objet.body, {
+      headers: {
+        "content-type": contentType,
+        "cache-control": "private, no-store",
+      },
+    });
+  }
+
+  if (methode === "DELETE" && chemin === "/api/candidat/photo") {
+    const u = exiger(utilisateur, "candidat");
+    const ligne = await env.DB.prepare("SELECT photo_cle FROM candidats WHERE id = ?").bind(u.id).first<{ photo_cle: string | null }>();
+    if (ligne?.photo_cle) await env.FILES.delete(ligne.photo_cle);
+    await env.DB.prepare(
+      "UPDATE candidats SET photo_cle = NULL, photo_nom = NULL, photo_type = NULL, photo_taille = NULL, maj_le = ? WHERE id = ?",
+    )
+      .bind(maintenant(), u.id)
+      .run();
+    return json({ ok: true });
   }
 
   if (methode === "POST" && chemin === "/api/candidat/cv") {
@@ -657,8 +812,13 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
   // liées (les contraintes de clé étrangère ne sont pas garanties activées dans D1).
   if (methode === "DELETE" && (chemin === "/api/candidat/compte" || chemin === "/api/compte")) {
     const u = exiger(utilisateur);
-    const ligne = await env.DB.prepare("SELECT cv_cle FROM candidats WHERE id = ?").bind(u.id).first<{ cv_cle: string | null }>();
+    const ligne = await env.DB.prepare(
+      `SELECT c.cv_cle, c.photo_cle AS photo_candidat_cle, u.photo_cle AS photo_espace_cle
+       FROM candidats c LEFT JOIN utilisateurs u ON u.id = c.id WHERE c.id = ?`,
+    ).bind(u.id).first<{ cv_cle: string | null; photo_candidat_cle: string | null; photo_espace_cle: string | null }>();
     if (ligne?.cv_cle) await env.FILES.delete(ligne.cv_cle);
+    if (ligne?.photo_candidat_cle) await env.FILES.delete(ligne.photo_candidat_cle);
+    if (ligne?.photo_espace_cle) await env.FILES.delete(ligne.photo_espace_cle);
     await journaliser(env, u, "compte.suppression", u.id, { role: u.role });
     await env.DB.batch([
       env.DB.prepare("DELETE FROM candidatures WHERE candidat_id = ?").bind(u.id),

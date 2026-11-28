@@ -165,6 +165,11 @@ function Coque() {
         onSection={setSection}
         role={TITRE_ROLE[role]}
         nom={nomEspace}
+        photo={
+          role === "candidat"
+            ? session?.profil?.photo ? "/api/candidat/photo" : undefined
+            : session?.utilisateur?.photo ? "/api/espace/photo" : undefined
+        }
         sousTitre={sousTitreEspace}
         tone={role}
         image={role === "recruteur" ? "/images/entreprise.jpg" : undefined}

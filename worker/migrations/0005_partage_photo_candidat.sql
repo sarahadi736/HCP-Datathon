@@ -1,0 +1,1 @@
+ALTER TABLE candidats ADD COLUMN partage_photo INTEGER NOT NULL DEFAULT 0;

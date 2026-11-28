@@ -30,6 +30,8 @@ jobs:
 
       - name: Collecter et fusionner les offres
         run: python3 pipeline/collecte_offres.py
+        env:
+          EMPLOI_MA_FEED_URL: ${{ secrets.EMPLOI_MA_FEED_URL }}
 
       - name: Enregistrer le résultat
         run: |

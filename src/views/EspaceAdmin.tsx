@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api, ErreurApi, type CompteAdmin, type Entreprise, type Role } from "../api";
 import { useSession } from "../session";
 import { Badge, Card, Empty, Kpi } from "../components/ui";
-import { Avatar } from "../components/Icons";
+import { Avatar, Icon } from "../components/Icons";
 
 type EntrepriseAdmin = Entreprise & { email: string; creeLe: string };
 
@@ -13,7 +13,7 @@ const LABELS_ROLE: Record<Role, string> = {
 };
 
 export default function EspaceAdmin() {
-  const { session } = useSession();
+  const { session, rafraichir } = useSession();
   const [entreprises, setEntreprises] = useState<EntrepriseAdmin[]>([]);
   const [comptes, setComptes] = useState<CompteAdmin[]>([]);
   const [rechercheCompte, setRechercheCompte] = useState("");
@@ -28,6 +28,7 @@ export default function EspaceAdmin() {
   const [message, setMessage] = useState<string | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
   const [motifs, setMotifs] = useState<Record<string, string>>({});
+  const [photoEnvoi, setPhotoEnvoi] = useState(false);
 
   const charger = useCallback(async () => {
     try {
@@ -70,10 +71,43 @@ export default function EspaceAdmin() {
     }
   }
 
+  async function deposerPhoto(fichier: File | null) {
+    if (!fichier) return;
+    setPhotoEnvoi(true);
+    setErreur(null);
+    try {
+      await api.envoyerPhoto(fichier);
+      await rafraichir();
+      setMessage("Photo de profil enregistrée.");
+    } catch (e) {
+      setErreur(e instanceof ErreurApi ? e.message : "Envoi de la photo impossible.");
+    } finally {
+      setPhotoEnvoi(false);
+    }
+  }
+
+  async function retirerPhoto() {
+    setPhotoEnvoi(true);
+    setErreur(null);
+    try {
+      await api.supprimerPhoto();
+      await rafraichir();
+      setMessage("Photo de profil supprimée.");
+    } catch (e) {
+      setErreur(e instanceof ErreurApi ? e.message : "Suppression de la photo impossible.");
+    } finally {
+      setPhotoEnvoi(false);
+    }
+  }
+
   return (
     <div className="view">
       <div className="space-greeting">
-        <Avatar nom="Administration ATNM" size={54} />
+        <Avatar
+          nom="Administration ATNM"
+          size={54}
+          image={session?.utilisateur?.photo ? "/api/espace/photo" : undefined}
+        />
         <div>
           <h1>Recruteurs et vérification</h1>
           <p>
@@ -85,6 +119,33 @@ export default function EspaceAdmin() {
 
       {message && <p className="small" role="status">{message}</p>}
       {erreur && <p className="small error-text" role="alert">{erreur}</p>}
+
+      <Card title="Photo de profil" sub="JPG, PNG ou WebP, 3 Mo maximum.">
+        <div className="photo-profil">
+          <Avatar
+            nom="Administration ATNM"
+            size={112}
+            image={session?.utilisateur?.photo ? "/api/espace/photo" : undefined}
+          />
+          <div className="photo-profil-actions">
+            <label className="btn primary">
+              <Icon name="plus" size={15} />
+              {session?.utilisateur?.photo ? "Remplacer la photo" : "Télécharger une photo"}
+              <input
+                className="photo-profil-input"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                onChange={(e) => void deposerPhoto(e.target.files?.[0] ?? null)}
+                disabled={photoEnvoi}
+              />
+            </label>
+            {session?.utilisateur?.photo && (
+              <button className="btn danger" onClick={retirerPhoto} disabled={photoEnvoi}>Supprimer</button>
+            )}
+            {photoEnvoi && <p className="small muted" role="status">Envoi en cours…</p>}
+          </div>
+        </div>
+      </Card>
 
       <div className="grid grid-4">
         <Kpi label="Comptes" value={`${Object.values(stats?.comptes ?? {}).reduce((a, b) => a + b, 0)}`} foot={`${stats?.comptes.recruteur ?? 0} recruteurs · ${stats?.comptes.candidat ?? 0} candidats`} />

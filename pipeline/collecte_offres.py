@@ -19,8 +19,10 @@ Sources :
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime as dt
 import html
+import io
 import json
 import os
 import re
@@ -29,6 +31,7 @@ import time
 import unicodedata
 import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE = os.path.join(RACINE, "data_raw", "offres_store.json")
@@ -65,6 +68,68 @@ ENTETE = {
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Referer": "https://www.rekrute.com/offres.html",
 }
+
+
+def extraire_offres_flux(contenu: str, contenu_type: str, source: str) -> list[dict[str, object]]:
+    contenu = contenu.strip()
+    if not contenu:
+        return []
+
+    lignes: list[dict[str, object]] = []
+    if contenu.lstrip().startswith("[") or contenu.lstrip().startswith("{"):
+        try:
+            brut = json.loads(contenu)
+            lignes = brut if isinstance(brut, list) else brut.get("offres", brut.get("items", []))
+        except json.JSONDecodeError:
+            lignes = []
+    elif "xml" in contenu_type.lower() or contenu.lstrip().startswith("<?xml") or contenu.lstrip().startswith("<"):
+        racine = ET.fromstring(contenu)
+        for element in racine.iter():
+            if element.tag.rsplit("}", 1)[-1] not in ("item", "entry"):
+                continue
+            champs = {n.rsplit("}", 1)[-1]: (e.text or "").strip() for n, e in
+                      ((c.tag, c) for c in element)}
+            lignes.append({
+                "id": champs.get("id") or champs.get("guid") or "",
+                "titre": champs.get("title") or champs.get("titre") or "",
+                "entreprise": champs.get("company") or champs.get("entreprise") or "",
+                "ville": champs.get("location") or champs.get("ville") or "",
+                "province": champs.get("province") or "",
+                "url": champs.get("link") or champs.get("url") or "",
+                "date_publication": champs.get("pubDate") or champs.get("published") or "",
+            })
+    elif "csv" in contenu_type.lower() or "," in contenu[:500]:
+        lecteur = csv.DictReader(io.StringIO(contenu))
+        lignes = [dict(ligne) for ligne in lecteur]
+
+    offres: list[dict[str, object]] = []
+    vus: set[str] = set()
+    for ligne in lignes:
+        if not isinstance(ligne, dict):
+            continue
+        titre = str(ligne.get("titre") or ligne.get("title") or "").strip()
+        ville = str(ligne.get("ville") or ligne.get("location") or ligne.get("city") or "").strip()
+        url = str(ligne.get("url") or ligne.get("link") or "").strip()
+        identifiant = str(ligne.get("offer_id") or ligne.get("id") or ligne.get("guid") or "").strip()
+        cle = url or identifiant or f"{titre}-{ville}"
+        if not titre or cle in vus:
+            continue
+        vus.add(cle)
+        province = str(ligne.get("province") or "").strip() or province_de(ville)
+        offres.append({
+            "id": identifiant or f"{source.upper()}_{len(offres) + 1:05d}",
+            "titre": titre,
+            "entreprise": str(ligne.get("entreprise") or ligne.get("company") or "").strip(),
+            "ville": ville,
+            "province": province,
+            "region": REGION if province else "",
+            "source": source,
+            "url": url,
+            "date_publication": str(
+                ligne.get("date_publication") or ligne.get("published") or ligne.get("pubDate") or ""
+            ).strip(),
+        })
+    return offres
 
 
 def sans_accents(texte: str) -> str:
@@ -169,12 +234,26 @@ def collecter(pages: int) -> tuple[list[dict[str, object]], dict[str, str]]:
         trouvees.extend(lot)
         time.sleep(1.2)
 
-    # Emploi.ma : protection anti-robot sur les requêtes serveur.
-    contenu, statut = telecharger("https://www.emploi.ma/recherche-jobs-maroc")
-    if statut == 200 and "Just a moment" not in contenu:
-        statuts["Emploi.ma"] = "OK (non parsé)"
+    # Emploi.ma : flux partenaire/API/CSV ou flux XML fourni par l'établissement.
+    emploi_url = os.getenv("EMPLOI_MA_FEED_URL", "").strip()
+    if emploi_url:
+        contenu, statut = telecharger(emploi_url)
+        if statut == 200 and contenu:
+            try:
+                offres_emploi = extraire_offres_flux(contenu, "", "Emploi.ma")
+                trouvees.extend(offres_emploi)
+                statuts["Emploi.ma"] = f"OK ({len(offres_emploi)} offres)"
+            except (ET.ParseError, json.JSONDecodeError, csv.Error) as erreur:
+                statuts["Emploi.ma"] = f"flux invalide : {erreur}"
+        else:
+            statuts["Emploi.ma"] = f"flux inaccessible (HTTP {statut or 'injoignable'})"
     else:
-        statuts["Emploi.ma"] = f"collecte automatique bloquée (HTTP {statut or 'injoignable'})"
+        # Sans accès partenaire, la collecte serveur reste bloquée par la protection du site.
+        contenu, statut = telecharger("https://www.emploi.ma/recherche-jobs-maroc")
+        if statut == 200 and "Just a moment" not in contenu:
+            statuts["Emploi.ma"] = "Configuration partenaire requise : aucun flux fourni"
+        else:
+            statuts["Emploi.ma"] = f"collecte automatique bloquée (HTTP {statut or 'injoignable'})"
 
     return trouvees, statuts
 

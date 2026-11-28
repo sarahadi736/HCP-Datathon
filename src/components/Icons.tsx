@@ -209,7 +209,7 @@ export function Icon({
   );
 }
 
-export function Avatar({ nom, size = 44 }: { nom: string; size?: number }) {
+export function Avatar({ nom, size = 44, image }: { nom: string; size?: number; image?: string }) {
   const initiales = nom
     .split(/\s+/)
     .filter(Boolean)
@@ -218,7 +218,11 @@ export function Avatar({ nom, size = 44 }: { nom: string; size?: number }) {
     .join("");
   return (
     <span className="avatar" style={{ width: size, height: size, fontSize: size * 0.36 }}>
-      {initiales || "A"}
+      {image ? (
+        <img src={image} alt={nom} style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }} />
+      ) : (
+        initiales || "A"
+      )}
     </span>
   );
 }

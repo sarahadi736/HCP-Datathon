@@ -7,6 +7,7 @@ export interface Utilisateur {
   email: string;
   role: Role;
   cree_le: string;
+  photo: boolean;
 }
 
 export interface Experience {
@@ -42,7 +43,8 @@ export interface ProfilCandidat {
   secteurs: string[];
   disponibilite: string;
   cv: { nom: string; type: string; taille: number } | null;
-  partage: { profil: boolean; email: boolean; telephone: boolean };
+  photo: { nom: string; type: string; taille: number } | null;
+  partage: { profil: boolean; email: boolean; telephone: boolean; photo: boolean };
   consentementLe: string | null;
   majLe: string;
 }
@@ -176,6 +178,12 @@ async function requete<T>(chemin: string, init: RequestInit = {}): Promise<T> {
 
 export const api = {
   moi: () => requete<ReponseSession>("/api/auth/moi"),
+  envoyerPhoto: (fichier: File) => {
+    const form = new FormData();
+    form.append("photo", fichier);
+    return requete<{ ok: true }>("/api/espace/photo", { method: "POST", body: form });
+  },
+  supprimerPhoto: () => requete<{ ok: true }>("/api/espace/photo", { method: "DELETE" }),
 
   connexion: (email: string, motDePasse: string) =>
     requete<{ utilisateur: Utilisateur }>("/api/auth/connexion", {
@@ -211,6 +219,12 @@ export const api = {
     return requete<{ ok: true }>("/api/candidat/cv", { method: "POST", body: form });
   },
   supprimerCv: () => requete<{ ok: true }>("/api/candidat/cv", { method: "DELETE" }),
+  envoyerPhotoCandidat: (fichier: File) => {
+    const form = new FormData();
+    form.append("photo", fichier);
+    return requete<{ ok: true }>("/api/candidat/photo", { method: "POST", body: form });
+  },
+  supprimerPhotoCandidat: () => requete<{ ok: true }>("/api/candidat/photo", { method: "DELETE" }),
   supprimerCompte: () => requete<{ ok: true }>("/api/candidat/compte", { method: "DELETE" }),
   mesCandidatures: () => requete<{ candidatures: CandidatureEnvoyee[] }>("/api/candidat/candidatures"),
   mesContacts: () => requete<{ contacts: Contact[] }>("/api/candidat/contacts"),

@@ -1155,6 +1155,29 @@ button.stat-card { border: 1px solid var(--line); }
 .form-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 640px) { .form-2 { grid-template-columns: minmax(0, 1fr); } }
 textarea.input { resize: vertical; line-height: 1.55; }
+.photo-profil {
+  display: flex; align-items: center; gap: 20px;
+}
+.photo-profil .avatar {
+  border: 4px solid #fff;
+  box-shadow: 0 8px 24px rgba(12, 32, 60, 0.14);
+  overflow: hidden;
+  font-size: 38px !important;
+}
+.photo-profil-actions {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.photo-profil-actions .btn.primary {
+  position: relative; overflow: hidden;
+}
+.photo-profil-input {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; cursor: pointer;
+}
+@media (max-width: 640px) {
+  .photo-profil { align-items: flex-start; }
+  .photo-profil .avatar { width: 88px !important; height: 88px !important; }
+}
 
 .exp-card, .contact-card {
   border: 1px solid var(--line); border-radius: var(--radius-sm);

@@ -7,6 +7,10 @@ CREATE TABLE utilisateurs (
   email TEXT NOT NULL UNIQUE,
   role TEXT NOT NULL CHECK (role IN ('candidat', 'recruteur', 'admin')),
   mot_de_passe TEXT NOT NULL,
+  photo_cle TEXT,
+  photo_nom TEXT,
+  photo_type TEXT,
+  photo_taille INTEGER,
   cree_le TEXT NOT NULL,
   derniere_connexion TEXT,
   actif INTEGER NOT NULL DEFAULT 1
@@ -45,9 +49,14 @@ CREATE TABLE candidats (
   cv_nom TEXT,
   cv_type TEXT,
   cv_taille INTEGER,
+  photo_cle TEXT,
+  photo_nom TEXT,
+  photo_type TEXT,
+  photo_taille INTEGER,
   partage_profil INTEGER NOT NULL DEFAULT 0,     -- CVthèque : opt-in explicite, jamais par défaut
   partage_email INTEGER NOT NULL DEFAULT 0,
   partage_telephone INTEGER NOT NULL DEFAULT 0,
+  partage_photo INTEGER NOT NULL DEFAULT 0,
   consentement_le TEXT,
   cree_le TEXT NOT NULL,
   maj_le TEXT NOT NULL

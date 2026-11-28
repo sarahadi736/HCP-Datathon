@@ -38,6 +38,7 @@ export default function EspaceRecruteur({
 
   const [message, setMessage] = useState<string | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
+  const [photoEnvoi, setPhotoEnvoi] = useState(false);
 
   const [offres, setOffres] = useState<Offre[]>([]);
   const [candidatures, setCandidatures] = useState<CandidatureRecue[]>([]);
@@ -123,12 +124,45 @@ export default function EspaceRecruteur({
     }
   }
 
+  async function deposerPhoto(fichier: File | null) {
+    if (!fichier) return;
+    setPhotoEnvoi(true);
+    setErreur(null);
+    try {
+      await api.envoyerPhoto(fichier);
+      await rafraichir();
+      setMessage("Photo de profil enregistrée.");
+    } catch (e) {
+      setErreur(e instanceof ErreurApi ? e.message : "Envoi de la photo impossible.");
+    } finally {
+      setPhotoEnvoi(false);
+    }
+  }
+
+  async function retirerPhoto() {
+    setPhotoEnvoi(true);
+    setErreur(null);
+    try {
+      await api.supprimerPhoto();
+      await rafraichir();
+      setMessage("Photo de profil supprimée.");
+    } catch (e) {
+      setErreur(e instanceof ErreurApi ? e.message : "Suppression de la photo impossible.");
+    } finally {
+      setPhotoEnvoi(false);
+    }
+  }
+
   const statut = entreprise ? STATUT_ENTREPRISE[entreprise.statut] : null;
 
   return (
     <div className="view">
       <div className="space-greeting">
-        <Avatar nom={entreprise?.nom || "Entreprise"} size={54} />
+        <Avatar
+          nom={entreprise?.nom || "Entreprise"}
+          size={54}
+          image={session?.utilisateur?.photo ? "/api/espace/photo" : undefined}
+        />
         <div>
           <h1>{entreprise?.nom || "Votre entreprise"}</h1>
           <p>
@@ -484,6 +518,33 @@ export default function EspaceRecruteur({
       )}
 
       {section === "entreprise" && (
+        <div className="stack">
+        <Card title="Photo de profil" sub="JPG, PNG ou WebP, 3 Mo maximum.">
+          <div className="photo-profil">
+            <Avatar
+              nom={entreprise?.nom || "Entreprise"}
+              size={112}
+              image={session?.utilisateur?.photo ? "/api/espace/photo" : undefined}
+            />
+            <div className="photo-profil-actions">
+              <label className="btn primary">
+                <Icon name="plus" size={15} />
+                {session?.utilisateur?.photo ? "Remplacer la photo" : "Télécharger une photo"}
+                <input
+                  className="photo-profil-input"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={(e) => void deposerPhoto(e.target.files?.[0] ?? null)}
+                  disabled={photoEnvoi}
+                />
+              </label>
+              {session?.utilisateur?.photo && (
+                <button className="btn danger" onClick={retirerPhoto} disabled={photoEnvoi}>Supprimer</button>
+              )}
+              {photoEnvoi && <p className="small muted" role="status">Envoi en cours…</p>}
+            </div>
+          </div>
+        </Card>
         <Card title="Fiche de l'entreprise" sub="Ces informations servent à la vérification.">
           <div className="form-2">
             {(
@@ -514,6 +575,7 @@ export default function EspaceRecruteur({
             Enregistrer la fiche
           </button>
         </Card>
+        </div>
       )}
 
     </div>

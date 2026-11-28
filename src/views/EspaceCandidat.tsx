@@ -58,7 +58,7 @@ interface Brouillon {
   typesEmploi: string[];
   secteurs: string[];
   disponibilite: string;
-  partage: { profil: boolean; email: boolean; telephone: boolean };
+  partage: { profil: boolean; email: boolean; telephone: boolean; photo: boolean };
 }
 
 const VIDE: Brouillon = {
@@ -78,7 +78,7 @@ const VIDE: Brouillon = {
   typesEmploi: [],
   secteurs: [],
   disponibilite: "",
-  partage: { profil: false, email: false, telephone: false },
+  partage: { profil: false, email: false, telephone: false, photo: false },
 };
 
 export default function EspaceCandidat({
@@ -108,6 +108,7 @@ export default function EspaceCandidat({
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [suppression, setSuppression] = useState("");
   const [cvEnvoi, setCvEnvoi] = useState(false);
+  const [photoEnvoi, setPhotoEnvoi] = useState(false);
 
   useEffect(() => {
     if (!profil) return;
@@ -235,6 +236,35 @@ export default function EspaceCandidat({
     }
   }
 
+  async function deposerPhoto(fichier: File | null) {
+    if (!fichier) return;
+    setPhotoEnvoi(true);
+    setErreur(null);
+    try {
+      await api.envoyerPhotoCandidat(fichier);
+      await rafraichir();
+      setMessage("Photo de profil enregistrée.");
+    } catch (e) {
+      setErreur(e instanceof ErreurApi ? e.message : "Envoi de la photo impossible.");
+    } finally {
+      setPhotoEnvoi(false);
+    }
+  }
+
+  async function retirerPhoto() {
+    setPhotoEnvoi(true);
+    setErreur(null);
+    try {
+      await api.supprimerPhotoCandidat();
+      await rafraichir();
+      setMessage("Photo de profil supprimée.");
+    } catch (e) {
+      setErreur(e instanceof ErreurApi ? e.message : "Suppression de la photo impossible.");
+    } finally {
+      setPhotoEnvoi(false);
+    }
+  }
+
   async function supprimerCompte() {
     if (suppression !== "SUPPRIMER") return;
     try {
@@ -248,7 +278,11 @@ export default function EspaceCandidat({
   return (
     <div className="view">
       <div className="space-greeting">
-        <Avatar nom={`${profil?.prenom ?? ""} ${profil?.nom ?? ""}`.trim() || "Candidat"} size={54} />
+        <Avatar
+          nom={`${profil?.prenom ?? ""} ${profil?.nom ?? ""}`.trim() || "Candidat"}
+          size={54}
+          image={profil?.photo ? "/api/candidat/photo" : undefined}
+        />
         <div>
           <h1>
             Bonjour {profil?.prenom || "à vous"} <span aria-hidden="true">👋</span>
@@ -397,6 +431,34 @@ export default function EspaceCandidat({
 
       {section === "profil" && (
         <div className="stack">
+          <Card title="Photo de profil" sub="JPG, PNG ou WebP, 3 Mo maximum. Cette photo apparaîtra dans votre espace candidat.">
+            <div className="photo-profil">
+              <Avatar
+                nom={`${brouillon.prenom} ${brouillon.nom}`.trim() || "Candidat"}
+                size={112}
+                image={profil?.photo ? "/api/candidat/photo" : undefined}
+              />
+              <div className="photo-profil-actions">
+                <label className="btn primary">
+                  <Icon name="plus" size={15} />
+                  {profil?.photo ? "Remplacer la photo" : "Télécharger une photo"}
+                  <input
+                    className="photo-profil-input"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    onChange={(e) => void deposerPhoto(e.target.files?.[0] ?? null)}
+                    disabled={photoEnvoi}
+                  />
+                </label>
+                {profil?.photo && (
+                  <button className="btn danger" onClick={retirerPhoto} disabled={photoEnvoi}>
+                    Supprimer
+                  </button>
+                )}
+                {photoEnvoi && <p className="small muted" role="status">Envoi en cours…</p>}
+              </div>
+            </div>
+          </Card>
           <Card title="Identité et parcours" sub="Les champs marqués d'un astérisque sont nécessaires pour postuler.">
             <div className="form-2">
               <label className="field">
@@ -734,6 +796,7 @@ export default function EspaceCandidat({
               {(
                 [
                   ["profil", "Mon profil dans la CVthèque", "Sans cela, aucune entreprise ne peut trouver votre profil, même en candidatant."],
+                  ["photo", "Ma photo de profil", "Visible uniquement par les entreprises autorisées à consulter votre profil."],
                   ["email", "Mon adresse email", "Communiquée uniquement aux entreprises vérifiées qui consultent votre profil."],
                   ["telephone", "Mon numéro de téléphone", "Idem : visible seulement si vous l'autorisez."],
                 ] as [keyof Brouillon["partage"], string, string][]
