@@ -492,6 +492,31 @@ button.stat-card { border: 1px solid var(--line); }
   font-size: 12.5px; color: var(--muted); cursor: pointer; font-weight: 600;
 }
 .tabs button.active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(13, 27, 42, 0.12); }
+.territoires-tabs {
+  display: flex; width: 100%; gap: 4px; overflow-x: auto; scrollbar-width: none;
+}
+.territoires-tabs::-webkit-scrollbar { display: none; }
+.territoires-tabs button {
+  flex: 0 0 auto; padding: 10px 16px; white-space: nowrap;
+  transition: color 0.18s, background-color 0.18s, box-shadow 0.18s;
+}
+.territoires-tabs button:hover { color: var(--ink); }
+.territoires-tabs button.active {
+  background: #102D50; color: #fff; box-shadow: 0 2px 6px rgba(16, 45, 80, 0.2);
+}
+.territoire-panel { animation: territoire-panel-in 0.2s ease-out; }
+@keyframes territoire-panel-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .territoires-tabs button { transition: none; }
+  .territoire-panel { animation: none; }
+}
+@media (max-width: 720px) {
+  .territoires-tabs { border-radius: 10px; }
+  .territoires-tabs button { padding: 9px 12px; font-size: 12px; }
+}
 
 .recharts-default-tooltip {
   border-radius: 12px !important; border: 1px solid var(--line) !important;
@@ -842,7 +867,8 @@ button.stat-card { border: 1px solid var(--line); }
   .rejoindre-carte { border-radius: 0 0 22px 22px; padding: 24px; }
 }
 @media (max-width: 720px) {
-  .mainnav { display: none; }
+  .logo-bouton .logo-sub { display: none; }
+  .topbar-actions { margin-left: auto; }
   .hero-landing { padding: 100px 18px 84px; }
   .hero-landing-inner { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .hero-copy { max-width: 680px; width: 100%; padding: 24px; }
@@ -861,6 +887,15 @@ button.stat-card { border: 1px solid var(--line); }
   .audience-card { min-height: 0; padding: 26px 24px; }
   .audience-card h3 { font-size: 22px; }
   .audience-card > p { font-size: 15px; }
+}
+@media (max-width: 900px) {
+  .topbar-inner { flex-wrap: wrap; gap: 10px; padding-top: 10px; padding-bottom: 10px; }
+  .mainnav {
+    display: flex; order: 3; flex: 0 0 100%; gap: 2px; margin: 0;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .mainnav::-webkit-scrollbar { display: none; }
+  .mainnav button { flex: 0 0 auto; padding: 8px 12px; font-size: 12px; white-space: nowrap; }
   .audience-card li { font-size: 14px; }
   .verification-card { min-height: 0; }
 }

@@ -3,13 +3,15 @@ import type { Dataset } from "../data";
 import CarteStatistiques from "./territoires/CarteStatistiques";
 import Competences from "./territoires/Competences";
 import ReseauFormation from "./territoires/ReseauFormation";
+import Prospectives from "./Prospectives";
 
-type Onglet = "carte" | "competences" | "reseau";
+type Onglet = "carte" | "competences" | "reseau" | "prospectives";
 
 const ONGLETS: { cle: Onglet; label: string }[] = [
   { cle: "carte", label: "Carte & statistiques" },
   { cle: "competences", label: "Compétences" },
   { cle: "reseau", label: "Réseau & formation régionale" },
+  { cle: "prospectives", label: "Prospectives" },
 ];
 
 export default function Territoires({
@@ -26,21 +28,23 @@ export default function Territoires({
   return (
     <div className="view">
       <header className="view-head">
-        <p className="eyebrow">Territoire & statistiques</p>
-        <h1 className="h1">Territoires</h1>
+        <p className="eyebrow">Territoires & analyses</p>
+        <h1 className="h1">Territoires & Analyses</h1>
         <p className="lede">
-          Les huit provinces de la région : carte des indicateurs, référentiel de compétences et
-          réseau de formation. Les valeurs proviennent des fichiers du HCP ; les cellules non
-          publiées restent vides.
+          Explorez les indicateurs du marché du travail, les compétences, le réseau de formation et
+          les projections des huit provinces. Les données publiées par le HCP sont conservées ; les
+          cellules non publiées restent vides.
         </p>
       </header>
 
-      <div className="tabs" role="tablist" aria-label="Sections du territoire">
+      <div className="tabs territoires-tabs" role="tablist" aria-label="Sections territoriales">
         {ONGLETS.map((o) => (
           <button
             key={o.cle}
             role="tab"
             aria-selected={onglet === o.cle}
+            aria-controls={`territoires-panel-${o.cle}`}
+            id={`territoires-tab-${o.cle}`}
             className={onglet === o.cle ? "active" : ""}
             onClick={() => setOnglet(o.cle)}
           >
@@ -49,10 +53,17 @@ export default function Territoires({
         ))}
       </div>
 
-      <div style={{ marginTop: 18 }}>
+      <div
+        key={onglet}
+        id={`territoires-panel-${onglet}`}
+        className="territoire-panel"
+        role="tabpanel"
+        aria-labelledby={`territoires-tab-${onglet}`}
+      >
         {onglet === "carte" && <CarteStatistiques data={data} geo={geo} />}
         {onglet === "competences" && <Competences data={data} initialSecteur={initialSecteur} />}
         {onglet === "reseau" && <ReseauFormation data={data} />}
+        {onglet === "prospectives" && <Prospectives data={data} />}
       </div>
     </div>
   );

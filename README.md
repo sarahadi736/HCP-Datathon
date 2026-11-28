@@ -144,9 +144,7 @@ requièrent une commande `python3` disponible dans le `PATH`; sinon, lancer les 
 | Écran | Contenu |
 | --- | --- |
 | Accueil | Présentation, chiffres clés, accès aux trois espaces |
-| Vue d'ensemble | Carte choroplèthe par province et par année (2017-2025), indicateur au choix, séries régionales, classement |
-| Territoires | Tableau comparatif des 8 provinces, fiche territoire, chômage ensemble / urbain / rural, référentiel métiers et compétences, réseau de formation régional |
-| Prospectives | Projection 2026-2028 par province, intervalle à 95 %, métriques de backtest, comparaison inter-provinces |
+| Territoires & Analyses | Quatre onglets : carte & statistiques (indicateurs régionaux, carte, comparaisons et séries 2017-2025), compétences, réseau & formation régionale, prospectives |
 | Offres d'emploi | Deux onglets : offres du marché (collecte ReKrute / Emploi.ma) et offres publiées sur la plateforme par des entreprises vérifiées, avec filtres et dépôt de candidature |
 
 ### Plateforme de mise en relation
@@ -260,7 +258,7 @@ src/
   data.ts               types et accès aux données territoriales et aux offres du marché
   survey.ts             module de questionnaire (non relié à l'interface)
   components/           carte Leaflet, primitives d'interface
-  views/                Accueil, Overview, Territoires (+ territoires/), Prospectives, Offres,
+  views/                Accueil, Territoires (carte, compétences, réseau, prospectives), Offres,
                         ConnexionCandidat/Recruteur/Admin, EspaceCandidat, EspaceRecruteur,
                         EspaceAdmin
 public/data/            dataset.json, provinces.geojson, offres_marche.json (générés)

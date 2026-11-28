@@ -10,9 +10,9 @@ import {
   YAxis,
 } from "recharts";
 import type { Dataset, IndicateurKey } from "../../data";
-import { INDICATEURS, chomageTone, delta, fmt, pct } from "../../data";
+import { INDICATEURS, chomageTone, delta, fmt, fmt1, pct } from "../../data";
 import TerritoryMap from "../../components/TerritoryMap";
-import { Badge, Card } from "../../components/ui";
+import { Badge, Card, Kpi } from "../../components/ui";
 
 export default function CarteStatistiques({
   data,
@@ -52,12 +52,53 @@ export default function CarteStatistiques({
   );
 
   const sorted = useMemo(
-    () => [...data.provinces].sort((a, b) => b.population - a.population),
-    [data.provinces],
+    () =>
+      [...data.provinces].sort(
+        (a, b) =>
+          (b.series.chomage[String(annee)] ?? -1) - (a.series.chomage[String(annee)] ?? -1),
+      ),
+    [data.provinces, annee],
   );
+  const regionalChart = data.annees.map((year) => ({
+    annee: String(year),
+    chomage: data.region.series.chomage[String(year)],
+    activite: data.region.series.activite[String(year)],
+    emploi: data.region.series.emploi[String(year)],
+  }));
+  const provincesAuDessusDuSeuil = data.provinces.filter(
+    (p) => (p.series.chomage[String(annee)] ?? 0) >= 18,
+  ).length;
 
   return (
     <div className="stack">
+      <div className="grid grid-4">
+        <Kpi
+          label="Population légale (RGPH 2024)"
+          value={fmt(data.meta.population_region)}
+          unit="habitants"
+          foot="Région Tanger-Tétouan-Al Hoceïma"
+        />
+        <Kpi
+          label={`Chômage régional ${data.region.dernier.annee}`}
+          value={fmt1(data.region.dernier.taux_chomage)}
+          unit="%"
+          tone={data.region.evolution.delta_chomage_pts !== null && data.region.evolution.delta_chomage_pts > 0 ? "down" : "up"}
+          foot={`${delta(data.region.evolution.delta_chomage_pts)} depuis 2017`}
+        />
+        <Kpi
+          label="Taux d'activité régional"
+          value={fmt1(data.region.dernier.taux_activite)}
+          unit="%"
+          foot="Moyenne pondérée par la population"
+        />
+        <Kpi
+          label="Taux d'emploi régional"
+          value={fmt1(data.region.dernier.taux_emploi)}
+          unit="%"
+          foot="Population de 15 ans et plus en emploi"
+        />
+      </div>
+
       <div className="grid grid-main">
         <Card title={meta.label} sub={`${annee} · ${meta.aide}`} flush>
           <div style={{ padding: "12px 18px 6px" }} className="row">
@@ -157,9 +198,36 @@ export default function CarteStatistiques({
         </div>
       </div>
 
+      <Card title="Évolution régionale" sub="Taux moyens pondérés par la population · 2017-2025">
+        <div style={{ height: 300 }}>
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={regionalChart} margin={{ left: 0, right: 12, top: 8, bottom: 4 }}>
+              <CartesianGrid vertical={false} stroke="#eef2f6" />
+              <XAxis dataKey="annee" tick={{ fontSize: 11, fill: "#5d6f80" }} />
+              <YAxis
+                tick={{ fontSize: 11, fill: "#5d6f80" }}
+                domain={["dataMin - 3", "dataMax + 3"]}
+                tickFormatter={(value: number) => `${value}`}
+              />
+              <Tooltip
+                formatter={(value: number, name: string) => [pct(value), name]}
+                contentStyle={{ borderRadius: 9, border: "1px solid #e2e8ef", fontSize: 12 }}
+              />
+              <Legend wrapperStyle={{ fontSize: 12 }} />
+              <Line type="monotone" dataKey="activite" name="Activité" stroke="#1E6FD9" strokeWidth={2} dot={{ r: 2.5 }} />
+              <Line type="monotone" dataKey="emploi" name="Emploi" stroke="#2F7D4F" strokeWidth={2} dot={{ r: 2.5 }} />
+              <Line type="monotone" dataKey="chomage" name="Chômage" stroke="#C4622D" strokeWidth={2.4} dot={{ r: 3 }} />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+        <p className="small muted" style={{ margin: "8px 0 0" }}>
+          {provincesAuDessusDuSeuil} / {data.provinces.length} provinces au-dessus du seuil indicatif de 18 % de chômage en {annee}.
+        </p>
+      </Card>
+
       <Card
         title="Comparaison des provinces"
-        sub={`Année ${data.meta.annee_reference} · cliquez sur une ligne pour ouvrir la fiche`}
+        sub={`Classement par chômage · ${annee} · évolution depuis 2017 jusqu'à ${data.region.dernier.annee}`}
         flush
       >
         <div className="table-wrap">
@@ -190,10 +258,12 @@ export default function CarteStatistiques({
                   <td className="num">{fmt(p.population)}</td>
                   <td className="num muted">{pct(p.part_population * 100, 1)}</td>
                   <td className="num">
-                    <Badge tone={chomageTone(p.dernier.taux_chomage)}>{pct(p.dernier.taux_chomage)}</Badge>
+                    <Badge tone={chomageTone(p.series.chomage[String(annee)])}>
+                      {pct(p.series.chomage[String(annee)])}
+                    </Badge>
                   </td>
-                  <td className="num">{pct(p.dernier.taux_activite)}</td>
-                  <td className="num">{pct(p.dernier.taux_emploi)}</td>
+                  <td className="num">{pct(p.series.activite[String(annee)])}</td>
+                  <td className="num">{pct(p.series.emploi[String(annee)])}</td>
                   <td
                     className="num"
                     style={{ color: (p.evolution.delta_chomage_pts ?? 0) > 0 ? "var(--terra)" : "var(--green)" }}

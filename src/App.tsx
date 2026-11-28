@@ -1,9 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { loadData, loadOffresMarche, type Dataset, type OffresMarche } from "./data";
 import { FournisseurSession, useSession } from "./session";
-import Overview from "./views/Overview";
 import Territoires from "./views/Territoires";
-import Prospectives from "./views/Prospectives";
 import Offres from "./views/Offres";
 import ConnexionCandidat from "./views/ConnexionCandidat";
 import ConnexionRecruteur from "./views/ConnexionRecruteur";
@@ -20,19 +18,12 @@ import type { Role } from "./api";
 
 type ViewKey =
   | "accueil"
-  | "overview"
   | "territoires"
-  | "prospectives"
   | "offres"
   | "connexion-candidat"
   | "connexion-recruteur"
   | "connexion-admin"
   | "espace";
-
-const OBSERVATOIRE: { key: ViewKey; label: string }[] = [
-  { key: "overview", label: "Vue d'ensemble" },
-  { key: "prospectives", label: "Prospectives" },
-];
 
 const SECTIONS: Record<Role, SectionEspace[]> = {
   candidat: [
@@ -71,7 +62,6 @@ function Coque() {
   const [secteurInitial, setSecteurInitial] = useState<string | undefined>();
 
   const role: Role | null = session?.utilisateur?.role ?? null;
-  const observatoire = view === "overview" || view === "prospectives";
 
   useEffect(() => {
     loadData()
@@ -219,16 +209,7 @@ function Coque() {
                 setView("territoires");
               }}
             >
-              Territoires
-            </button>
-            <button
-              className={observatoire ? "active" : ""}
-              onClick={() => {
-                setSecteurInitial(undefined);
-                setView("overview");
-              }}
-            >
-              Données & Analyses
+              Territoires & Analyses
             </button>
             <button className={view === "offres" ? "active" : ""} onClick={() => {
               setSecteurInitial(undefined);
@@ -268,26 +249,6 @@ function Coque() {
           </div>
         </div>
       </header>
-
-      {observatoire && (
-        <nav className="sousnav" aria-label="Observatoire territorial">
-          <div className="sousnav-inner">
-            {OBSERVATOIRE.map((n) => (
-              <button
-                key={n.key}
-                className={`nav-tab ${view === n.key ? "active" : ""}`}
-                onClick={() => {
-                  setSecteurInitial(undefined);
-                  setView(n.key);
-                }}
-                aria-current={view === n.key ? "page" : undefined}
-              >
-                {n.label}
-              </button>
-            ))}
-          </div>
-        </nav>
-      )}
 
       {error && (
         <main className="container">
@@ -331,11 +292,9 @@ function Coque() {
 
       {!error && data && geo && view !== "accueil" && (
         <main className="container">
-          {view === "overview" && <Overview data={data} geo={geo} />}
           {view === "territoires" && (
             <Territoires data={data} geo={geo} initialSecteur={secteurInitial} />
           )}
-          {view === "prospectives" && <Prospectives data={data} />}
           {view === "offres" && (
             <Offres data={data} offresMarche={offresMarche} onConnexion={ouvrirConnexion} />
           )}
