@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="wave-a" x1="180" y1="500" x2="1450" y2="920" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#57C9D0" stop-opacity=".08"/>
+      <stop offset=".48" stop-color="#70DCCB" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#16A87D" stop-opacity=".16"/>
+    </linearGradient>
+    <linearGradient id="wave-b" x1="1200" y1="380" x2="220" y2="930" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".48"/>
+      <stop offset=".56" stop-color="#A7E9E4" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#27B8A0" stop-opacity=".13"/>
+    </linearGradient>
+    <linearGradient id="sphere" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff" stop-opacity=".94"/>
+      <stop offset=".42" stop-color="#B8F1EB" stop-opacity=".66"/>
+      <stop offset="1" stop-color="#39BFAE" stop-opacity=".2"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10"/>
+      <feOffset dy="8"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".12"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M0 565C220 420 382 470 570 566c221 113 348 70 538-50 183-116 305-151 492-73v557H0V565Z" fill="url(#wave-a)"/>
+  <path d="M0 735c238-147 425-131 618-43 193 87 330 127 523 19 186-104 297-195 459-181v470H0V735Z" fill="url(#wave-b)"/>
+  <path d="M0 560c218-144 380-91 568 5 222 113 349 70 539-49 182-117 305-151 493-73" stroke="#fff" stroke-opacity=".48" stroke-width="2"/>
+  <path d="M0 735c238-147 425-131 618-43 193 87 330 127 523 19 186-104 297-195 459-181" stroke="#fff" stroke-opacity=".38" stroke-width="2"/>
+  <path d="M120 293c154-104 303-99 436-13 104 68 200 65 321 1" stroke="#fff" stroke-opacity=".25" stroke-width="1.5"/>
+  <g filter="url(#soft-shadow)">
+    <circle cx="238" cy="210" r="20" fill="url(#sphere)" stroke="#fff" stroke-opacity=".64" stroke-width="2"/>
+    <circle cx="1240" cy="310" r="14" fill="url(#sphere)" stroke="#fff" stroke-opacity=".72" stroke-width="2"/>
+    <circle cx="1090" cy="720" r="24" fill="url(#sphere)" stroke="#fff" stroke-opacity=".62" stroke-width="2"/>
+    <circle cx="580" cy="820" r="11" fill="url(#sphere)" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>
+  </g>
+  <circle cx="239" cy="203" r="5" fill="#fff" fill-opacity=".72"/>
+  <circle cx="1236" cy="305" r="3.5" fill="#fff" fill-opacity=".8"/>
+  <circle cx="1082" cy="712" r="6" fill="#fff" fill-opacity=".65"/>
+</svg>

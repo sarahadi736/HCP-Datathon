@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" fill="none">
+  <defs>
+    <linearGradient id="paper" x1="20" y1="12" x2="73" y2="82" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".96"/>
+      <stop offset="1" stop-color="#D9F5F2" stop-opacity=".72"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="52" y1="50" x2="91" y2="91" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#64D7CC" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#168FC0" stop-opacity=".62"/>
+    </linearGradient>
+    <filter id="shadow" x="0" y="0" width="112" height="112" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#164C72" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <path d="M23 13h31l17 17v43a6 6 0 0 1-6 6H23a6 6 0 0 1-6-6V19a6 6 0 0 1 6-6Z" fill="url(#paper)" stroke="#fff" stroke-width="2"/>
+    <path d="M53 14v13a4 4 0 0 0 4 4h13" stroke="#63BFC5" stroke-width="2"/>
+    <path d="M28 42h27M28 51h20M28 60h16" stroke="#2876A0" stroke-opacity=".52" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="67" cy="65" r="17" fill="url(#lens)" stroke="#fff" stroke-width="2.5"/>
+    <path d="m79 77 13 13" stroke="#0B6C7D" stroke-width="7" stroke-linecap="round"/>
+    <path d="m79 77 13 13" stroke="#fff" stroke-opacity=".72" stroke-width="2" stroke-linecap="round"/>
+    <path d="M61 60c2-4 7-6 11-4" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -221,7 +221,11 @@ export default function EspaceRecruteur({
               onClick={() => onSection("cvtheque")}
             />
           </div>
-          <Card title="Ce que voit un recruteur" sub="Rappel des règles d'accès.">
+          <Card
+            title="Ce que voit un recruteur"
+            sub="Rappel des règles d'accès."
+            className="recruiter-access-card"
+          >
             <ul className="small" style={{ margin: 0, paddingLeft: 18, lineHeight: 1.9 }}>
               <li>La CVthèque ne contient que les profils ayant coché « partagé ».</li>
               <li>Email et téléphone ne s'affichent que si le candidat les a autorisés.</li>

@@ -909,7 +909,11 @@ button.stat-card { border: 1px solid var(--line); }
 }
 /* Chaque espace a sa propre identité visuelle. */
 .espace--candidat {
-  --sidebar-bg: linear-gradient(165deg, #0b2440 0%, #103456 48%, #0e4a63 100%);
+  --sidebar-bg: linear-gradient(165deg, rgba(11, 40, 82, .96), rgba(36, 120, 197, .88));
+  --chamal-navy: #0b2852;
+  --chamal-mediterranean: #2478c5;
+  --chamal-turquoise: #00b8c4;
+  --chamal-sky: #a8d8f8;
 }
 .espace--recruteur {
   --sidebar-bg: linear-gradient(170deg, #062b33 0%, #0a4b45 48%, #0f6b52 100%);
@@ -935,6 +939,13 @@ button.stat-card { border: 1px solid var(--line); }
   padding: 0 0 18px;
   position: sticky; top: 0; height: 100vh;
   overflow-y: auto;
+}
+.espace--candidat .sidebar {
+  background-color: rgba(11, 40, 82, .9);
+  background-image: var(--sidebar-bg);
+  border-right: 1px solid rgba(255, 255, 255, .2);
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
 }
 .sidebar::-webkit-scrollbar { width: 6px; }
 .sidebar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 9px; }
@@ -981,6 +992,20 @@ button.stat-card { border: 1px solid var(--line); }
   background: #fff; color: var(--navy); font-weight: 700;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
 }
+.espace--candidat .sidebar-link {
+  transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.espace--candidat .sidebar-link:hover:not(.active) {
+  background: rgba(255, 255, 255, .12);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2);
+}
+.espace--candidat .sidebar-link.active {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .12));
+  color: #fff;
+  backdrop-filter: blur(14px) saturate(155%);
+  -webkit-backdrop-filter: blur(14px) saturate(155%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .66), inset 0 1px 0 rgba(255, 255, 255, .42), 0 0 18px rgba(168, 216, 248, .24), 0 8px 22px rgba(3, 25, 55, .18);
+}
 .espace--teal .sidebar-link.active { color: #06413c; }
 .sidebar-foot {
   margin-top: auto; padding: 16px 12px 0;
@@ -990,6 +1015,283 @@ button.stat-card { border: 1px solid var(--line); }
 .sidebar-foot .sidebar-link { font-size: 12.5px; }
 
 .espace-main { display: flex; flex-direction: column; min-width: 0; }
+.espace--candidat .espace-main {
+  position: relative; isolation: isolate;
+  background-color: #f0f7ff;
+  background-image:
+    linear-gradient(180deg, rgba(240, 247, 255, .36), rgba(240, 247, 255, .5)),
+    url("/images/chamal-minimal.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+.espace--candidat .espace-topbar,
+.espace--candidat .espace-content { position: relative; z-index: 1; }
+.espace--candidat .espace-topbar {
+  background: transparent;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.espace--candidat .card,
+.espace--candidat .stat-card,
+.espace--candidat .banner-avenir {
+  color: var(--ink);
+  background-color: rgba(255, 255, 255, .45);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, .48), rgba(255, 255, 255, .24));
+  border-color: rgba(255, 255, 255, .68);
+  border-top-color: rgba(255, 255, 255, .96);
+  box-shadow: 0 8px 32px rgba(15, 60, 110, .12), inset 0 1px 1px rgba(255, 255, 255, .8);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  transition: transform .3s ease, box-shadow .3s ease, background-position .3s ease;
+}
+.espace--candidat .card:hover,
+.espace--candidat .stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 34px rgba(15, 60, 110, .16), inset 0 1px 1px rgba(255, 255, 255, .9);
+}
+.espace--candidat button.stat-card { border-color: rgba(255, 255, 255, .8); }
+.espace--candidat .grid.grid-4 > .stat-card {
+  --stat-reflection: rgba(168, 216, 248, .52);
+  background-image:
+    radial-gradient(circle at 100% 100%, var(--stat-reflection), transparent 48%),
+    linear-gradient(135deg, rgba(255, 255, 255, .48), rgba(255, 255, 255, .24));
+  background-size: 130% 130%, 100% 100%;
+  background-position: 100% 100%, 0 0;
+}
+.espace--candidat .grid.grid-4 > .stat-card:nth-child(2) { --stat-reflection: rgba(198, 245, 227, .58); }
+.espace--candidat .grid.grid-4 > .stat-card:nth-child(3) { --stat-reflection: rgba(255, 232, 189, .58); }
+.espace--candidat .grid.grid-4 > .stat-card:nth-child(4) { --stat-reflection: rgba(245, 212, 234, .58); }
+.espace--candidat .grid.grid-4 > .stat-card:hover {
+  background-position: 92% 92%, 0 0;
+}
+.espace--candidat .btn:not(.danger) {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, .22), transparent 58%);
+  border-color: rgba(255, 255, 255, .62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 4px 12px rgba(11, 40, 82, .1);
+  transition: transform .3s ease, box-shadow .3s ease, background-color .3s ease;
+}
+.espace--candidat .btn:not(.danger):hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .36), 0 7px 16px rgba(11, 40, 82, .14);
+}
+.espace--candidat .card-title,
+.espace--candidat .stat-label,
+.espace--candidat .stat-value,
+.espace--candidat .offer-titre,
+.espace--candidat .ring-label { color: var(--chamal-navy); }
+.espace--candidat .card-sub,
+.espace--candidat .stat-foot,
+.espace--candidat .offer-meta,
+.espace--candidat .ring-sub { color: #405d75; }
+.espace--candidat .sidebar-user {
+  background: rgba(255, 255, 255, .085);
+  border-color: rgba(255, 255, 255, .17);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.espace--recruteur .sidebar {
+  background-color: rgba(6, 43, 51, .9);
+  background-image: var(--sidebar-bg);
+  border-right: 1px solid rgba(255, 255, 255, .18);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+.espace--recruteur .sidebar-user {
+  background: rgba(255, 255, 255, .09);
+  border-color: rgba(255, 255, 255, .2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.espace--recruteur .sidebar-head--image {
+  position: relative;
+  isolation: isolate;
+  background-image: none !important;
+}
+.espace--recruteur .sidebar-head--image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgba(8, 26, 48, .55), rgba(8, 26, 48, .92)),
+    url("/images/entreprise.jpg") center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 52%, rgba(0, 0, 0, .68) 70%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 52%, rgba(0, 0, 0, .68) 70%, transparent 100%);
+}
+.espace--recruteur .sidebar-head--image > * {
+  position: relative;
+  z-index: 1;
+}
+.espace--recruteur .sidebar-link {
+  transition: background .3s ease, color .3s ease, box-shadow .3s ease;
+}
+.espace--recruteur .sidebar-link:hover:not(.active) {
+  background: rgba(255, 255, 255, .12);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16);
+}
+.espace--recruteur .sidebar-link.active {
+  color: #fff;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .25), rgba(91, 220, 184, .17));
+  border: 1px solid rgba(218, 255, 245, .5);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), 0 0 18px rgba(66, 222, 183, .17), 0 8px 20px rgba(0, 25, 30, .2);
+}
+.espace--recruteur .espace-main {
+  position: relative;
+  isolation: isolate;
+  background-color: #eaf7f7;
+  background-image:
+    linear-gradient(145deg, rgba(237, 250, 250, .55), rgba(236, 249, 242, .5)),
+    url("/images/recruteur-glass-waves.svg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+.espace--recruteur .espace-main::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 0 268px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 24%, rgba(255, 255, 255, .88) 0 2px, rgba(142, 231, 220, .42) 5px, transparent 13px),
+    radial-gradient(circle at 78% 68%, rgba(255, 255, 255, .82) 0 2px, rgba(0, 184, 196, .3) 5px, transparent 14px),
+    radial-gradient(ellipse at 75% 15%, rgba(255, 255, 255, .25), transparent 28%),
+    radial-gradient(ellipse at 17% 71%, rgba(69, 204, 176, .13), transparent 30%);
+  animation: recruiter-glass-drift 32s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.espace--recruteur .espace-topbar,
+.espace--recruteur .espace-content {
+  position: relative;
+  z-index: 1;
+}
+.espace--recruteur .espace-topbar {
+  background: transparent;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.espace--recruteur .card,
+.espace--recruteur .stat-card,
+.espace--recruteur .banner-avenir {
+  color: var(--ink);
+  background-color: rgba(255, 255, 255, .68);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, .85), rgba(255, 255, 255, .4));
+  border: 1px solid rgba(255, 255, 255, .82);
+  border-top-color: rgba(255, 255, 255, .96);
+  border-radius: 24px;
+  box-shadow: 0 12px 30px rgba(0, 70, 80, .12), inset 0 1px 3px rgba(255, 255, 255, .9);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.espace--recruteur .stat-card {
+  position: relative;
+  isolation: isolate;
+}
+.espace--recruteur .grid.grid-4 > .stat-card {
+  --recruiter-wave: rgba(36, 120, 197, .42);
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, .85), rgba(255, 255, 255, .4));
+}
+.espace--recruteur .grid.grid-4 > .stat-card:nth-child(2) { --recruiter-wave: rgba(0, 166, 120, .4); }
+.espace--recruteur .grid.grid-4 > .stat-card:nth-child(3) { --recruiter-wave: rgba(212, 175, 55, .4); }
+.espace--recruteur .grid.grid-4 > .stat-card:nth-child(4) { --recruiter-wave: rgba(165, 143, 215, .42); }
+.espace--recruteur .stat-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 75% 62% at 112% 118%, var(--recruiter-wave), transparent 72%);
+}
+.espace--recruteur .stat-card::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 72%;
+  height: 48%;
+  z-index: 0;
+  pointer-events: none;
+  border-top: 1px solid rgba(255, 255, 255, .82);
+  border-radius: 100% 0 0;
+  transform: rotate(-7deg);
+  box-shadow: 0 -4px 14px rgba(255, 255, 255, .26);
+}
+.espace--recruteur .stat-card > * {
+  position: relative;
+  z-index: 1;
+}
+.espace--recruteur .stat-icon {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .82), 0 4px 10px rgba(17, 72, 82, .13);
+}
+.espace--recruteur .recruiter-access-card {
+  position: relative;
+  isolation: isolate;
+}
+.espace--recruteur .recruiter-access-card::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  width: 82px;
+  height: 82px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .44;
+  background: url("/images/recruteur-cv-glass.svg") center / contain no-repeat;
+}
+.espace--recruteur .recruiter-access-card > * {
+  position: relative;
+  z-index: 1;
+}
+.espace--recruteur .recruiter-access-card ul.small {
+  list-style: none;
+}
+.espace--recruteur .recruiter-access-card ul.small li {
+  position: relative;
+}
+.espace--recruteur .recruiter-access-card ul.small li::before {
+  content: "✓";
+  position: absolute;
+  left: -18px;
+  color: #07875e;
+  font-weight: 800;
+}
+.espace--recruteur .space-greeting > .btn.primary {
+  color: #fff;
+  background-color: #0b765e;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, .25), transparent 56%),
+    linear-gradient(125deg, #0b604e, #0b8878);
+  border-color: rgba(87, 225, 190, .9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 8px 20px rgba(0, 91, 76, .2);
+  transition: transform .3s ease, box-shadow .3s ease, filter .3s ease;
+}
+.espace--recruteur .space-greeting > .btn.primary:not(:disabled):hover {
+  transform: translateY(-2px);
+  filter: saturate(1.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 11px 24px rgba(0, 91, 76, .25);
+}
+.espace--recruteur button.stat-card:focus-visible {
+  outline: 2px solid rgba(11, 136, 120, .76);
+  outline-offset: 3px;
+}
+@keyframes recruiter-glass-drift {
+  from { transform: translate3d(-.35%, -.3%, 0); }
+  to { transform: translate3d(.35%, .3%, 0); }
+}
 .espace-topbar {
   display: flex; align-items: center; gap: 10px;
   padding: 16px 30px;
@@ -1105,6 +1407,45 @@ button.stat-card { border: 1px solid var(--line); }
   .espace-topbar { display: none; }
   .espace-content { padding: 18px 16px 40px; }
   .space-greeting h1 { font-size: 22px; }
+  .espace--candidat .espace-main {
+    background-attachment: scroll;
+    background-position: center;
+  }
+  .espace--recruteur .espace-main {
+    background-attachment: scroll;
+    background-position: center;
+  }
+  .espace--recruteur .espace-main::before { inset: 0; }
+  .espace--recruteur .sidebar-head.sidebar-head--image {
+    background-image: none !important;
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+  }
+}
+@media (hover: hover) {
+  .espace--recruteur .card:hover,
+  .espace--recruteur .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 34px rgba(0, 70, 80, .16), inset 0 1px 3px rgba(255, 255, 255, .95);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .espace--candidat .card,
+  .espace--candidat .stat-card,
+  .espace--candidat .btn:not(.danger),
+  .espace--candidat .sidebar-link { transition: none; }
+  .espace--candidat .card:hover,
+  .espace--candidat .stat-card:hover,
+  .espace--candidat .btn:not(.danger):hover { transform: none; }
+  .espace--recruteur .espace-main::before { animation: none; }
+  .espace--recruteur .card,
+  .espace--recruteur .stat-card,
+  .espace--recruteur .sidebar-link,
+  .espace--recruteur .space-greeting > .btn.primary { transition: none; }
+  .espace--recruteur .card:hover,
+  .espace--recruteur .stat-card:hover,
+  .espace--recruteur .space-greeting > .btn.primary:hover { transform: none; }
 }
 
 /* ============================================================ connexion */
