@@ -1,6 +1,6 @@
 {
  "meta": {
-  "collecte_le": "2026-11-20",
+  "collecte_le": "2026-11-29",
   "sources": [
    {
     "libelle": "Emploi.ma",
@@ -8,10 +8,10 @@
    },
    {
     "libelle": "ReKrute",
-    "nb": 11
+    "nb": 18
    }
   ],
-  "nb_offres": 104,
+  "nb_offres": 111,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
   "limites": "Photographie à la date de collecte : une annonce peut être clôturée depuis. ATNM ne vérifie pas ces offres.",
@@ -19,7 +19,7 @@
    "ReKrute": "OK",
    "Emploi.ma": "collecte automatique bloquée (HTTP 403)"
   },
-  "nouvelles": 2
+  "nouvelles": 7
  },
  "agregats": {
   "par_source": [
@@ -29,13 +29,13 @@
    },
    {
     "libelle": "ReKrute",
-    "nb": 11
+    "nb": 18
    }
   ],
   "par_ville": [
    {
     "libelle": "Tanger",
-    "nb": 19
+    "nb": 20
    },
    {
     "libelle": "Meknès",
@@ -66,8 +66,20 @@
     "nb": 3
    },
    {
+    "libelle": "Tetouan",
+    "nb": 3
+   },
+   {
     "libelle": "Tout le Maroc",
     "nb": 3
+   },
+   {
+    "libelle": "Al Hoceima",
+    "nb": 2
+   },
+   {
+    "libelle": "Tétouan",
+    "nb": 2
    },
    {
     "libelle": "Dakar, Sénégal",
@@ -96,28 +108,126 @@
    {
     "libelle": "Télétravail",
     "nb": 1
-   },
-   {
-    "libelle": "Tétouan",
-    "nb": 1
    }
   ],
   "par_province": [
    {
     "libelle": "Tanger-Assilah",
-    "nb": 20
+    "nb": 21
+   },
+   {
+    "libelle": "Tétouan",
+    "nb": 5
    },
    {
     "libelle": "Larache",
     "nb": 4
    },
    {
-    "libelle": "Tétouan",
-    "nb": 1
+    "libelle": "Al Hoceïma",
+    "nb": 2
    }
   ]
  },
  "offres": [
+  {
+   "id": "RK_189063",
+   "titre": "Pharmacien(ne) responsable",
+   "entreprise": "Akdital",
+   "ville": "Al Hoceima",
+   "province": "Al Hoceïma",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-pharmacienne-responsable-recrutement-akdital-al-hoceima-189063.html",
+   "date_publication": "27/11/2026",
+   "premiere_vue": "2026-11-29",
+   "derniere_vue": "2026-11-29",
+   "origine": "collecte"
+  },
+  {
+   "id": "RK_189060",
+   "titre": "Pilote PEPP / Secteur Automobile",
+   "entreprise": "Alten Maroc",
+   "ville": "Tetouan",
+   "province": "Tétouan",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-pilote-pepp-secteur-automobile-recrutement-alten-maroc-tetouan-189060.html",
+   "date_publication": "27/11/2026",
+   "premiere_vue": "2026-11-29",
+   "derniere_vue": "2026-11-29",
+   "origine": "collecte"
+  },
+  {
+   "id": "RK_189058",
+   "titre": "Approvisionneur",
+   "entreprise": "Alten Maroc",
+   "ville": "Tetouan",
+   "province": "Tétouan",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-approvisionneur-recrutement-alten-maroc-tetouan-189058.html",
+   "date_publication": "27/11/2026",
+   "premiere_vue": "2026-11-29",
+   "derniere_vue": "2026-11-29",
+   "origine": "collecte"
+  },
+  {
+   "id": "RK_189049",
+   "titre": "E-Bom Pilote",
+   "entreprise": "Alten Maroc",
+   "ville": "Tetouan",
+   "province": "Tétouan",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-e-bom-pilote-recrutement-alten-maroc-tetouan-189049.html",
+   "date_publication": "27/11/2026",
+   "premiere_vue": "2026-11-29",
+   "derniere_vue": "2026-11-29",
+   "origine": "collecte"
+  },
+  {
+   "id": "RK_188949",
+   "titre": "Superviseur restauration",
+   "entreprise": "Akdital",
+   "ville": "Al Hoceima",
+   "province": "Al Hoceïma",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-superviseur-restauration-recrutement-akdital-al-hoceima-188949.html",
+   "date_publication": "26/11/2026",
+   "premiere_vue": "2026-11-29",
+   "derniere_vue": "2026-11-29",
+   "origine": "collecte"
+  },
+  {
+   "id": "RK_188937",
+   "titre": "Manager Réseau",
+   "entreprise": "Fondation Arrawaj",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-manager-reseau-recrutement-fondation-arrawaj-tanger-188937.html",
+   "date_publication": "26/11/2026",
+   "premiere_vue": "2026-11-29",
+   "derniere_vue": "2026-11-29",
+   "origine": "collecte"
+  },
+  {
+   "id": "RK_188919",
+   "titre": "Technicien Laboratoire d'analyses médicales",
+   "entreprise": "Akdital",
+   "ville": "Tétouan",
+   "province": "Tétouan",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-technicien-laboratoire-danalyses-medicales-recrutement-akdital-tetouan-188919.html",
+   "date_publication": "25/11/2026",
+   "premiere_vue": "2026-11-29",
+   "derniere_vue": "2026-11-29",
+   "origine": "collecte"
+  },
   {
    "id": "RK_188616",
    "titre": "Ingénieur Qualité (Secteur agroalimentaire)",
