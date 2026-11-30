@@ -245,6 +245,31 @@ async function requete<T>(chemin: string, init: RequestInit = {}): Promise<T> {
   return donnees as T;
 }
 
+async function requeteAudio(chemin: string, init: RequestInit = {}): Promise<Blob> {
+  const entetes = new Headers(init.headers);
+  if (init.body && !entetes.has("content-type")) entetes.set("content-type", "application/json");
+  const reponse = await fetch(chemin, { credentials: "include", ...init, headers: entetes });
+  if (!reponse.ok) {
+    const brut = await reponse.text();
+    let donnees: { erreur?: string } | null = null;
+    if (brut) {
+      try {
+        donnees = JSON.parse(brut) as { erreur?: string };
+      } catch {
+        donnees = null;
+      }
+    }
+    throw new ErreurApi(
+      donnees?.erreur ?? `Erreur ${reponse.status} (${reponse.statusText})`,
+      reponse.status,
+    );
+  }
+  if (!(reponse.headers.get("content-type") ?? "").startsWith("audio/")) {
+    throw new ErreurApi("La réponse du service vocal n'est pas un fichier audio.", 502);
+  }
+  return reponse.blob();
+}
+
 export const api = {
   moi: () => requete<ReponseSession>("/api/auth/moi"),
   envoyerPhoto: (fichier: File) => {
@@ -282,6 +307,11 @@ export const api = {
     consentGemini: boolean;
   }) =>
     requete<ReponseAssistant>("/api/assistant/message", {
+      method: "POST",
+      body: JSON.stringify(charge),
+    }),
+  assistantAudio: (charge: { text: string; language: "ar" | "darija"; consentGemini: boolean }) =>
+    requeteAudio("/api/assistant/speech", {
       method: "POST",
       body: JSON.stringify(charge),
     }),

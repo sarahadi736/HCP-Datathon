@@ -6,6 +6,7 @@ export interface Env {
   ASSETS: Fetcher;
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
+  GEMINI_TTS_MODEL?: string;
   ASSISTANT_RATE_LIMITER: RateLimit;
   ENV?: string;
   APP_ORIGIN?: string;

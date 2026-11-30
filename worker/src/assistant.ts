@@ -466,3 +466,99 @@ export async function repondreAssistant(env: Env, url: URL, charge: unknown): Pr
     trainings: codesFormations.map((code) => formationsAutorisees.get(code)).filter(Boolean),
   };
 }
+
+export async function genererAudioAssistant(
+  env: Env,
+  contenu: string,
+  langue: "ar" | "darija",
+): Promise<Response> {
+  const cle = env.GEMINI_API_KEY?.trim();
+  if (!cle) throw new ErreurApi(503, "Assistant vocal non configuré. L'administrateur doit définir le secret Gemini.");
+
+  const style = langue === "darija"
+    ? "Speak in clear Moroccan Darija from northern Morocco (Tanger-Tetouan). Use a warm feminine voice, moderate pace, and crisp articulation. Read the text exactly as written; do not translate it."
+    : "Speak in clear Arabic with a warm feminine voice, moderate pace, and crisp articulation. Read the text exactly as written; do not translate it.";
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 30000);
+  let reponse: Response;
+  try {
+    reponse = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+      method: "POST",
+      headers: {
+        "x-goog-api-key": cle,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        model: env.GEMINI_TTS_MODEL?.trim() || "gemini-3.8-flash-tts",
+        input: [{
+          type: "user_input",
+          content: [{
+            type: "text",
+            text: contenu,
+            annotations: [{ type: "speech_metadata", style }],
+          }],
+        }],
+        response_format: { type: "audio" },
+        generation_config: { speech_config: [{ voice: "Kore" }] },
+      }),
+      signal: controller.signal,
+    });
+  } catch (e) {
+    if (controller.signal.aborted) throw new ErreurApi(504, "La synthèse vocale Gemini a dépassé le délai.");
+    console.error("ATNM Gemini speech request failed", e);
+    throw new ErreurApi(502, "Le service de synthèse vocale Gemini est inaccessible.");
+  } finally {
+    clearTimeout(timeout);
+  }
+
+  if (!reponse.ok) {
+    const detail = await detailErreurGemini(reponse);
+    if (reponse.status === 401 || reponse.status === 403 || /api.?key|invalid.?credential|unauthenticated/.test(detail)) {
+      throw new ErreurApi(503, "La clé Gemini ne permet pas la synthèse vocale.");
+    }
+    if (reponse.status === 429) {
+      throw new ErreurApi(429, "Le quota Gemini de synthèse vocale est atteint. Vérifiez le quota du projet Google AI Studio.");
+    }
+    if (reponse.status === 404) {
+      throw new ErreurApi(502, "Le modèle de synthèse vocale Gemini est introuvable ou inaccessible.");
+    }
+    if (reponse.status >= 500) throw new ErreurApi(503, "La synthèse vocale Gemini est temporairement indisponible.");
+    throw new ErreurApi(502, `Gemini a refusé la synthèse vocale (${reponse.status}).`);
+  }
+
+  let base64: string;
+  try {
+    const payload = objet(await reponse.json());
+    const sortieDirecte = objet(payload.output_audio);
+    base64 = typeof sortieDirecte.data === "string" ? sortieDirecte.data : "";
+    if (!base64 && Array.isArray(payload.steps)) {
+      for (const etape of payload.steps) {
+        const sortie = objet(etape);
+        if (sortie.type !== "model_output" || !Array.isArray(sortie.content)) continue;
+        const audio = sortie.content.map(objet).find((partie) => partie.type === "audio" && typeof partie.data === "string");
+        if (audio && typeof audio.data === "string") {
+          base64 = audio.data;
+          break;
+        }
+      }
+    }
+  } catch {
+    throw new ErreurApi(502, "La réponse audio reçue de Gemini est invalide.");
+  }
+  if (!base64) throw new ErreurApi(502, "Gemini n'a pas fourni d'audio exploitable.");
+
+  try {
+    const binaire = atob(base64);
+    const octets = new Uint8Array(binaire.length);
+    for (let index = 0; index < binaire.length; index += 1) octets[index] = binaire.charCodeAt(index);
+    return new Response(octets.buffer, {
+      headers: {
+        "content-type": "audio/wav",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff",
+      },
+    });
+  } catch {
+    throw new ErreurApi(502, "Le format audio reçu de Gemini est invalide.");
+  }
+}

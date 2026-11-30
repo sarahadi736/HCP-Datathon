@@ -12,7 +12,7 @@ import {
   creerSession, detruireSession, hacherMotDePasse, utilisateurCourant, verifierMotDePasse,
   type Role, type Utilisateur,
 } from "./auth";
-import { repondreAssistant } from "./assistant";
+import { genererAudioAssistant, repondreAssistant } from "./assistant";
 
 type Ligne = Record<string, any>;
 
@@ -153,6 +153,29 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
   }
 
   /* ---- assistant IA ---------------------------------------------------- */
+  if (methode === "POST" && chemin === "/api/assistant/speech") {
+    const tailleAnnoncee = Number(req.headers.get("content-length") ?? 0);
+    if (Number.isFinite(tailleAnnoncee) && tailleAnnoncee > 12000) {
+      throw new ErreurApi(413, "Le texte à lire est trop volumineux.");
+    }
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    const contenu = typeof corps.text === "string" ? corps.text.trim() : "";
+    if (!contenu) throw new ErreurApi(400, "Aucun texte à lire.");
+    if (contenu.length > 8000) throw new ErreurApi(413, "Le texte à lire est trop volumineux.");
+    if (corps.consentGemini !== true) {
+      throw new ErreurApi(400, "Confirmez votre accord avant d'envoyer le texte à Gemini pour la synthèse vocale.");
+    }
+    const langue = corps.language;
+    if (langue !== "ar" && langue !== "darija") {
+      throw new ErreurApi(400, "Langue de synthèse vocale non prise en charge.");
+    }
+    const limite = await env.ASSISTANT_RATE_LIMITER.limit({
+      key: req.headers.get("cf-connecting-ip") ?? "local",
+    });
+    if (!limite.success) throw new ErreurApi(429, "Trop de requêtes vocales. Réessayez dans une minute.");
+    return genererAudioAssistant(env, contenu, langue);
+  }
+
   if (methode === "POST" && chemin === "/api/assistant/message") {
     if (!(req.headers.get("content-type") ?? "").includes("application/json")) {
       throw new ErreurApi(415, "Corps JSON attendu.");

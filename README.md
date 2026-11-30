@@ -164,8 +164,8 @@ L'ancien espace « investisseur » a été supprimé : la migration `0002` conve
 ### Assistant ATNM — Gemini
 
 L'assistant appelle Gemini uniquement depuis le Worker. Avant chaque conversation, l'utilisateur
-doit cocher son accord : les messages et les informations de diagnostic transmises au chatbot
-sont alors envoyés à Gemini. ATNM ne conserve pas l'historique de la conversation. Le diagnostic
+doit cocher son accord : les messages, les informations de diagnostic et les réponses destinées
+à la synthèse vocale sont envoyés à Gemini. ATNM ne conserve pas l'historique de la conversation. Le diagnostic
 ne modifie le profil D1 qu'après confirmation explicite par un candidat connecté.
 
 Les réponses s'appuient sur les métiers et formations du référentiel ATNM, les offres vérifiées
@@ -185,12 +185,13 @@ Pour un déploiement Cloudflare, configurer la clé comme secret avec
 est `gemini-3.5-flash-lite`; le Worker limite chaque adresse IP à 10 requêtes par minute. Une clé
 valide et un quota Gemini disponible sont nécessaires; le Worker signale les erreurs de clé,
 de quota et de disponibilité, sans simuler de réponse.
-Avec l'offre gratuite Gemini, Google peut utiliser les contenus envoyés pour améliorer ses
-produits; l'interface en informe l'utilisateur avant l'envoi.
 
-La dictée et la lecture à voix haute utilisent les fonctions natives du navigateur. La
-reconnaissance de la darija n'est pas garantie et n'a pas été certifiée sur l'ensemble des
-navigateurs ou appareils.
+La dictée utilise les fonctions du navigateur; le navigateur peut transmettre l'audio à son
+propre service de reconnaissance. La lecture en arabe et en darija appelle séparément le modèle
+`gemini-3.8-flash-tts` avec la voix `Kore`; ces lectures utilisent le quota Gemini. Les réponses
+françaises utilisent la synthèse vocale du navigateur. L'offre gratuite Gemini peut utiliser
+les contenus envoyés pour améliorer les produits Google; l'interface en informe l'utilisateur
+avant tout envoi.
 
 ### Règles appliquées
 

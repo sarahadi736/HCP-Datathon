@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api, ErreurApi, type BrouillonAssistant, type MessageAssistant, type ReponseAssistant } from "../api";
 import { useSession } from "../session";
 import { Icon } from "../components/Icons";
+import { useAssistantSpeech } from "../hooks/useAssistantSpeech";
 
 type MessageAffiche = MessageAssistant & {
   result?: ReponseAssistant;
@@ -73,18 +74,33 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
   const [envoi, setEnvoi] = useState(false);
   const [enregistrement, setEnregistrement] = useState(false);
   const [ecoute, setEcoute] = useState(false);
-  const [parle, setParle] = useState(false);
-  const [texteEnLecture, setTexteEnLecture] = useState("");
   const [erreur, setErreur] = useState<string | null>(null);
   const [messageProfil, setMessageProfil] = useState<string | null>(null);
   const reconnaissance = useRef<ReconnaissanceVocale | null>(null);
   const modeVocalActif = useRef(false);
   const attenteReponseVocale = useRef(false);
-  const identifiantLecture = useRef(0);
   const minuterieRelance = useRef<number | null>(null);
   const demarrerReconnaissanceRef = useRef<() => boolean>(() => false);
   const zoneMessages = useRef<HTMLDivElement | null>(null);
   const profilCandidat = session?.utilisateur?.role === "candidat" ? session.profil : null;
+  const voix = useAssistantSpeech(consentement, (message) => {
+    setErreur(message);
+    if (modeVocalActif.current) {
+      modeVocalActif.current = false;
+      attenteReponseVocale.current = false;
+      setModeVocal(false);
+      if (minuterieRelance.current !== null) {
+        window.clearTimeout(minuterieRelance.current);
+        minuterieRelance.current = null;
+      }
+      reconnaissance.current?.stop();
+      reconnaissance.current = null;
+      setEcoute(false);
+    }
+  });
+  const parle = voix.texteEnLecture !== null && voix.texteEnPreparation === null;
+  const preparationVoix = voix.texteEnPreparation !== null;
+  const texteEnLecture = voix.texteEnLecture ?? "";
 
   useEffect(() => {
     zoneMessages.current?.scrollTo({ top: zoneMessages.current.scrollHeight, behavior: "smooth" });
@@ -94,8 +110,6 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
     modeVocalActif.current = false;
     if (minuterieRelance.current !== null) window.clearTimeout(minuterieRelance.current);
     reconnaissance.current?.stop();
-    identifiantLecture.current += 1;
-    window.speechSynthesis?.cancel();
   }, []);
 
   async function envoyer(
@@ -239,13 +253,6 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
     }, 350);
   }
 
-  function arreterLecture() {
-    identifiantLecture.current += 1;
-    window.speechSynthesis?.cancel();
-    setParle(false);
-    setTexteEnLecture("");
-  }
-
   function arreterModeVocal() {
     modeVocalActif.current = false;
     attenteReponseVocale.current = false;
@@ -257,7 +264,7 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
     reconnaissance.current?.stop();
     reconnaissance.current = null;
     setEcoute(false);
-    arreterLecture();
+    voix.arreter();
   }
 
   function basculerModeVocal() {
@@ -278,46 +285,20 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
     }
   }
 
-  function lireALaVoix(
-    texte: string,
-    langue?: ReponseAssistant["language"],
-    reprendreEcoute = false,
-  ) {
-    if (!("speechSynthesis" in window)) {
-      setErreur("La lecture vocale n'est pas prise en charge par ce navigateur.");
-      if (reprendreEcoute) arreterModeVocal();
-      return;
-    }
-    const idLecture = ++identifiantLecture.current;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(texte);
-    utterance.lang = langue === "ar" || langue === "darija"
-      ? "ar-MA"
-      : langueVocale === "darija" ? "ar-MA" : langueVocale;
-    utterance.onend = () => {
-      if (identifiantLecture.current !== idLecture) return;
-      setParle(false);
-      setTexteEnLecture("");
-      if (reprendreEcoute && modeVocalActif.current) {
-        attenteReponseVocale.current = false;
-        planifierRelanceVocale();
+  function lireALaVoix(texte: string, langue?: ReponseAssistant["language"], reprendreEcoute = false) {
+    void voix.parler(texte, langue, langueVocale, reprendreEcoute
+      ? () => {
+        if (modeVocalActif.current) {
+          attenteReponseVocale.current = false;
+          planifierRelanceVocale();
+        }
       }
-    };
-    utterance.onerror = (event) => {
-      if (identifiantLecture.current !== idLecture || event.error === "canceled") return;
-      setParle(false);
-      setTexteEnLecture("");
-      setErreur("La lecture vocale a échoué. Vous pouvez poursuivre par écrit.");
-      if (reprendreEcoute) arreterModeVocal();
-    };
-    setParle(true);
-    setTexteEnLecture(texte);
-    window.speechSynthesis.speak(utterance);
+      : undefined);
   }
 
   function basculerLecture(texte: string, langue?: ReponseAssistant["language"]) {
-    if (parle && texteEnLecture === texte) {
-      arreterLecture();
+    if (voix.texteEnLecture === texte) {
+      voix.arreter();
       return;
     }
     lireALaVoix(texte, langue);
@@ -402,7 +383,7 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
                 <option value="darija">Darija (essai via arabe marocain)</option>
               </select>
             </label>
-            <p className="assistant-note">Le navigateur peut transmettre l'audio à son service de reconnaissance. La reconnaissance et la synthèse en Darija dépendent du navigateur. Vous pouvez arrêter le mode vocal et écrire à tout moment.</p>
+            <p className="assistant-note">La reconnaissance de la Darija dépend du navigateur. Les réponses arabes et darija sont lues par Gemini. Vous pouvez arrêter le mode vocal et écrire à tout moment.</p>
             <button className="btn assistant-reset" onClick={onConnexion} disabled={Boolean(profilCandidat)}>
               {profilCandidat ? "Compte candidat connecté" : "Connexion candidat pour enregistrer"}
             </button>
@@ -416,7 +397,7 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
               <div className="small muted">Réponses générées par Gemini avec les références ATNM disponibles.</div>
             </div>
             <span className={`assistant-status ${ecoute ? "assistant-status--listening" : parle ? "assistant-status--speaking" : ""}`} role="status" aria-live="polite">
-              <span /> {ecoute ? "Je vous écoute" : parle ? "L'assistant parle" : modeVocal ? "Mode vocal activé" : "Prêt"}
+              <span /> {ecoute ? "Je vous écoute" : preparationVoix ? "Préparation de la voix" : parle ? "L'assistant parle" : modeVocal ? "Mode vocal activé" : "Prêt"}
             </span>
           </div>
 
@@ -435,7 +416,7 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
                 }
               }}
             />
-            <span>J'accepte l'envoi de mes messages (texte ou transcription) et des informations de diagnostic à Gemini. Pour la voix, le navigateur peut transmettre l'audio à son service de reconnaissance. Avec l'offre gratuite, Google peut utiliser les contenus envoyés à Gemini pour améliorer ses produits. ATNM ne stocke pas l'historique de cette conversation.</span>
+            <span>J'accepte l'envoi de mes messages (texte ou transcription), des informations de diagnostic et des réponses à lire à Gemini. Pour la reconnaissance vocale, le navigateur peut transmettre l'audio à son service. Avec l'offre gratuite, Google peut utiliser les contenus envoyés à Gemini pour améliorer ses produits. ATNM ne stocke pas l'historique de cette conversation.</span>
           </label>
 
           <div className="assistant-messages" ref={zoneMessages} aria-live="polite">
@@ -448,8 +429,8 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
                 <p>{message.content}</p>
                 {message.role === "assistant" && (
                   <>
-                    <button className="assistant-speak" onClick={() => basculerLecture(message.content, message.language)} aria-pressed={parle && texteEnLecture === message.content}>
-                      <Icon name="volume" size={14} /> {parle && texteEnLecture === message.content ? "Arrêter la lecture" : "Réécouter"}
+                    <button className="assistant-speak" onClick={() => basculerLecture(message.content, message.language)} aria-pressed={texteEnLecture === message.content}>
+                      <Icon name="volume" size={14} /> {texteEnLecture === message.content ? preparationVoix ? "Préparation…" : "Arrêter la lecture" : "Réécouter"}
                     </button>
                     {message.result && <References result={message.result} />}
                   </>
