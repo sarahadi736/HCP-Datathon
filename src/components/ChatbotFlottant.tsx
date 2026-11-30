@@ -62,9 +62,12 @@ export default function ChatbotFlottant() {
   const [consentement, setConsentement] = useState(false);
   const [chargement, setChargement] = useState(false);
   const [ecoute, setEcoute] = useState(false);
+  const [lecture, setLecture] = useState(false);
+  const [texteLu, setTexteLu] = useState("");
   const [langue, setLangue] = useState<LangueWidget>("fr-FR");
   const [erreur, setErreur] = useState<string | null>(null);
   const reconnaissance = useRef<ReconnaissanceVocale | null>(null);
+  const identifiantLecture = useRef(0);
   const zoneMessages = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -73,6 +76,7 @@ export default function ChatbotFlottant() {
 
   useEffect(() => () => {
     reconnaissance.current?.stop();
+    identifiantLecture.current += 1;
     window.speechSynthesis?.cancel();
   }, []);
 
@@ -107,6 +111,10 @@ export default function ChatbotFlottant() {
   }
 
   function demarrerDictee() {
+    if (!consentement) {
+      setErreur("Acceptez les conditions avant d'utiliser la reconnaissance vocale.");
+      return;
+    }
     const fenetre = window as FenetreVocale;
     const Constructeur = fenetre.SpeechRecognition ?? fenetre.webkitSpeechRecognition;
     if (!Constructeur) {
@@ -154,9 +162,30 @@ export default function ChatbotFlottant() {
       setErreur("La lecture vocale n'est pas prise en charge par ce navigateur.");
       return;
     }
+    if (lecture && texteLu === texte) {
+      identifiantLecture.current += 1;
+      window.speechSynthesis.cancel();
+      setLecture(false);
+      setTexteLu("");
+      return;
+    }
+    const idLecture = ++identifiantLecture.current;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(texte);
     utterance.lang = response?.language === "ar" || response?.language === "darija" ? "ar-MA" : langue;
+    utterance.onend = () => {
+      if (identifiantLecture.current !== idLecture) return;
+      setLecture(false);
+      setTexteLu("");
+    };
+    utterance.onerror = (event) => {
+      if (identifiantLecture.current !== idLecture || event.error === "canceled") return;
+      setLecture(false);
+      setTexteLu("");
+      setErreur("La lecture vocale a échoué. Vous pouvez lire la réponse ou écrire votre message.");
+    };
+    setLecture(true);
+    setTexteLu(texte);
     window.speechSynthesis.speak(utterance);
   }
 
@@ -196,7 +225,7 @@ export default function ChatbotFlottant() {
                 <p>{message.content}</p>
                 {message.role === "assistant" && (
                   <>
-                    <button className="chatbot-lire" onClick={() => ecouter(message.content, message.response)} aria-label="Lire la réponse">
+                    <button className="chatbot-lire" onClick={() => ecouter(message.content, message.response)} aria-label={lecture && texteLu === message.content ? "Arrêter la lecture" : "Réécouter la réponse"} aria-pressed={lecture && texteLu === message.content}>
                       <Icon name="volume" size={13} />
                     </button>
                     {message.response && <References response={message.response} />}
@@ -224,9 +253,18 @@ export default function ChatbotFlottant() {
                 onChange={(event) => {
                   setConsentement(event.target.checked);
                   setErreur(null);
+                  if (!event.target.checked) {
+                    reconnaissance.current?.stop();
+                    reconnaissance.current = null;
+                    window.speechSynthesis?.cancel();
+                    identifiantLecture.current += 1;
+                    setEcoute(false);
+                    setLecture(false);
+                    setTexteLu("");
+                  }
                 }}
               />
-              <span>J'accepte l'envoi de mes messages à Gemini. Avec l'offre gratuite, Google peut utiliser ces contenus pour améliorer ses produits. ATNM ne conserve pas cette conversation.</span>
+              <span>J'accepte l'envoi de mes messages à Gemini. Pour la dictée, le navigateur peut transmettre l'audio à son service de reconnaissance. Avec l'offre gratuite, Google peut utiliser les contenus envoyés à Gemini pour améliorer ses produits. ATNM ne conserve pas cette conversation.</span>
             </label>
             <div className="chatbot-commandes">
               <select aria-label="Langue de dictée" value={langue} onChange={(event) => setLangue(event.target.value as LangueWidget)}>

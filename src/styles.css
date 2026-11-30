@@ -1685,6 +1685,14 @@ textarea.input { resize: vertical; line-height: 1.55; }
 }
 .assistant-status { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; white-space: nowrap; }
 .assistant-status span { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+.assistant-status--listening span { background: #dc2626; animation: assistant-voice-pulse 1.2s ease-in-out infinite; }
+.assistant-status--speaking span { background: var(--blue); }
+@keyframes assistant-voice-pulse {
+  50% { box-shadow: 0 0 0 5px rgba(220, 38, 38, .16); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .assistant-status--listening span { animation: none; }
+}
 .assistant-consent {
   display: flex; gap: 9px; align-items: flex-start; padding: 11px 16px;
   color: #4b5c70; background: #f7f9fc; border-bottom: 1px solid var(--line);

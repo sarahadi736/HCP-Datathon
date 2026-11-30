@@ -16,6 +16,7 @@ interface AlternativeVocale {
 interface ResultatVocal {
   0: AlternativeVocale;
   length: number;
+  isFinal: boolean;
 }
 
 interface EvenementResultatVocal extends Event {
@@ -68,12 +69,20 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
   const [diagnosticActif, setDiagnosticActif] = useState(false);
   const [pretAConfirmer, setPretAConfirmer] = useState(false);
   const [langueVocale, setLangueVocale] = useState<LangueVocale>("fr-FR");
+  const [modeVocal, setModeVocal] = useState(false);
   const [envoi, setEnvoi] = useState(false);
   const [enregistrement, setEnregistrement] = useState(false);
   const [ecoute, setEcoute] = useState(false);
+  const [parle, setParle] = useState(false);
+  const [texteEnLecture, setTexteEnLecture] = useState("");
   const [erreur, setErreur] = useState<string | null>(null);
   const [messageProfil, setMessageProfil] = useState<string | null>(null);
   const reconnaissance = useRef<ReconnaissanceVocale | null>(null);
+  const modeVocalActif = useRef(false);
+  const attenteReponseVocale = useRef(false);
+  const identifiantLecture = useRef(0);
+  const minuterieRelance = useRef<number | null>(null);
+  const demarrerReconnaissanceRef = useRef<() => boolean>(() => false);
   const zoneMessages = useRef<HTMLDivElement | null>(null);
   const profilCandidat = session?.utilisateur?.role === "candidat" ? session.profil : null;
 
@@ -82,13 +91,28 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
   }, [messages, envoi]);
 
   useEffect(() => () => {
+    modeVocalActif.current = false;
+    if (minuterieRelance.current !== null) window.clearTimeout(minuterieRelance.current);
     reconnaissance.current?.stop();
+    identifiantLecture.current += 1;
     window.speechSynthesis?.cancel();
   }, []);
 
-  async function envoyer(texteUtilisateur: string, diagnosticEnCours = diagnosticActif) {
+  async function envoyer(
+    texteUtilisateur: string,
+    diagnosticEnCours = diagnosticActif,
+    depuisModeVocal = false,
+  ) {
     const contenu = texteUtilisateur.trim();
     if (!contenu || envoi) return;
+    if (!depuisModeVocal) {
+      if (modeVocalActif.current) arreterModeVocal();
+      else if (reconnaissance.current) {
+        reconnaissance.current.stop();
+        reconnaissance.current = null;
+        setEcoute(false);
+      }
+    }
     if (!consentement) {
       setErreur("Cochez d'abord votre accord pour envoyer les messages à Gemini.");
       return;
@@ -118,8 +142,15 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
         language: resultat.language,
       };
       setMessages((actuels) => [...actuels, messageAssistant].slice(-40));
+      if (depuisModeVocal && modeVocalActif.current) {
+        lireALaVoix(resultat.reply, resultat.language, true);
+      }
     } catch (e) {
       setErreur(e instanceof ErreurApi ? e.message : "Impossible de joindre l'assistant.");
+      if (depuisModeVocal) {
+        attenteReponseVocale.current = false;
+        planifierRelanceVocale();
+      }
     } finally {
       setEnvoi(false);
     }
@@ -131,27 +162,44 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
     void envoyer("Je souhaite faire un diagnostic professionnel. Pose-moi les questions une par une.", true);
   }
 
-  function demarrerReconnaissance() {
+  function demarrerReconnaissance(): boolean {
+    if (!consentement) {
+      setErreur("Acceptez les conditions avant d'utiliser la reconnaissance vocale.");
+      return false;
+    }
     const fenetre = window as FenetreVocale;
     const Constructeur = fenetre.SpeechRecognition ?? fenetre.webkitSpeechRecognition;
     if (!Constructeur) {
       setErreur("La reconnaissance vocale n'est pas prise en charge par ce navigateur. Vous pouvez écrire votre message.");
-      return;
+      return false;
     }
+    if (envoi || reconnaissance.current) return false;
     setErreur(null);
     const instance = new Constructeur();
     instance.lang = langueVocale === "darija" ? "ar-MA" : langueVocale;
     instance.interimResults = true;
     instance.maxAlternatives = 1;
+    let transcriptionSoumise = false;
     instance.onresult = (event) => {
-      let transcription = "";
+      let finale = "";
+      let intermediaire = "";
       for (let index = 0; index < event.results.length; index += 1) {
         const resultat = event.results[index];
-        if (resultat?.[0]?.transcript) transcription += resultat[0].transcript;
+        const segment = resultat?.[0]?.transcript ?? "";
+        if (resultat?.isFinal) finale += `${segment} `;
+        else intermediaire += `${segment} `;
       }
-      if (transcription) setSaisie(transcription.trim());
+      const transcription = `${finale}${intermediaire}`.trim();
+      if (transcription) setSaisie(transcription);
+      if (finale.trim() && modeVocalActif.current && !transcriptionSoumise) {
+        transcriptionSoumise = true;
+        attenteReponseVocale.current = true;
+        void envoyer(finale.trim(), diagnosticActif, true);
+        instance.stop();
+      }
     };
     instance.onerror = (event) => {
+      if (event.error === "aborted" && (!modeVocalActif.current || attenteReponseVocale.current)) return;
       const messagesErreur: Record<string, string> = {
         "not-allowed": "L'accès au microphone est refusé. Autorisez-le dans les paramètres du navigateur.",
         "audio-capture": "Aucun microphone utilisable n'a été détecté.",
@@ -159,33 +207,120 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
         "language-not-supported": "Cette langue n'est pas prise en charge par la reconnaissance vocale de votre navigateur.",
       };
       setErreur(messagesErreur[event.error] ?? "La reconnaissance vocale a échoué. Vous pouvez écrire votre message.");
+      if (modeVocalActif.current) arreterModeVocal();
     };
     instance.onend = () => {
       setEcoute(false);
       reconnaissance.current = null;
+      if (modeVocalActif.current && !attenteReponseVocale.current) planifierRelanceVocale();
     };
     reconnaissance.current = instance;
     setEcoute(true);
     try {
       instance.start();
+      return true;
     } catch {
       setEcoute(false);
       reconnaissance.current = null;
       setErreur("Impossible de démarrer le microphone. Vérifiez les autorisations du navigateur.");
+      return false;
     }
   }
 
-  function basculerLecture(texte: string, langue?: ReponseAssistant["language"]) {
-    if (!("speechSynthesis" in window)) {
-      setErreur("La lecture vocale n'est pas prise en charge par ce navigateur.");
+  demarrerReconnaissanceRef.current = demarrerReconnaissance;
+
+  function planifierRelanceVocale() {
+    if (minuterieRelance.current !== null) window.clearTimeout(minuterieRelance.current);
+    minuterieRelance.current = window.setTimeout(() => {
+      minuterieRelance.current = null;
+      if (modeVocalActif.current && !attenteReponseVocale.current) {
+        demarrerReconnaissanceRef.current();
+      }
+    }, 350);
+  }
+
+  function arreterLecture() {
+    identifiantLecture.current += 1;
+    window.speechSynthesis?.cancel();
+    setParle(false);
+    setTexteEnLecture("");
+  }
+
+  function arreterModeVocal() {
+    modeVocalActif.current = false;
+    attenteReponseVocale.current = false;
+    setModeVocal(false);
+    if (minuterieRelance.current !== null) {
+      window.clearTimeout(minuterieRelance.current);
+      minuterieRelance.current = null;
+    }
+    reconnaissance.current?.stop();
+    reconnaissance.current = null;
+    setEcoute(false);
+    arreterLecture();
+  }
+
+  function basculerModeVocal() {
+    if (modeVocalActif.current) {
+      arreterModeVocal();
       return;
     }
+    if (!consentement) {
+      setErreur("Acceptez d'abord les conditions d'envoi avant de démarrer le mode vocal.");
+      return;
+    }
+    modeVocalActif.current = true;
+    attenteReponseVocale.current = false;
+    setModeVocal(true);
+    if (!demarrerReconnaissance()) {
+      modeVocalActif.current = false;
+      setModeVocal(false);
+    }
+  }
+
+  function lireALaVoix(
+    texte: string,
+    langue?: ReponseAssistant["language"],
+    reprendreEcoute = false,
+  ) {
+    if (!("speechSynthesis" in window)) {
+      setErreur("La lecture vocale n'est pas prise en charge par ce navigateur.");
+      if (reprendreEcoute) arreterModeVocal();
+      return;
+    }
+    const idLecture = ++identifiantLecture.current;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(texte);
     utterance.lang = langue === "ar" || langue === "darija"
       ? "ar-MA"
       : langueVocale === "darija" ? "ar-MA" : langueVocale;
+    utterance.onend = () => {
+      if (identifiantLecture.current !== idLecture) return;
+      setParle(false);
+      setTexteEnLecture("");
+      if (reprendreEcoute && modeVocalActif.current) {
+        attenteReponseVocale.current = false;
+        planifierRelanceVocale();
+      }
+    };
+    utterance.onerror = (event) => {
+      if (identifiantLecture.current !== idLecture || event.error === "canceled") return;
+      setParle(false);
+      setTexteEnLecture("");
+      setErreur("La lecture vocale a échoué. Vous pouvez poursuivre par écrit.");
+      if (reprendreEcoute) arreterModeVocal();
+    };
+    setParle(true);
+    setTexteEnLecture(texte);
     window.speechSynthesis.speak(utterance);
+  }
+
+  function basculerLecture(texte: string, langue?: ReponseAssistant["language"]) {
+    if (parle && texteEnLecture === texte) {
+      arreterLecture();
+      return;
+    }
+    lireALaVoix(texte, langue);
   }
 
   async function enregistrerProfil() {
@@ -209,8 +344,7 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
   }
 
   function reinitialiser() {
-    reconnaissance.current?.stop();
-    window.speechSynthesis?.cancel();
+    arreterModeVocal();
     setMessages([MESSAGE_INITIAL]);
     setBrouillon(BROUILLON_VIDE);
     setSaisie("");
@@ -261,14 +395,14 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
               </button>
             </div>
             <label className="field assistant-language">
-              <span className="field-label">Langue de dictée</span>
-              <select className="select" value={langueVocale} onChange={(event) => setLangueVocale(event.target.value as LangueVocale)}>
+              <span className="field-label">Langue vocale</span>
+              <select className="select" value={langueVocale} onChange={(event) => setLangueVocale(event.target.value as LangueVocale)} disabled={modeVocal}>
                 <option value="fr-FR">Français</option>
                 <option value="ar-MA">Arabe (Maroc)</option>
                 <option value="darija">Darija (essai via arabe marocain)</option>
               </select>
             </label>
-            <p className="assistant-note">La reconnaissance de la darija dépend du navigateur et n'est pas garantie. La saisie écrite reste toujours disponible.</p>
+            <p className="assistant-note">Le navigateur peut transmettre l'audio à son service de reconnaissance. La reconnaissance et la synthèse en Darija dépendent du navigateur. Vous pouvez arrêter le mode vocal et écrire à tout moment.</p>
             <button className="btn assistant-reset" onClick={onConnexion} disabled={Boolean(profilCandidat)}>
               {profilCandidat ? "Compte candidat connecté" : "Connexion candidat pour enregistrer"}
             </button>
@@ -281,12 +415,27 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
               <strong>Conversation</strong>
               <div className="small muted">Réponses générées par Gemini avec les références ATNM disponibles.</div>
             </div>
-            <span className="assistant-status"><span /> Prêt</span>
+            <span className={`assistant-status ${ecoute ? "assistant-status--listening" : parle ? "assistant-status--speaking" : ""}`} role="status" aria-live="polite">
+              <span /> {ecoute ? "Je vous écoute" : parle ? "L'assistant parle" : modeVocal ? "Mode vocal activé" : "Prêt"}
+            </span>
           </div>
 
           <label className="assistant-consent">
-            <input type="checkbox" checked={consentement} onChange={(event) => setConsentement(event.target.checked)} />
-            <span>J'accepte que mes messages et les informations de diagnostic partagées ici soient envoyés à Gemini pour générer les réponses. Avec l'offre gratuite, Google peut utiliser ces contenus pour améliorer ses produits. ATNM ne stocke pas l'historique de cette conversation.</span>
+            <input
+              type="checkbox"
+              checked={consentement}
+              onChange={(event) => {
+                const accepte = event.target.checked;
+                setConsentement(accepte);
+                if (!accepte) {
+                  arreterModeVocal();
+                  reconnaissance.current?.stop();
+                  reconnaissance.current = null;
+                  setEcoute(false);
+                }
+              }}
+            />
+            <span>J'accepte l'envoi de mes messages (texte ou transcription) et des informations de diagnostic à Gemini. Pour la voix, le navigateur peut transmettre l'audio à son service de reconnaissance. Avec l'offre gratuite, Google peut utiliser les contenus envoyés à Gemini pour améliorer ses produits. ATNM ne stocke pas l'historique de cette conversation.</span>
           </label>
 
           <div className="assistant-messages" ref={zoneMessages} aria-live="polite">
@@ -299,8 +448,8 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
                 <p>{message.content}</p>
                 {message.role === "assistant" && (
                   <>
-                    <button className="assistant-speak" onClick={() => basculerLecture(message.content, message.language)}>
-                      <Icon name="volume" size={14} /> Écouter
+                    <button className="assistant-speak" onClick={() => basculerLecture(message.content, message.language)} aria-pressed={parle && texteEnLecture === message.content}>
+                      <Icon name="volume" size={14} /> {parle && texteEnLecture === message.content ? "Arrêter la lecture" : "Réécouter"}
                     </button>
                     {message.result && <References result={message.result} />}
                   </>
@@ -343,6 +492,15 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
               disabled={envoi}
             />
             <button
+              className={`btn assistant-voice-toggle ${modeVocal ? "danger" : ""}`}
+              type="button"
+              onClick={basculerModeVocal}
+              aria-pressed={modeVocal}
+              aria-label={modeVocal ? "Arrêter la conversation vocale" : "Démarrer la conversation vocale"}
+            >
+              <Icon name="mic" size={16} /> {modeVocal ? "Arrêter le mode vocal" : "Parler"}
+            </button>
+            <button
               className={`btn ${ecoute ? "danger" : ""}`}
               type="button"
               onClick={() => {
@@ -355,6 +513,7 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
               }}
               aria-label={ecoute ? "Arrêter la dictée" : "Dicter un message"}
               title={ecoute ? "Arrêter la dictée" : "Dicter un message"}
+              disabled={modeVocal}
             >
               <Icon name="mic" size={16} /> {ecoute ? "Arrêter" : "Dicter"}
             </button>
