@@ -35,6 +35,7 @@ CREATE TABLE candidats (
   telephone TEXT NOT NULL DEFAULT '',
   ville TEXT NOT NULL DEFAULT '',
   province TEXT NOT NULL DEFAULT '',
+  situation_professionnelle TEXT NOT NULL DEFAULT '',
   categorie TEXT NOT NULL DEFAULT '',
   niveau_etudes TEXT NOT NULL DEFAULT '',
   diplome TEXT NOT NULL DEFAULT '',
@@ -45,6 +46,7 @@ CREATE TABLE candidats (
   langues TEXT NOT NULL DEFAULT '[]',       -- JSON [{langue, niveau}]
   types_emploi TEXT NOT NULL DEFAULT '[]',  -- JSON [CDI, CDD, stage, alternance, freelance]
   secteurs TEXT NOT NULL DEFAULT '[]',      -- JSON [code secteur, ...]
+  preferences_professionnelles TEXT NOT NULL DEFAULT '',
   disponibilite TEXT NOT NULL DEFAULT '',
   cv_cle TEXT,                              -- clé R2, jamais exposée au client
   cv_nom TEXT,

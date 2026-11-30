@@ -31,6 +31,7 @@ export interface ProfilCandidat {
   telephone?: string;
   ville: string;
   province: string;
+  situationProfessionnelle: string;
   categorie: string;
   niveauEtudes: string;
   diplome: string;
@@ -41,6 +42,7 @@ export interface ProfilCandidat {
   langues: Langue[];
   typesEmploi: string[];
   secteurs: string[];
+  preferencesProfessionnelles: string;
   disponibilite: string;
   cv: { nom: string; type: string; taille: number } | null;
   photo: { nom: string; type: string; taille: number } | null;
@@ -120,6 +122,73 @@ export interface Contact {
   message: string;
   statut: string;
   creeLe: string;
+}
+
+export interface MessageAssistant {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface BrouillonAssistant {
+  ville?: string;
+  province?: string;
+  situationProfessionnelle?: string;
+  anneesExperience?: number;
+  competences?: string[];
+  niveauEtudes?: string;
+  diplome?: string;
+  categorie?: string;
+  specialite?: string;
+  preferencesProfessionnelles?: string;
+  typesEmploi?: string[];
+  secteurs?: string[];
+  disponibilite?: string;
+}
+
+export interface OffreMarcheAssistant {
+  id: string;
+  titre: string;
+  entreprise: string;
+  ville: string;
+  province: string;
+  source: string;
+  url: string;
+}
+
+export interface OffrePlateformeAssistant {
+  id: string;
+  titre: string;
+  entreprise: string;
+  ville: string;
+  province: string;
+  secteur: string;
+  typeContrat: string;
+  niveauRequis: string;
+  competences: string[];
+}
+
+export interface ReponseAssistant {
+  reply: string;
+  intent: "profile" | "offers" | "professions" | "training" | "orientation" | "help" | "other";
+  language: "fr" | "ar" | "darija" | "other";
+  profilePatch: BrouillonAssistant;
+  draft: BrouillonAssistant;
+  readyForConfirmation: boolean;
+  nextField: string | null;
+  offers: {
+    market: OffreMarcheAssistant[];
+    platform: OffrePlateformeAssistant[];
+  };
+  professions: {
+    code: string;
+    nom: string;
+    secteur: string;
+    famille: string;
+    niveau: string;
+    description: string;
+    competences: string[];
+  }[];
+  trainings: { code: string; organisme: string; type: string; province: string }[];
 }
 
 export interface ReponseSession {
@@ -205,6 +274,17 @@ export const api = {
     }),
 
   deconnexion: () => requete<{ ok: true }>("/api/auth/deconnexion", { method: "POST" }),
+
+  assistant: (charge: {
+    messages: MessageAssistant[];
+    profileDraft: BrouillonAssistant;
+    diagnosticActive: boolean;
+    consentOpenAI: boolean;
+  }) =>
+    requete<ReponseAssistant>("/api/assistant/message", {
+      method: "POST",
+      body: JSON.stringify(charge),
+    }),
 
   /* candidat */
   profil: () => requete<{ profil: ProfilCandidat }>("/api/candidat/profil"),

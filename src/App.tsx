@@ -10,16 +10,19 @@ import Accueil from "./views/Accueil";
 import EspaceCandidat from "./views/EspaceCandidat";
 import EspaceRecruteur from "./views/EspaceRecruteur";
 import EspaceAdmin from "./views/EspaceAdmin";
+import Assistant from "./views/Assistant";
 import { EspaceLayout, type SectionEspace } from "./components/EspaceLayout";
 import Background3D from "./components/Background3D";
 import { Icon } from "./components/Icons";
 import { Logo } from "./components/Logo";
+import ChatbotFlottant from "./components/ChatbotFlottant";
 import type { Role } from "./api";
 
 type ViewKey =
   | "accueil"
   | "territoires"
   | "offres"
+  | "assistant"
   | "connexion-candidat"
   | "connexion-recruteur"
   | "connexion-admin"
@@ -31,6 +34,7 @@ const SECTIONS: Record<Role, SectionEspace[]> = {
     { cle: "profil", label: "Mon profil", icone: "user" },
     { cle: "candidatures", label: "Mes candidatures", icone: "file" },
     { cle: "recommandations", label: "Mes recommandations", icone: "star" },
+    { cle: "assistant", label: "Assistant ATNM", icone: "sparkles" },
     { cle: "parametres", label: "Paramètres", icone: "settings" },
   ],
   recruteur: [
@@ -39,9 +43,13 @@ const SECTIONS: Record<Role, SectionEspace[]> = {
     { cle: "offres", label: "Mes offres", icone: "briefcase" },
     { cle: "candidatures", label: "Candidatures", icone: "users" },
     { cle: "cvtheque", label: "Recherche de profils", icone: "search" },
+    { cle: "assistant", label: "Assistant ATNM", icone: "sparkles" },
     { cle: "entreprise", label: "Fiche entreprise", icone: "building" },
   ],
-  admin: [{ cle: "pilotage", label: "Recruteurs & vérification", icone: "shield" }],
+  admin: [
+    { cle: "pilotage", label: "Recruteurs & vérification", icone: "shield" },
+    { cle: "assistant", label: "Assistant ATNM", icone: "sparkles" },
+  ],
 };
 
 const TITRE_ROLE: Record<Role, string> = {
@@ -141,7 +149,8 @@ function Coque() {
 
   const contenuEspace = role ? (
     <>
-      {role === "candidat" && (
+      {section === "assistant" && <Assistant onConnexion={() => ouvrirConnexion("candidat")} />}
+      {section !== "assistant" && role === "candidat" && (
         <EspaceCandidat
           data={data!}
           section={section}
@@ -150,10 +159,10 @@ function Coque() {
           onAllerTerritoires={() => setView("territoires")}
         />
       )}
-      {role === "recruteur" && (
+      {section !== "assistant" && role === "recruteur" && (
         <EspaceRecruteur data={data!} section={section} onSection={setSection} />
       )}
-      {role === "admin" && <EspaceAdmin />}
+      {section !== "assistant" && role === "admin" && <EspaceAdmin />}
     </>
   ) : null;
 
@@ -221,6 +230,9 @@ function Coque() {
               setView("offres");
             }}>
               Offres d'emploi
+            </button>
+            <button className={view === "assistant" ? "active" : ""} onClick={() => setView("assistant")}>
+              Assistant ATNM
             </button>
           </nav>
 
@@ -303,6 +315,7 @@ function Coque() {
           {view === "offres" && (
             <Offres data={data} offresMarche={offresMarche} onConnexion={ouvrirConnexion} />
           )}
+          {view === "assistant" && <Assistant onConnexion={() => ouvrirConnexion("candidat")} />}
           {view === "connexion-candidat" && (
             <ConnexionCandidat
               modeInitial={modeDemande}
@@ -348,6 +361,7 @@ export default function App() {
       <>
         <Background3D />
         <Coque />
+        <ChatbotFlottant />
       </>
     </FournisseurSession>
   );

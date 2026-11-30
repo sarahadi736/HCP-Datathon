@@ -47,6 +47,7 @@ interface Brouillon {
   telephone: string;
   ville: string;
   province: string;
+  situationProfessionnelle: string;
   categorie: string;
   niveauEtudes: string;
   diplome: string;
@@ -57,6 +58,7 @@ interface Brouillon {
   langues: Langue[];
   typesEmploi: string[];
   secteurs: string[];
+  preferencesProfessionnelles: string;
   disponibilite: string;
   partage: { profil: boolean; email: boolean; telephone: boolean; photo: boolean };
 }
@@ -67,6 +69,7 @@ const VIDE: Brouillon = {
   telephone: "",
   ville: "",
   province: "",
+  situationProfessionnelle: "",
   categorie: "",
   niveauEtudes: "",
   diplome: "",
@@ -77,6 +80,7 @@ const VIDE: Brouillon = {
   langues: [],
   typesEmploi: [],
   secteurs: [],
+  preferencesProfessionnelles: "",
   disponibilite: "",
   partage: { profil: false, email: false, telephone: false, photo: false },
 };
@@ -118,6 +122,7 @@ export default function EspaceCandidat({
       telephone: profil.telephone ?? "",
       ville: profil.ville,
       province: profil.province,
+      situationProfessionnelle: profil.situationProfessionnelle,
       categorie: profil.categorie,
       niveauEtudes: profil.niveauEtudes,
       diplome: profil.diplome,
@@ -128,6 +133,7 @@ export default function EspaceCandidat({
       langues: profil.langues ?? [],
       typesEmploi: profil.typesEmploi ?? [],
       secteurs: profil.secteurs ?? [],
+      preferencesProfessionnelles: profil.preferencesProfessionnelles,
       disponibilite: profil.disponibilite,
       partage: profil.partage,
     });
@@ -487,6 +493,10 @@ export default function EspaceCandidat({
                 </select>
               </label>
               <label className="field">
+                <span className="field-label">Situation professionnelle</span>
+                <input className="input" value={brouillon.situationProfessionnelle} onChange={(e) => modifier("situationProfessionnelle", e.target.value)} placeholder="Ex. en recherche d'emploi, salarié..." />
+              </label>
+              <label className="field">
                 <span className="field-label">Catégorie professionnelle</span>
                 <select className="select" value={brouillon.categorie} onChange={(e) => modifier("categorie", e.target.value)}>
                   <option value="">Non précisée</option>
@@ -531,6 +541,10 @@ export default function EspaceCandidat({
                     <option key={d} value={d}>{d}</option>
                   ))}
                 </select>
+              </label>
+              <label className="field" style={{ gridColumn: "1 / -1" }}>
+                <span className="field-label">Préférences professionnelles</span>
+                <textarea className="input" rows={2} value={brouillon.preferencesProfessionnelles} onChange={(e) => modifier("preferencesProfessionnelles", e.target.value)} placeholder="Ex. horaires, environnement, type de poste..." />
               </label>
             </div>
           </Card>

@@ -4,6 +4,9 @@ export interface Env {
   DB: D1Database;
   FILES: R2Bucket;
   ASSETS: Fetcher;
+  OPENAI_API_KEY?: string;
+  OPENAI_MODEL?: string;
+  ASSISTANT_RATE_LIMITER: RateLimit;
   ENV?: string;
   APP_ORIGIN?: string;
 }

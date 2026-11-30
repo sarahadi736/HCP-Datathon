@@ -12,6 +12,7 @@ import {
   creerSession, detruireSession, hacherMotDePasse, utilisateurCourant, verifierMotDePasse,
   type Role, type Utilisateur,
 } from "./auth";
+import { repondreAssistant } from "./assistant";
 
 type Ligne = Record<string, any>;
 
@@ -77,6 +78,7 @@ function versProfilCandidat(ligne: Ligne, proprietaire: boolean): Record<string,
     nom: ligne.nom,
     ville: ligne.ville,
     province: ligne.province,
+    situationProfessionnelle: ligne.situation_professionnelle ?? "",
     categorie: ligne.categorie,
     niveauEtudes: ligne.niveau_etudes,
     diplome: ligne.diplome,
@@ -87,6 +89,7 @@ function versProfilCandidat(ligne: Ligne, proprietaire: boolean): Record<string,
     langues: lireListeJson(ligne.langues),
     typesEmploi: lireListeJson(ligne.types_emploi),
     secteurs: lireListeJson(ligne.secteurs),
+    preferencesProfessionnelles: ligne.preferences_professionnelles ?? "",
     disponibilite: ligne.disponibilite,
     cv: ligne.cv_cle ? { nom: ligne.cv_nom, type: ligne.cv_type, taille: ligne.cv_taille } : null,
     photo: ligne.photo_cle ? { nom: ligne.photo_nom, type: ligne.photo_type, taille: ligne.photo_taille } : null,
@@ -147,6 +150,30 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
   /* ---- santé ---------------------------------------------------------- */
   if (methode === "GET" && chemin === "/api/sante") {
     return json({ ok: true, service: "atnm", version: "1.0.0", maintenant: maintenant() });
+  }
+
+  /* ---- assistant IA ---------------------------------------------------- */
+  if (methode === "POST" && chemin === "/api/assistant/message") {
+    if (!(req.headers.get("content-type") ?? "").includes("application/json")) {
+      throw new ErreurApi(415, "Corps JSON attendu.");
+    }
+    const tailleAnnoncee = Number(req.headers.get("content-length") ?? 0);
+    if (Number.isFinite(tailleAnnoncee) && tailleAnnoncee > 40000) {
+      throw new ErreurApi(413, "La conversation est trop volumineuse.");
+    }
+    const texteCorps = await req.text();
+    if (texteCorps.length > 40000) throw new ErreurApi(413, "La conversation est trop volumineuse.");
+    let corps: unknown;
+    try {
+      corps = JSON.parse(texteCorps);
+    } catch {
+      throw new ErreurApi(400, "JSON invalide.");
+    }
+    const limite = await env.ASSISTANT_RATE_LIMITER.limit({
+      key: req.headers.get("cf-connecting-ip") ?? "local",
+    });
+    if (!limite.success) throw new ErreurApi(429, "Trop de messages. Réessayez dans une minute.");
+    return json(await repondreAssistant(env, url, corps));
   }
 
   /* ---- inscription / connexion ---------------------------------------- */
@@ -449,10 +476,10 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
 
     await env.DB.prepare(
       `UPDATE candidats SET
-         prenom = ?, nom = ?, telephone = ?, ville = ?, province = ?, categorie = ?,
+         prenom = ?, nom = ?, telephone = ?, ville = ?, province = ?, situation_professionnelle = ?, categorie = ?,
          niveau_etudes = ?, diplome = ?, specialite = ?, annees_experience = ?,
          experiences = ?, competences = ?, langues = ?, types_emploi = ?, secteurs = ?,
-         disponibilite = ?, partage_profil = ?, partage_email = ?, partage_telephone = ?, partage_photo = ?,
+         preferences_professionnelles = ?, disponibilite = ?, partage_profil = ?, partage_email = ?, partage_telephone = ?, partage_photo = ?,
          consentement_le = COALESCE(consentement_le, ?), maj_le = ?
        WHERE id = ?`,
     )
@@ -462,6 +489,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
         texte(corps.telephone, 30),
         texte(corps.ville, 80),
         texte(corps.province, 80),
+        texte(corps.situationProfessionnelle, 100),
         texte(corps.categorie, 80),
         texte(corps.niveauEtudes, 60),
         texte(corps.diplome, 140),
@@ -472,6 +500,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
         JSON.stringify(langues),
         JSON.stringify(listeTexte(corps.typesEmploi, 6, 40)),
         JSON.stringify(listeTexte(corps.secteurs, 8, 40)),
+        texte(corps.preferencesProfessionnelles, 500),
         texte(corps.disponibilite, 60),
         partageProfil ? 1 : 0,
         partageEmail ? 1 : 0,

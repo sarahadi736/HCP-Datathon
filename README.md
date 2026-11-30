@@ -146,6 +146,7 @@ requièrent une commande `python3` disponible dans le `PATH`; sinon, lancer les 
 | Accueil | Présentation, chiffres clés, accès aux trois espaces |
 | Territoires & Analyses | Quatre onglets : carte & statistiques (indicateurs régionaux, carte, comparaisons et séries 2017-2025), compétences, réseau & formation régionale, prospectives |
 | Offres d'emploi | Deux onglets : offres du marché (collecte ReKrute / Emploi.ma) et offres publiées sur la plateforme par des entreprises vérifiées, avec filtres et dépôt de candidature |
+| Assistant ATNM | Chat flottant et page de conversation OpenAI, recommandations issues des référentiels ATNM et diagnostic candidat avec confirmation avant enregistrement |
 
 ### Plateforme de mise en relation
 
@@ -159,6 +160,35 @@ Trois espaces reliés au même backend (Worker Cloudflare, base D1, stockage R2)
 
 L'ancien espace « investisseur » a été supprimé : la migration `0002` convertit ses comptes
 éventuels en comptes candidats, sans consentement implicite.
+
+### Assistant ATNM — OpenAI
+
+L'assistant appelle OpenAI uniquement depuis le Worker. Avant chaque conversation, l'utilisateur
+doit cocher son accord : les messages et les informations de diagnostic transmises au chatbot
+sont alors envoyés à OpenAI. ATNM ne conserve pas l'historique de la conversation. Le diagnostic
+ne modifie le profil D1 qu'après confirmation explicite par un candidat connecté.
+
+Les réponses s'appuient sur les métiers et formations du référentiel ATNM, les offres vérifiées
+et non expirées de D1, ainsi que l'instantané ReKrute / Emploi.ma. Les annonces de marché peuvent
+être périmées; le site source reste la référence. Le Worker filtre les identifiants retournés
+par le modèle pour n'afficher que les éléments réellement transmis dans le contexte.
+
+Pour le développement local, créer `worker/.dev.vars` (ce fichier est ignoré par Git) et y
+ajouter la clé OpenAI sans la communiquer ni la committer :
+
+```text
+OPENAI_API_KEY=votre-cle-api
+```
+
+Pour un déploiement Cloudflare, configurer la clé comme secret avec
+`npx wrangler secret put OPENAI_API_KEY --config worker/wrangler.jsonc`. Le modèle par défaut
+est `gpt-4o-mini`; le Worker limite chaque adresse IP à 10 requêtes par minute. Une clé valide
+et un quota de facturation disponible sont nécessaires; le Worker signale explicitement les
+erreurs de clé, de quota et de disponibilité, sans simuler de réponse.
+
+La dictée et la lecture à voix haute utilisent les fonctions natives du navigateur. La
+reconnaissance de la darija n'est pas garantie et n'a pas été certifiée sur l'ensemble des
+navigateurs ou appareils.
 
 ### Règles appliquées
 

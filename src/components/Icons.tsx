@@ -24,7 +24,10 @@ export type IconName =
   | "map"
   | "plus"
   | "home"
-  | "menu";
+  | "menu"
+  | "mic"
+  | "volume"
+  | "chat";
 
 const CHEMINS: Record<IconName, ReactNode> = {
   dashboard: (
@@ -175,6 +178,23 @@ const CHEMINS: Record<IconName, ReactNode> = {
   menu: (
     <>
       <path d="M4 6h16M4 12h16M4 18h16" />
+    </>
+  ),
+  mic: (
+    <>
+      <rect x="9" y="2" width="6" height="12" rx="3" />
+      <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8" />
+    </>
+  ),
+  volume: (
+    <>
+      <path d="M11 5 6 9H3v6h3l5 4z" />
+      <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
+    </>
+  ),
+  chat: (
+    <>
+      <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z" />
     </>
   ),
 };

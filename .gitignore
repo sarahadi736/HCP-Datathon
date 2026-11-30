@@ -10,6 +10,7 @@ __pycache__
 .api-server.pid
 worker/.wrangler
 worker/dist
+worker/.dev.vars
 pipeline/.cache
 /freebuff-sites-build/
 atnm-base.sql

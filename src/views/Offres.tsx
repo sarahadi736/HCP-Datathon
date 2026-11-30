@@ -116,7 +116,12 @@ function Marche({ data, offresMarche }: { data: Dataset; offresMarche: OffresMar
         <div className="card kpi">
           <div className="kpi-label">Offres collectées</div>
           <div className="kpi-value">{fr.format(offres.length)}</div>
-          <div className="kpi-foot">{offresMarche.meta.collecte_le}</div>
+          <div className="kpi-foot">
+            Mise à jour le {offresMarche.meta.collecte_le}
+            {typeof offresMarche.meta.nouvelles === "number" && offresMarche.meta.nouvelles > 0
+              ? ` · ${offresMarche.meta.nouvelles} nouvelle${offresMarche.meta.nouvelles > 1 ? "s" : ""}`
+              : ""}
+          </div>
         </div>
         <div className="card kpi">
           <div className="kpi-label">Entreprises citées</div>
