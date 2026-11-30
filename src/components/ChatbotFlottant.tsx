@@ -80,7 +80,7 @@ export default function ChatbotFlottant() {
     const contenu = texteUtilisateur.trim();
     if (!contenu || chargement) return;
     if (!consentement) {
-      setErreur("Acceptez d'abord l'envoi des messages à OpenAI.");
+      setErreur("Acceptez d'abord l'envoi des messages à Gemini.");
       return;
     }
 
@@ -95,7 +95,7 @@ export default function ChatbotFlottant() {
         messages: conversation.map(({ role, content }) => ({ role, content })),
         profileDraft: {},
         diagnosticActive: false,
-        consentOpenAI: true,
+        consentGemini: true,
       });
       const messageAssistant: MessageWidget = { role: "assistant", content: response.reply, response };
       setMessages((precedents) => [...precedents, messageAssistant].slice(-20));
@@ -182,7 +182,7 @@ export default function ChatbotFlottant() {
               <strong>Assistant ATNM</strong>
               <small>Orientation et emploi · IA</small>
             </span>
-            <span className="chatbot-en-ligne">OpenAI</span>
+            <span className="chatbot-en-ligne">Gemini</span>
             <button className="chatbot-fermer" onClick={fermer} aria-label="Fermer le chatbot">×</button>
           </header>
 
@@ -226,7 +226,7 @@ export default function ChatbotFlottant() {
                   setErreur(null);
                 }}
               />
-              <span>J'accepte l'envoi de mes messages à OpenAI. ATNM ne conserve pas cette conversation.</span>
+              <span>J'accepte l'envoi de mes messages à Gemini. Avec l'offre gratuite, Google peut utiliser ces contenus pour améliorer ses produits. ATNM ne conserve pas cette conversation.</span>
             </label>
             <div className="chatbot-commandes">
               <select aria-label="Langue de dictée" value={langue} onChange={(event) => setLangue(event.target.value as LangueWidget)}>

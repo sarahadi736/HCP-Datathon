@@ -146,7 +146,7 @@ requièrent une commande `python3` disponible dans le `PATH`; sinon, lancer les 
 | Accueil | Présentation, chiffres clés, accès aux trois espaces |
 | Territoires & Analyses | Quatre onglets : carte & statistiques (indicateurs régionaux, carte, comparaisons et séries 2017-2025), compétences, réseau & formation régionale, prospectives |
 | Offres d'emploi | Deux onglets : offres du marché (collecte ReKrute / Emploi.ma) et offres publiées sur la plateforme par des entreprises vérifiées, avec filtres et dépôt de candidature |
-| Assistant ATNM | Chat flottant et page de conversation OpenAI, recommandations issues des référentiels ATNM et diagnostic candidat avec confirmation avant enregistrement |
+| Assistant ATNM | Chat flottant et page de conversation Gemini, recommandations issues des référentiels ATNM et diagnostic candidat avec confirmation avant enregistrement |
 
 ### Plateforme de mise en relation
 
@@ -161,11 +161,11 @@ Trois espaces reliés au même backend (Worker Cloudflare, base D1, stockage R2)
 L'ancien espace « investisseur » a été supprimé : la migration `0002` convertit ses comptes
 éventuels en comptes candidats, sans consentement implicite.
 
-### Assistant ATNM — OpenAI
+### Assistant ATNM — Gemini
 
-L'assistant appelle OpenAI uniquement depuis le Worker. Avant chaque conversation, l'utilisateur
+L'assistant appelle Gemini uniquement depuis le Worker. Avant chaque conversation, l'utilisateur
 doit cocher son accord : les messages et les informations de diagnostic transmises au chatbot
-sont alors envoyés à OpenAI. ATNM ne conserve pas l'historique de la conversation. Le diagnostic
+sont alors envoyés à Gemini. ATNM ne conserve pas l'historique de la conversation. Le diagnostic
 ne modifie le profil D1 qu'après confirmation explicite par un candidat connecté.
 
 Les réponses s'appuient sur les métiers et formations du référentiel ATNM, les offres vérifiées
@@ -173,18 +173,20 @@ et non expirées de D1, ainsi que l'instantané ReKrute / Emploi.ma. Les annonce
 être périmées; le site source reste la référence. Le Worker filtre les identifiants retournés
 par le modèle pour n'afficher que les éléments réellement transmis dans le contexte.
 
-Pour le développement local, créer `worker/.dev.vars` (ce fichier est ignoré par Git) et y
-ajouter la clé OpenAI sans la communiquer ni la committer :
+Pour obtenir une clé Gemini, créer une clé API dans Google AI Studio. Pour le développement
+local, créer ou modifier `worker/.dev.vars` (ce fichier est ignoré par Git) :
 
 ```text
-OPENAI_API_KEY=votre-cle-api
+GEMINI_API_KEY=votre-cle-api
 ```
 
 Pour un déploiement Cloudflare, configurer la clé comme secret avec
-`npx wrangler secret put OPENAI_API_KEY --config worker/wrangler.jsonc`. Le modèle par défaut
-est `gpt-4o-mini`; le Worker limite chaque adresse IP à 10 requêtes par minute. Une clé valide
-et un quota de facturation disponible sont nécessaires; le Worker signale explicitement les
-erreurs de clé, de quota et de disponibilité, sans simuler de réponse.
+`npx wrangler secret put GEMINI_API_KEY --config worker/wrangler.jsonc`. Le modèle configuré
+est `gemini-3.5-flash-lite`; le Worker limite chaque adresse IP à 10 requêtes par minute. Une clé
+valide et un quota Gemini disponible sont nécessaires; le Worker signale les erreurs de clé,
+de quota et de disponibilité, sans simuler de réponse.
+Avec l'offre gratuite Gemini, Google peut utiliser les contenus envoyés pour améliorer ses
+produits; l'interface en informe l'utilisateur avant l'envoi.
 
 La dictée et la lecture à voix haute utilisent les fonctions natives du navigateur. La
 reconnaissance de la darija n'est pas garantie et n'a pas été certifiée sur l'ensemble des

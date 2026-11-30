@@ -291,11 +291,11 @@ function tableauDeChaines(valeur: unknown, autorises: Set<string>): string[] {
   )].slice(0, 5);
 }
 
-async function codeErreurOpenAI(reponse: Response): Promise<string> {
+async function detailErreurGemini(reponse: Response): Promise<string> {
   try {
     const payload = objet(await reponse.json());
     const detail = objet(payload.error);
-    return [texte(detail.code, 100), texte(detail.type, 100), texte(detail.message, 500)]
+    return [texte(detail.status, 100), texte(detail.code, 100), texte(detail.message, 500)]
       .filter(Boolean)
       .join(" ")
       .toLowerCase();
@@ -306,11 +306,11 @@ async function codeErreurOpenAI(reponse: Response): Promise<string> {
 
 export async function repondreAssistant(env: Env, url: URL, charge: unknown): Promise<Record<string, unknown>> {
   const corps = objet(charge);
-  if (corps.consentOpenAI !== true) {
-    throw new ErreurApi(400, "Confirmez votre accord avant d'envoyer la conversation à OpenAI.");
+  if (corps.consentGemini !== true) {
+    throw new ErreurApi(400, "Confirmez votre accord avant d'envoyer la conversation à Gemini.");
   }
-  const cle = env.OPENAI_API_KEY?.trim();
-  if (!cle) throw new ErreurApi(503, "Assistant IA non configuré. L'administrateur doit définir le secret OpenAI.");
+  const cle = env.GEMINI_API_KEY?.trim();
+  if (!cle) throw new ErreurApi(503, "Assistant IA non configuré. L'administrateur doit définir le secret Gemini.");
 
   const messages = validerMessages(corps.messages);
   const diagnosticActif = corps.diagnosticActive === true;
@@ -358,67 +358,74 @@ export async function repondreAssistant(env: Env, url: URL, charge: unknown): Pr
   const timeout = setTimeout(() => controller.abort(), 25000);
   let reponse: Response;
   try {
-    reponse = await fetch("https://api.openai.com/v1/chat/completions", {
+    const modele = encodeURIComponent(env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite");
+    reponse = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
       method: "POST",
       headers: {
-        authorization: `Bearer ${cle}`,
+        "x-goog-api-key": cle,
         "content-type": "application/json",
       },
       body: JSON.stringify({
-        model: env.OPENAI_MODEL?.trim() || "gpt-4o-mini",
-        temperature: 0.3,
-        max_tokens: 1000,
-        response_format: { type: "json_object" },
-        messages: [{ role: "system", content: instructions }, ...messages],
+        systemInstruction: { parts: [{ text: instructions }] },
+        contents: messages.map((message) => ({
+          role: message.role === "assistant" ? "model" : "user",
+          parts: [{ text: message.content }],
+        })),
+        generationConfig: {
+          temperature: 0.3,
+          maxOutputTokens: 1000,
+          responseMimeType: "application/json",
+        },
       }),
       signal: controller.signal,
     });
   } catch (e) {
-    if (controller.signal.aborted) throw new ErreurApi(504, "OpenAI ne répond pas à temps. Réessayez.");
-    console.error("ATNM OpenAI request failed", e);
-    throw new ErreurApi(502, "Le service OpenAI est inaccessible pour le moment.");
+    if (controller.signal.aborted) throw new ErreurApi(504, "Gemini ne répond pas à temps. Réessayez.");
+    console.error("ATNM Gemini request failed", e);
+    throw new ErreurApi(502, "Le service Gemini est inaccessible pour le moment.");
   } finally {
     clearTimeout(timeout);
   }
 
   if (!reponse.ok) {
-    if (reponse.status === 401 || reponse.status === 403) {
-      throw new ErreurApi(503, "La clé OpenAI est invalide ou n'est pas autorisée.");
+    const detail = await detailErreurGemini(reponse);
+    if (
+      reponse.status === 401 ||
+      reponse.status === 403 ||
+      /api.?key|invalid.?credential|unauthenticated/.test(detail)
+    ) {
+      throw new ErreurApi(503, "La clé Gemini est invalide ou n'est pas autorisée.");
     }
     if (reponse.status === 429) {
-      const code = await codeErreurOpenAI(reponse);
-      if (code.includes("insufficient_quota") || /quota|billing|credit/.test(code)) {
-        throw new ErreurApi(503, "Le quota de facturation OpenAI est épuisé. Activez la facturation ou augmentez la limite du projet.");
-      }
-      if (code.includes("rate_limit")) {
-        const secondes = Number(reponse.headers.get("retry-after"));
-        const attente = Number.isInteger(secondes) && secondes > 0
-          ? `Réessayez dans ${secondes} secondes.`
-          : "Attendez environ une minute avant de réessayer.";
-        throw new ErreurApi(429, `La limite de requêtes OpenAI est atteinte. ${attente}`);
-      }
-      throw new ErreurApi(503, "OpenAI a refusé la requête (429). Vérifiez la facturation, les limites du projet ou réessayez plus tard.");
+      throw new ErreurApi(429, "La limite ou le quota Gemini est atteint. Vérifiez les quotas du projet Google AI Studio et réessayez plus tard.");
     }
-    if (reponse.status >= 500) throw new ErreurApi(503, "OpenAI est temporairement indisponible.");
-    throw new ErreurApi(502, `OpenAI a refusé la requête (${reponse.status}).`);
+    if (reponse.status === 404) {
+      throw new ErreurApi(502, "Modèle Gemini introuvable. Vérifiez le modèle configuré et son accès pour cette clé.");
+    }
+    if (reponse.status >= 500) throw new ErreurApi(503, "Gemini est temporairement indisponible.");
+    throw new ErreurApi(502, `Gemini a refusé la requête (${reponse.status}).`);
   }
 
   let contenu: string;
   try {
     const payload = objet(await reponse.json());
-    const choix = Array.isArray(payload.choices) ? objet(payload.choices[0]) : {};
-    const message = objet(choix.message);
-    contenu = typeof message.content === "string" ? message.content : "";
+    const candidat = Array.isArray(payload.candidates) ? objet(payload.candidates[0]) : {};
+    const contenuCandidat = objet(candidat.content);
+    const parties = Array.isArray(contenuCandidat.parts) ? contenuCandidat.parts : [];
+    contenu = parties.map((partie) => {
+      const textePartie = objet(partie).text;
+      return typeof textePartie === "string" ? textePartie : "";
+    }).join("");
   } catch {
-    throw new ErreurApi(502, "La réponse reçue d'OpenAI est invalide.");
+    throw new ErreurApi(502, "La réponse reçue de Gemini est invalide.");
   }
-  if (!contenu) throw new ErreurApi(502, "OpenAI n'a pas fourni de réponse exploitable.");
+  if (!contenu) throw new ErreurApi(502, "Gemini n'a pas fourni de réponse exploitable.");
 
   let resultat: Record<string, unknown>;
   try {
     resultat = objet(JSON.parse(contenu));
   } catch {
-    throw new ErreurApi(502, "La réponse reçue d'OpenAI est invalide.");
+    throw new ErreurApi(502, "La réponse reçue de Gemini est invalide.");
   }
 
   const profilePatch = patchProfil(resultat.profilePatch);
@@ -441,7 +448,7 @@ export async function repondreAssistant(env: Env, url: URL, charge: unknown): Pr
     : "other";
 
   const reply = texte(resultat.reply, 4000);
-  if (!reply) throw new ErreurApi(502, "OpenAI n'a pas fourni de réponse exploitable.");
+  if (!reply) throw new ErreurApi(502, "Gemini n'a pas fourni de réponse exploitable.");
 
   return {
     reply,

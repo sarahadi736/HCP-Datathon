@@ -90,7 +90,7 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
     const contenu = texteUtilisateur.trim();
     if (!contenu || envoi) return;
     if (!consentement) {
-      setErreur("Cochez d'abord votre accord pour envoyer les messages à OpenAI.");
+      setErreur("Cochez d'abord votre accord pour envoyer les messages à Gemini.");
       return;
     }
 
@@ -107,7 +107,7 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
         messages: conversation.map(({ role, content }) => ({ role, content })).slice(-20),
         profileDraft: brouillon,
         diagnosticActive: diagnosticEnCours,
-        consentOpenAI: true,
+        consentGemini: true,
       });
       setBrouillon((actuel) => ({ ...actuel, ...resultat.draft, ...resultat.profilePatch }));
       setPretAConfirmer(resultat.readyForConfirmation);
@@ -279,14 +279,14 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
           <div className="assistant-chat-head">
             <div>
               <strong>Conversation</strong>
-              <div className="small muted">Réponses générées par OpenAI avec les références ATNM disponibles.</div>
+              <div className="small muted">Réponses générées par Gemini avec les références ATNM disponibles.</div>
             </div>
             <span className="assistant-status"><span /> Prêt</span>
           </div>
 
           <label className="assistant-consent">
             <input type="checkbox" checked={consentement} onChange={(event) => setConsentement(event.target.checked)} />
-            <span>J'accepte que mes messages et les informations de diagnostic partagées ici soient envoyés à OpenAI pour générer les réponses. ATNM ne stocke pas l'historique de cette conversation.</span>
+            <span>J'accepte que mes messages et les informations de diagnostic partagées ici soient envoyés à Gemini pour générer les réponses. Avec l'offre gratuite, Google peut utiliser ces contenus pour améliorer ses produits. ATNM ne stocke pas l'historique de cette conversation.</span>
           </label>
 
           <div className="assistant-messages" ref={zoneMessages} aria-live="polite">

@@ -279,7 +279,7 @@ export const api = {
     messages: MessageAssistant[];
     profileDraft: BrouillonAssistant;
     diagnosticActive: boolean;
-    consentOpenAI: boolean;
+    consentGemini: boolean;
   }) =>
     requete<ReponseAssistant>("/api/assistant/message", {
       method: "POST",
