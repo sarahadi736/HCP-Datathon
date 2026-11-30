@@ -328,6 +328,41 @@ export const api = {
     form.append("cv", fichier);
     return requete<{ ok: true }>("/api/candidat/cv", { method: "POST", body: form });
   },
+  recupererCv: async (candidatId?: string): Promise<Blob> => {
+    const chemin = candidatId
+      ? `/api/candidat/cv?candidat=${encodeURIComponent(candidatId)}`
+      : "/api/candidat/cv";
+    const reponse = await fetch(chemin, { credentials: "include" });
+    if (!reponse.ok) {
+      const brut = await reponse.text();
+      let donnees: { erreur?: string } | null = null;
+      if (brut) {
+        try {
+          donnees = JSON.parse(brut) as { erreur?: string };
+        } catch {
+          donnees = null;
+        }
+      }
+      throw new ErreurApi(donnees?.erreur ?? `Erreur ${reponse.status} (${reponse.statusText})`, reponse.status);
+    }
+
+    const contentType = (reponse.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
+    const pdf = contentType === "application/pdf";
+    const docx = contentType === "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+    if (!pdf && !docx) {
+      throw new ErreurApi("Le fichier reçu n'est ni un PDF ni un DOCX.", 502);
+    }
+    const fichier = await reponse.blob();
+    if (fichier.size === 0) throw new ErreurApi("Le fichier reçu est vide.", 502);
+    const signature = new Uint8Array(await fichier.slice(0, 4).arrayBuffer());
+    const signatureValide = pdf
+      ? signature[0] === 0x25 && signature[1] === 0x50 && signature[2] === 0x44 && signature[3] === 0x46
+      : signature[0] === 0x50 && signature[1] === 0x4b && signature[2] === 0x03 && signature[3] === 0x04;
+    if (!signatureValide) {
+      throw new ErreurApi("Le contenu du CV ne correspond pas à son format.", 502);
+    }
+    return new Blob([fichier], { type: contentType });
+  },
   supprimerCv: () => requete<{ ok: true }>("/api/candidat/cv", { method: "DELETE" }),
   envoyerPhotoCandidat: (fichier: File) => {
     const form = new FormData();

@@ -34,7 +34,7 @@ const SECTIONS: Record<Role, SectionEspace[]> = {
     { cle: "profil", label: "Mon profil", icone: "user" },
     { cle: "candidatures", label: "Mes candidatures", icone: "file" },
     { cle: "recommandations", label: "Mes recommandations", icone: "star" },
-    { cle: "assistant", label: "Assistant ATNM", icone: "sparkles" },
+    { cle: "assistant", label: "ATLAS", icone: "sparkles" },
     { cle: "parametres", label: "Paramètres", icone: "settings" },
   ],
   recruteur: [
@@ -43,12 +43,12 @@ const SECTIONS: Record<Role, SectionEspace[]> = {
     { cle: "offres", label: "Mes offres", icone: "briefcase" },
     { cle: "candidatures", label: "Candidatures", icone: "users" },
     { cle: "cvtheque", label: "Recherche de profils", icone: "search" },
-    { cle: "assistant", label: "Assistant ATNM", icone: "sparkles" },
+    { cle: "assistant", label: "ATLAS", icone: "sparkles" },
     { cle: "entreprise", label: "Fiche entreprise", icone: "building" },
   ],
   admin: [
     { cle: "pilotage", label: "Recruteurs & vérification", icone: "shield" },
-    { cle: "assistant", label: "Assistant ATNM", icone: "sparkles" },
+    { cle: "assistant", label: "ATLAS", icone: "sparkles" },
   ],
 };
 
@@ -232,7 +232,7 @@ function Coque() {
               Offres d'emploi
             </button>
             <button className={view === "assistant" ? "active" : ""} onClick={() => setView("assistant")}>
-              Assistant ATNM
+              ATLAS
             </button>
           </nav>
 

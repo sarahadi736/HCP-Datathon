@@ -177,11 +177,13 @@ export default function ChatbotFlottant() {
   return (
     <div className="chatbot-flottant">
       {ouvert && (
-        <section className="chatbot-fenetre" role="dialog" aria-label="Chatbot ATNM">
+        <section className="chatbot-fenetre" role="dialog" aria-label="Chatbot ATLAS">
           <header className="chatbot-entete">
-            <span className="chatbot-logo"><Icon name="sparkles" size={18} /></span>
+            <span className="chatbot-logo">
+              <img src="/images/atlas-avatar.svg" alt="" />
+            </span>
             <span className="chatbot-identite">
-              <strong>Assistant ATNM</strong>
+              <strong>ATLAS</strong>
               <small>Orientation et emploi · IA</small>
             </span>
             <span className="chatbot-en-ligne">Gemini</span>
@@ -274,7 +276,7 @@ export default function ChatbotFlottant() {
       <button
         className={`chatbot-declencheur ${ouvert ? "chatbot-declencheur--ouvert" : ""}`}
         onClick={() => setOuvert((valeur) => !valeur)}
-        aria-label={ouvert ? "Fermer le chatbot ATNM" : "Ouvrir le chatbot ATNM"}
+        aria-label={ouvert ? "Fermer le chatbot ATLAS" : "Ouvrir le chatbot ATLAS"}
         aria-expanded={ouvert}
       >
         {ouvert ? <span aria-hidden="true">×</span> : <Icon name="chat" size={27} />}

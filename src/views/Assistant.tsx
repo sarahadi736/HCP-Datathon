@@ -344,10 +344,12 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
   return (
     <section className="assistant-page">
       <header className="assistant-heading">
-        <div className="assistant-mark"><Icon name="sparkles" size={25} /></div>
+        <div className="assistant-mark">
+          <img src="/images/atlas-avatar.svg" alt="" />
+        </div>
         <div>
           <p className="eyebrow">ATNM · ORIENTATION & EMPLOI</p>
-          <h1 className="h1">Assistant professionnel</h1>
+          <h1 className="h1">ATLAS</h1>
           <p className="small muted">Métiers, formations régionales et offres disponibles, à partir des données ATNM.</p>
         </div>
         <button className="btn assistant-reset" onClick={reinitialiser}>
@@ -401,8 +403,9 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
             </span>
           </div>
 
-          <label className="assistant-consent">
+          <div className="assistant-consent">
             <input
+              id="assistant-consent-gemini"
               type="checkbox"
               checked={consentement}
               onChange={(event) => {
@@ -416,8 +419,21 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
                 }
               }}
             />
-            <span>J'accepte l'envoi de mes messages (texte ou transcription), des informations de diagnostic et des réponses à lire à Gemini. Pour la reconnaissance vocale, le navigateur peut transmettre l'audio à son service. Avec l'offre gratuite, Google peut utiliser les contenus envoyés à Gemini pour améliorer ses produits. ATNM ne stocke pas l'historique de cette conversation.</span>
-          </label>
+            <div className="assistant-consent-copy">
+              <label htmlFor="assistant-consent-gemini">
+                J'accepte l'envoi de mes messages et des informations de diagnostic à Gemini pour générer les réponses.
+              </label>
+              <details className="assistant-consent-details">
+                <summary>En savoir plus sur les données</summary>
+                <p>
+                  Le texte des réponses est aussi envoyé à Gemini pour la synthèse vocale en arabe ou darija.
+                  Pour la reconnaissance vocale, le navigateur peut transmettre l'audio à son service.
+                  Avec l'offre gratuite, Google peut utiliser les contenus envoyés à Gemini pour améliorer
+                  ses produits. ATNM ne stocke pas l'historique de cette conversation.
+                </p>
+              </details>
+            </div>
+          </div>
 
           <div className="assistant-messages" ref={zoneMessages} aria-live="polite">
             {messages.map((message, index) => (

@@ -92,7 +92,9 @@ function versProfilCandidat(ligne: Ligne, proprietaire: boolean): Record<string,
     preferencesProfessionnelles: ligne.preferences_professionnelles ?? "",
     disponibilite: ligne.disponibilite,
     cv: ligne.cv_cle ? { nom: ligne.cv_nom, type: ligne.cv_type, taille: ligne.cv_taille } : null,
-    photo: ligne.photo_cle ? { nom: ligne.photo_nom, type: ligne.photo_type, taille: ligne.photo_taille } : null,
+    photo: ligne.photo_cle && (proprietaire || ligne.partage_photo)
+      ? { nom: ligne.photo_nom, type: ligne.photo_type, taille: ligne.photo_taille }
+      : null,
     partage: {
       profil: !!ligne.partage_profil,
       email: !!ligne.partage_email,
@@ -725,10 +727,14 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     const u = exiger(utilisateur);
     const cible = url.searchParams.get("candidat");
     let cle: string | null = null;
+    let typeCv: string | null = null;
 
     if (u.role === "candidat") {
-      const ligne = await env.DB.prepare("SELECT cv_cle FROM candidats WHERE id = ?").bind(u.id).first<{ cv_cle: string | null }>();
+      const ligne = await env.DB.prepare("SELECT cv_cle, cv_type FROM candidats WHERE id = ?")
+        .bind(u.id)
+        .first<{ cv_cle: string | null; cv_type: string | null }>();
       cle = ligne?.cv_cle ?? null;
+      typeCv = ligne?.cv_type ?? null;
     } else if (u.role === "recruteur" && cible) {
       await entrepriseVerifiee(await entrepriseDe(env, u.id));
       const autorise = await env.DB.prepare(
@@ -738,8 +744,11 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
         .bind(cible, u.id)
         .first();
       if (!autorise) throw new ErreurApi(403, "Le CV n'est accessible qu'après une candidature.");
-      const ligne = await env.DB.prepare("SELECT cv_cle FROM candidats WHERE id = ?").bind(cible).first<{ cv_cle: string | null }>();
+      const ligne = await env.DB.prepare("SELECT cv_cle, cv_type FROM candidats WHERE id = ?")
+        .bind(cible)
+        .first<{ cv_cle: string | null; cv_type: string | null }>();
       cle = ligne?.cv_cle ?? null;
+      typeCv = ligne?.cv_type ?? null;
       await journaliser(env, u, "cv.consultation", cible);
     } else {
       throw new ErreurApi(403, "Accès refusé.");
@@ -748,10 +757,19 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     if (!cle) throw new ErreurApi(404, "Aucun CV déposé.");
     const objet = await env.FILES.get(cle);
     if (!objet) throw new ErreurApi(404, "Fichier introuvable.");
+    const typeNormalise = typeCv?.toLowerCase();
+    const pdf = typeNormalise === "pdf" || typeNormalise === "application/pdf" ||
+      objet.httpMetadata?.contentType === "application/pdf";
+    const contentType = pdf
+      ? "application/pdf"
+      : "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
     return new Response(objet.body, {
       headers: {
-        "content-type": objet.httpMetadata?.contentType ?? "application/octet-stream",
-        "content-disposition": `inline; filename="${(objet.httpMetadata?.contentDisposition ?? "CV").replace(/[^\w.\- ]/g, "")}"`,
+        "content-type": contentType,
+        "content-disposition": pdf
+          ? 'inline; filename="CV-ATNM.pdf"'
+          : 'attachment; filename="CV-ATNM.docx"',
+        "x-content-type-options": "nosniff",
         "cache-control": "private, no-store",
       },
     });
@@ -1089,6 +1107,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
 
   if (methode === "GET" && chemin === "/api/recruteur/candidatures") {
     const u = exiger(utilisateur, "recruteur", "admin");
+    await entrepriseVerifiee(await entrepriseDe(env, u.id));
     const resultat = await env.DB.prepare(
       `SELECT ca.*, o.titre, o.ville, c.prenom, c.nom, c.niveau_etudes, c.competences, c.cv_cle
          FROM candidatures ca JOIN offres o ON o.id = ca.offre_id

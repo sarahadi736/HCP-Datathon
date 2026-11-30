@@ -50,6 +50,8 @@ export default function EspaceRecruteur({
   const [candidats, setCandidats] = useState<ProfilCandidat[]>([]);
   const [filtres, setFiltres] = useState({ q: "", ville: "", competence: "", niveau: "" });
   const [contact, setContact] = useState<{ candidat: ProfilCandidat; texte: string } | null>(null);
+  const [profilSelectionne, setProfilSelectionne] = useState<ProfilCandidat | null>(null);
+  const [chargementProfil, setChargementProfil] = useState(false);
 
   const [fiche, setFiche] = useState<Record<string, string>>({});
   const [nouvelle, setNouvelle] = useState({
@@ -78,7 +80,11 @@ export default function EspaceRecruteur({
     if (section === "offres" || section === "publier" || section === "tableau") {
       void api.mesOffres().then((r) => setOffres(r.offres)).catch(() => undefined);
     }
-    if (section === "candidatures") void api.candidaturesRecues().then((r) => setCandidatures(r.candidatures)).catch(() => undefined);
+    if (section === "candidatures") {
+      void api.candidaturesRecues()
+        .then((r) => setCandidatures(r.candidatures))
+        .catch((e: unknown) => setErreur(e instanceof ErreurApi ? e.message : "Chargement des candidatures impossible."));
+    }
     if (section === "tableau") void api.tableauDeBord().then(setBord).catch(() => undefined);
   }, [section, verifie]);
 
@@ -93,6 +99,40 @@ export default function EspaceRecruteur({
     } catch (e) {
       setErreur(e instanceof ErreurApi ? e.message : "Recherche impossible.");
     }
+  }
+
+  async function consulterProfil(candidatId: string) {
+    setChargementProfil(true);
+    setErreur(null);
+    setProfilSelectionne(null);
+    try {
+      const resultat = await api.candidat(candidatId);
+      setProfilSelectionne(resultat.candidat);
+    } catch (e) {
+      setErreur(e instanceof ErreurApi ? e.message : "Consultation du profil impossible.");
+    } finally {
+      setChargementProfil(false);
+    }
+  }
+
+  function ouvrirCv(candidatId: string) {
+    const fenetre = window.open("about:blank", "_blank");
+    if (!fenetre) {
+      setErreur("Autorisez les fenêtres contextuelles pour consulter le CV.");
+      return;
+    }
+
+    setErreur(null);
+    void api.recupererCv(candidatId)
+      .then((fichier) => {
+        const url = URL.createObjectURL(fichier);
+        fenetre.location.replace(url);
+        window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      })
+      .catch((e: unknown) => {
+        fenetre.close();
+        setErreur(e instanceof ErreurApi ? e.message : "Ouverture du CV impossible.");
+      });
   }
 
   async function publierOffre() {
@@ -185,6 +225,77 @@ export default function EspaceRecruteur({
 
       {message && <p className="small" role="status">{message}</p>}
       {erreur && <p className="small error-text" role="alert">{erreur}</p>}
+
+      {profilSelectionne && (section === "cvtheque" || section === "candidatures") && (
+        <Card
+          title={`${profilSelectionne.prenom} ${profilSelectionne.nom}`.trim() || "Profil candidat"}
+          sub="Profil consulté après partage ou candidature à l'une de vos offres."
+        >
+          <div className="stack">
+            <div className="row">
+              <Avatar
+                nom={`${profilSelectionne.prenom} ${profilSelectionne.nom}`.trim() || "Candidat"}
+                size={72}
+                image={
+                  profilSelectionne.photo && profilSelectionne.partage.photo
+                    ? `/api/candidat/photo?candidat=${encodeURIComponent(profilSelectionne.id)}`
+                    : undefined
+                }
+              />
+              {profilSelectionne.photo && profilSelectionne.partage.photo && (
+                <span className="small muted">Photo de profil partagée par le candidat.</span>
+              )}
+            </div>
+            <div className="row">
+              {profilSelectionne.categorie && <Badge>{profilSelectionne.categorie}</Badge>}
+              {profilSelectionne.niveauEtudes && <Badge>{profilSelectionne.niveauEtudes}</Badge>}
+              <Badge tone="low">{profilSelectionne.anneesExperience} an(s) d'expérience</Badge>
+              {profilSelectionne.disponibilite && <Badge tone="ok">{profilSelectionne.disponibilite}</Badge>}
+            </div>
+            <p className="small" style={{ margin: 0 }}>
+              {[profilSelectionne.ville, profilSelectionne.province, profilSelectionne.specialite, profilSelectionne.diplome]
+                .filter(Boolean)
+                .join(" · ") || "Aucune précision de localisation ou de spécialité."}
+            </p>
+            {profilSelectionne.email && <p className="small" style={{ margin: 0 }}>Email : {profilSelectionne.email}</p>}
+            {profilSelectionne.telephone && <p className="small" style={{ margin: 0 }}>Téléphone : {profilSelectionne.telephone}</p>}
+            {profilSelectionne.competences.length > 0 && (
+              <div>
+                <strong className="small">Compétences</strong>
+                <div className="chips">{profilSelectionne.competences.map((competence) => <span className="chip" key={competence}>{competence}</span>)}</div>
+              </div>
+            )}
+            {profilSelectionne.experiences.length > 0 && (
+              <div className="stack">
+                <strong className="small">Expériences</strong>
+                {profilSelectionne.experiences.map((experience, index) => (
+                  <div className="card" key={`${experience.poste}-${index}`}>
+                    <div className="card-body">
+                      <strong>{experience.poste || "Expérience"}</strong>
+                      {experience.organisation && <div className="small muted">{experience.organisation}</div>}
+                      {(experience.debut || experience.fin) && <div className="small muted">{experience.debut} – {experience.fin || "Aujourd'hui"}</div>}
+                      {experience.description && <p className="small" style={{ marginBottom: 0 }}>{experience.description}</p>}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+            <div className="row">
+              {profilSelectionne.cv && (
+                <button
+                  className="btn"
+                  type="button"
+                  onClick={() => ouvrirCv(profilSelectionne.id)}
+                >
+                  Ouvrir / télécharger le CV
+                </button>
+              )}
+              <span className="spacer" />
+              <button className="btn" type="button" onClick={() => setProfilSelectionne(null)}>Fermer le profil</button>
+            </div>
+          </div>
+        </Card>
+      )}
 
       {section === "tableau" && (
         <div className="stack">
@@ -419,6 +530,14 @@ export default function EspaceRecruteur({
                         {c.email && <span className="small muted">{c.email}</span>}
                         {c.telephone && <span className="small muted">{c.telephone}</span>}
                         <span className="spacer" />
+                        <button
+                          className="btn"
+                          type="button"
+                          disabled={chargementProfil}
+                          onClick={() => void consulterProfil(c.id)}
+                        >
+                          {chargementProfil ? "Chargement…" : "Voir le profil"}
+                        </button>
                         <button className="btn" onClick={() => setContact({ candidat: c, texte: "" })}>
                           Demander un contact
                         </button>
@@ -465,60 +584,78 @@ export default function EspaceRecruteur({
       )}
 
       {section === "candidatures" && (
-        <Card title="Candidatures reçues" sub="Faites avancer chaque candidature." flush>
-          {!verifie ? (
-            <Empty>Disponible après vérification de l'entreprise.</Empty>
-          ) : candidatures.length === 0 ? (
-            <Empty>Aucune candidature reçue.</Empty>
-          ) : (
-            <div className="table-wrap">
-              <table className="table">
-                <thead>
-                  <tr>
-                    <th>Candidat</th>
-                    <th>Offre</th>
-                    <th>Niveau</th>
-                    <th>Reçue le</th>
-                    <th>CV</th>
-                    <th>Statut</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {candidatures.map((c) => (
-                    <tr key={c.id}>
-                      <td className="strong">{c.candidat}</td>
-                      <td>{c.offre}</td>
-                      <td>{c.niveauEtudes || "—"}</td>
-                      <td>{new Date(c.creeLe).toLocaleDateString("fr-FR")}</td>
-                      <td>
-                        {c.cvDisponible ? (
-                          <a className="btn" href={`/api/candidat/cv?candidat=${c.candidatId}`} target="_blank" rel="noreferrer">Voir</a>
-                        ) : (
-                          <span className="muted small">Aucun</span>
-                        )}
-                      </td>
-                      <td>
-                        <select
-                          className="select"
-                          value={c.statut}
-                          onChange={async (e) => {
-                            const statut = e.target.value;
-                            await api.changerStatutCandidature(c.id, statut);
-                            setCandidatures((liste) => liste.map((x) => (x.id === c.id ? { ...x, statut } : x)));
-                          }}
-                        >
-                          {STATUTS_CANDIDATURE.map((s) => (
-                            <option key={s} value={s}>{LABELS_STATUT[s]}</option>
-                          ))}
-                        </select>
-                      </td>
+        <div className="stack">
+          <Card title="Candidatures reçues" sub="Consultez les profils et CV des candidats ayant postulé." flush>
+            {!verifie ? (
+              <Empty>Disponible après vérification de l'entreprise.</Empty>
+            ) : candidatures.length === 0 ? (
+              <Empty>Aucune candidature reçue.</Empty>
+            ) : (
+              <div className="table-wrap">
+                <table className="table">
+                  <thead>
+                    <tr>
+                      <th>Candidat</th>
+                      <th>Offre</th>
+                      <th>Niveau</th>
+                      <th>Reçue le</th>
+                      <th>Profil</th>
+                      <th>CV</th>
+                      <th>Statut</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </Card>
+                  </thead>
+                  <tbody>
+                    {candidatures.map((c) => (
+                      <tr key={c.id}>
+                        <td className="strong">{c.candidat}</td>
+                        <td>{c.offre}</td>
+                        <td>{c.niveauEtudes || "—"}</td>
+                        <td>{new Date(c.creeLe).toLocaleDateString("fr-FR")}</td>
+                        <td>
+                          <button
+                            className="btn"
+                            type="button"
+                            disabled={chargementProfil}
+                            onClick={() => void consulterProfil(c.candidatId)}
+                          >
+                            {chargementProfil ? "Chargement…" : "Voir"}
+                          </button>
+                        </td>
+                        <td>
+                          {c.cvDisponible ? (
+                            <button className="btn" type="button" onClick={() => ouvrirCv(c.candidatId)}>Ouvrir / télécharger</button>
+                          ) : (
+                            <span className="muted small">Aucun CV déposé</span>
+                          )}
+                        </td>
+                        <td>
+                          <select
+                            className="select"
+                            value={c.statut}
+                            onChange={async (e) => {
+                              const statut = e.target.value;
+                              try {
+                                await api.changerStatutCandidature(c.id, statut);
+                                setCandidatures((liste) => liste.map((x) => (x.id === c.id ? { ...x, statut } : x)));
+                              } catch (erreurStatut) {
+                                setErreur(erreurStatut instanceof ErreurApi ? erreurStatut.message : "Mise à jour du statut impossible.");
+                              }
+                            }}
+                          >
+                            {STATUTS_CANDIDATURE.map((s) => (
+                              <option key={s} value={s}>{LABELS_STATUT[s]}</option>
+                            ))}
+                          </select>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </Card>
+
+        </div>
       )}
 
       {section === "entreprise" && (
