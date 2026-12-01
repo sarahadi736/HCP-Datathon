@@ -184,7 +184,12 @@ Trois espaces reliés au même backend (Worker Cloudflare, base D1, stockage R2)
 | --- | --- | --- |
 | Candidat | inscription libre, **sans condition de diplôme** | profil complet, CV PDF/DOCX facultatif, consentements, candidatures, sollicitations, métiers recommandés, suppression du compte |
 | Recruteur | après **vérification de l'entreprise** | publication d'offres et de stages, CVthèque consentie, demandes de contact, suivi des candidatures, tableau de bord |
-| Administration | compte nommé administrateur | vérification des entreprises, statistiques, gestion des comptes, nomination des administrateurs |
+| Administration | compte provisionné côté serveur | vérification des entreprises, statistiques et gestion des rôles candidat/recruteur |
+
+La connexion administrative est indépendante (`/admin/login`) et le tableau de bord est servi
+sur `/admin/dashboard`. Les comptes candidat (`candidat` dans la base), entreprise (`recruteur`)
+et administrateur (`admin`) conservent les rôles déjà utilisés par le projet. Un compte admin ne
+peut être créé ni modifié depuis l'interface : utilisez `npm run admin:create`.
 
 L'ancien espace « investisseur » a été supprimé : la migration `0002` convertit ses comptes
 éventuels en comptes candidats, sans consentement implicite.
@@ -240,8 +245,9 @@ avant tout envoi.
   requêtes SQL paramétrées, refus des fichiers autres que PDF/DOCX (signature vérifiée).
 - **Droits** : retrait du consentement immédiat, suppression définitive du compte, du CV et des
   candidatures sur simple demande.
-- **Administration** : un administrateur ne peut pas modifier son propre rôle, et le dernier
-  administrateur ne peut pas être retiré. Chaque décision est tracée dans la table `journal`.
+- **Administration** : toutes les routes admin vérifient l'authentification et le rôle côté
+  Worker. Les rôles administrateur ne sont pas modifiables depuis l'interface ; les changements
+  de rôle candidat/recruteur sont tracés dans la table `journal`.
 
 L'identifiant légal (ICE) déclaré à l'inscription n'est pas vérifié automatiquement : la
 validation est une décision humaine de l'administration.

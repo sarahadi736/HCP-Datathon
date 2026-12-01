@@ -295,18 +295,19 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ email, motDePasse }),
     }),
+  connexionAdmin: (email: string, motDePasse: string) =>
+    requete<{ utilisateur: Omit<Utilisateur, "role"> & { role: "admin" } }>(
+      "/api/auth/connexion-admin",
+      {
+        method: "POST",
+        body: JSON.stringify({ email, motDePasse }),
+      },
+    ),
 
   inscription: (charge: Record<string, unknown>) =>
     requete<{ utilisateur: Utilisateur }>("/api/auth/inscription", {
       method: "POST",
       body: JSON.stringify(charge),
-    }),
-
-  etatAdmin: () => requete<{ initialisationRequise: boolean }>("/api/auth/etat-admin"),
-  creerAdminInitial: (email: string, motDePasse: string) =>
-    requete<{ utilisateur: Utilisateur }>("/api/auth/admin-initial", {
-      method: "POST",
-      body: JSON.stringify({ email, motDePasse }),
     }),
 
   deconnexion: () => requete<{ ok: true }>("/api/auth/deconnexion", { method: "POST" }),
@@ -475,7 +476,7 @@ export const api = {
     requete<{ utilisateurs: CompteAdmin[] }>(
       `/api/admin/utilisateurs${q ? `?q=${encodeURIComponent(q)}` : ""}`,
     ),
-  changerRole: (id: string, role: Role) =>
+  changerRole: (id: string, role: Exclude<Role, "admin">) =>
     requete<{ ok: true; role: Role }>(`/api/admin/utilisateurs/${id}`, {
       method: "PATCH",
       body: JSON.stringify({ role }),

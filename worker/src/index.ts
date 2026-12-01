@@ -31,6 +31,33 @@ function exiger(utilisateur: Utilisateur | null, ...roles: Role[]): Utilisateur 
   return utilisateur;
 }
 
+async function ouvrirSession(
+  env: Env,
+  req: Request,
+  rolesAutorises: readonly Role[],
+): Promise<Response> {
+  const corps = await lireCorps<Record<string, unknown>>(req);
+  const email = texte(corps.email, 190).toLowerCase();
+  const motDePasse = typeof corps.motDePasse === "string" ? corps.motDePasse : "";
+  const ligne = await env.DB.prepare("SELECT * FROM utilisateurs WHERE email = ?").bind(email).first<Ligne>();
+  const valide = ligne ? await verifierMotDePasse(motDePasse, ligne.mot_de_passe) : false;
+  if (!ligne || !valide || !ligne.actif) {
+    throw new ErreurApi(401, "Email ou mot de passe incorrect.");
+  }
+  if (!rolesAutorises.includes(ligne.role)) {
+    throw new ErreurApi(403, "Cet espace n'est pas accessible avec ce compte.");
+  }
+  await env.DB.prepare("UPDATE utilisateurs SET derniere_connexion = ? WHERE id = ?")
+    .bind(maintenant(), ligne.id)
+    .run();
+  const reponse = await creerSession(env, req, ligne.id);
+  const donnees = await reponse.json<Record<string, unknown>>();
+  return json(
+    { ...donnees, utilisateur: { id: ligne.id, email: ligne.email, role: ligne.role } },
+    { headers: reponse.headers },
+  );
+}
+
 async function entrepriseDe(env: Env, id: string): Promise<Ligne | null> {
   return env.DB.prepare("SELECT * FROM entreprises WHERE id = ?").bind(id).first<Ligne>();
 }
@@ -312,6 +339,10 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
   const chemin = url.pathname.replace(/\/+$/, "") || "/api";
   const utilisateur = await utilisateurCourant(env, req);
 
+  if (chemin === "/api/admin" || chemin.startsWith("/api/admin/")) {
+    exiger(utilisateur, "admin");
+  }
+
   if (methode !== "GET" && methode !== "HEAD" && !origineAutorisee(req, env)) {
     return erreur(403, "Origine non autorisée.");
   }
@@ -433,7 +464,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     if (!ROLES_PUBLICS.includes(roleDemande)) throw new ErreurApi(400, "Type de compte inconnu.");
 
     // Aucun rôle privilégié n'est attribué à l'inscription : l'administration est créée par
-    // provisionnement serveur (scripts/creer-admin.mjs) ou nommée par un administrateur existant.
+    // provisionnement serveur (scripts/creer-admin.mjs).
     const role: Role = roleDemande;
 
     const existe = await env.DB.prepare("SELECT id FROM utilisateurs WHERE email = ?").bind(email).first();
@@ -494,74 +525,16 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
   }
 
   if (methode === "POST" && chemin === "/api/auth/connexion") {
-    const corps = await lireCorps<Record<string, unknown>>(req);
-    const email = texte(corps.email, 190).toLowerCase();
-    const motDePasse = typeof corps.motDePasse === "string" ? corps.motDePasse : "";
-    const ligne = await env.DB.prepare("SELECT * FROM utilisateurs WHERE email = ?").bind(email).first<Ligne>();
-    const valide = ligne ? await verifierMotDePasse(motDePasse, ligne.mot_de_passe) : false;
-    if (!ligne || !valide || !ligne.actif) {
-      throw new ErreurApi(401, "Email ou mot de passe incorrect.");
-    }
-    await env.DB.prepare("UPDATE utilisateurs SET derniere_connexion = ? WHERE id = ?")
-      .bind(maintenant(), ligne.id)
-      .run();
-    const reponse = await creerSession(env, req, ligne.id);
-    const donnees = await reponse.json<Record<string, unknown>>();
-    return json(
-      { ...donnees, utilisateur: { id: ligne.id, email: ligne.email, role: ligne.role } },
-      { headers: reponse.headers },
-    );
+    return ouvrirSession(env, req, ROLES_PUBLICS);
+  }
+
+  if (methode === "POST" && chemin === "/api/auth/connexion-admin") {
+    return ouvrirSession(env, req, ["admin"]);
   }
 
   if (methode === "POST" && chemin === "/api/auth/deconnexion") {
     await detruireSession(env, req);
     return json({ ok: true }, { headers: { "set-cookie": cookieSupprime() } });
-  }
-
-  // Initialisation du tout premier administrateur : possible uniquement tant qu'aucun
-  // compte administrateur n'existe. Ensuite, seuls les admins nomment les autres admins.
-  if (methode === "GET" && chemin === "/api/auth/etat-admin") {
-    const ligne = await env.DB.prepare("SELECT COUNT(*) AS n FROM utilisateurs WHERE role = 'admin'").first<{ n: number }>();
-    return json({ initialisationRequise: (ligne?.n ?? 0) === 0 });
-  }
-
-  if (methode === "POST" && chemin === "/api/auth/admin-initial") {
-    const deja = await env.DB.prepare("SELECT COUNT(*) AS n FROM utilisateurs WHERE role = 'admin'").first<{ n: number }>();
-    if ((deja?.n ?? 0) > 0) {
-      throw new ErreurApi(409, "Un administrateur existe déjà : connectez-vous avec son compte.");
-    }
-
-    const corps = await lireCorps<Record<string, unknown>>(req);
-    const email = texte(corps.email, 190).toLowerCase();
-    const motDePasse = typeof corps.motDePasse === "string" ? corps.motDePasse : "";
-    if (!emailValide(email)) throw new ErreurApi(400, "Adresse email invalide.");
-    if (motDePasse.length < 8) throw new ErreurApi(400, "Le mot de passe doit contenir au moins 8 caractères.");
-
-    const existe = await env.DB.prepare("SELECT id FROM utilisateurs WHERE email = ?").bind(email).first();
-    if (existe) throw new ErreurApi(409, "Un compte existe déjà avec cette adresse email.");
-
-    const id = identifiant();
-    const date = maintenant();
-    await env.DB.prepare(
-      "INSERT INTO utilisateurs (id, email, role, mot_de_passe, cree_le, actif) VALUES (?, ?, 'admin', ?, ?, 1)",
-    )
-      .bind(id, email, await hacherMotDePasse(motDePasse), date)
-      .run();
-
-    // Deux initialisations simultanées ne doivent pas créer deux administrateurs.
-    const apres = await env.DB.prepare("SELECT COUNT(*) AS n FROM utilisateurs WHERE role = 'admin'").first<{ n: number }>();
-    if ((apres?.n ?? 0) > 1) {
-      await env.DB.prepare("DELETE FROM utilisateurs WHERE id = ?").bind(id).run();
-      throw new ErreurApi(409, "Un administrateur existe déjà : connectez-vous avec son compte.");
-    }
-
-    await journaliser(env, { id, email, role: "admin", cree_le: date, actif: 1 }, "compte.creation", id, {
-      role: "admin",
-      initial: true,
-    });
-    const reponse = await creerSession(env, req, id);
-    const donnees = await reponse.json<Record<string, unknown>>();
-    return json({ ...donnees, utilisateur: { id, email, role: "admin" } }, { headers: reponse.headers });
   }
 
   if (methode === "GET" && chemin === "/api/auth/moi") {
@@ -1459,7 +1432,6 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
 
   /* ---- administration --------------------------------------------------- */
   if (methode === "GET" && chemin === "/api/admin/entreprises") {
-    exiger(utilisateur, "admin");
     const statut = texte(url.searchParams.get("statut"), 20);
     const resultat = await env.DB.prepare(
       `SELECT e.*, u.email FROM entreprises e JOIN utilisateurs u ON u.id = e.id
@@ -1508,7 +1480,6 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
   }
 
   if (methode === "GET" && chemin === "/api/admin/statistiques") {
-    exiger(utilisateur, "admin");
     const comptes = await env.DB.prepare(
       "SELECT role, COUNT(*) AS n FROM utilisateurs GROUP BY role",
     ).all<{ role: string; n: number }>();
@@ -1530,7 +1501,6 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
   }
 
   if (methode === "GET" && chemin === "/api/admin/utilisateurs") {
-    exiger(utilisateur, "admin");
     const q = texte(url.searchParams.get("q"), 120);
     const resultat = await env.DB.prepare(
       `SELECT id, email, role, cree_le, derniere_connexion, actif FROM utilisateurs
@@ -1554,11 +1524,10 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
   if (methode === "PATCH" && utilisateurAdmin) {
     const u = exiger(utilisateur, "admin");
     const cible = utilisateurAdmin[1];
-    if (cible === u.id) throw new ErreurApi(400, "Vous ne pouvez pas modifier votre propre rôle.");
 
     const corps = await lireCorps<Record<string, unknown>>(req);
-    const role = texte(corps.role, 20) as Role;
-    if (!["candidat", "recruteur", "admin"].includes(role)) {
+    const roleDemande = texte(corps.role, 20);
+    if (!["candidat", "recruteur", "admin"].includes(roleDemande)) {
       throw new ErreurApi(400, "Rôle invalide.");
     }
 
@@ -1567,14 +1536,11 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
       .first<Ligne>();
     if (!existant) throw new ErreurApi(404, "Compte introuvable.");
 
-    if (existant.role === "admin" && role !== "admin") {
-      const autres = await env.DB.prepare(
-        "SELECT COUNT(*) AS n FROM utilisateurs WHERE role = 'admin' AND id <> ?",
-      )
-        .bind(cible)
-        .first<Ligne>();
-      if (!autres?.n) throw new ErreurApi(409, "Impossible de retirer le dernier administrateur.");
+    if (roleDemande === "admin" || existant.role === "admin") {
+      throw new ErreurApi(403, "Le rôle administrateur ne peut pas être modifié depuis l'interface.");
     }
+    if (cible === u.id) throw new ErreurApi(400, "Vous ne pouvez pas modifier votre propre rôle.");
+    const role = roleDemande as Role;
 
     const requetes = [
       env.DB.prepare("UPDATE utilisateurs SET role = ? WHERE id = ?").bind(role, cible),
@@ -1617,11 +1583,19 @@ export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
 
-    if (!url.pathname.startsWith("/api/")) {
-      return env.ASSETS.fetch(req);
-    }
-
     try {
+      if (url.pathname.replace(/\/+$/, "") === "/admin/dashboard") {
+        const utilisateur = await utilisateurCourant(env, req);
+        if (!utilisateur) {
+          return Response.redirect(new URL("/admin/login", url).toString(), 302);
+        }
+        exiger(utilisateur, "admin");
+      }
+
+      if (!url.pathname.startsWith("/api/")) {
+        return env.ASSETS.fetch(req);
+      }
+
       return await route(req, env, url);
     } catch (e) {
       if (e instanceof ErreurApi) return erreur(e.statut, e.message, e.details);

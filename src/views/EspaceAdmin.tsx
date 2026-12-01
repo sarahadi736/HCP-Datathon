@@ -6,6 +6,7 @@ import { Avatar, Icon } from "../components/Icons";
 import { Localiser } from "../i18n";
 
 type EntrepriseAdmin = Entreprise & { email: string; creeLe: string };
+type RoleModifiable = Exclude<Role, "admin">;
 
 const LABELS_ROLE: Record<Role, string> = {
   candidat: "Candidat",
@@ -18,7 +19,7 @@ export default function EspaceAdmin() {
   const [entreprises, setEntreprises] = useState<EntrepriseAdmin[]>([]);
   const [comptes, setComptes] = useState<CompteAdmin[]>([]);
   const [rechercheCompte, setRechercheCompte] = useState("");
-  const [rolesChoisis, setRolesChoisis] = useState<Record<string, Role>>({});
+  const [rolesChoisis, setRolesChoisis] = useState<Record<string, RoleModifiable>>({});
   const [stats, setStats] = useState<{
     comptes: Record<string, number>;
     offres: Record<string, number>;
@@ -50,7 +51,7 @@ export default function EspaceAdmin() {
     void charger();
   }, [charger]);
 
-  async function appliquerRole(compte: CompteAdmin, role: Role) {
+  async function appliquerRole(compte: CompteAdmin, role: RoleModifiable) {
     setErreur(null);
     try {
       await api.changerRole(compte.id, role);
@@ -211,7 +212,7 @@ export default function EspaceAdmin() {
 
       <Card
         title="Comptes de la plateforme"
-        sub="Seul un administrateur peut nommer un autre administrateur ; chaque changement est journalisé."
+        sub="Les comptes administrateur sont gérés par provisionnement serveur ; les changements de rôle des autres comptes sont journalisés."
         flush
       >
         <div style={{ padding: 16 }}>
@@ -253,25 +254,30 @@ export default function EspaceAdmin() {
                         </td>
                         <td className="nowrap">{new Date(c.creeLe).toLocaleDateString("fr-FR")}</td>
                         <td>
-                          <select
-                            className="select"
-                            value={choisi}
-                            disabled={soiMeme}
-                            onChange={(e) =>
-                              setRolesChoisis({ ...rolesChoisis, [c.id]: e.target.value as Role })
-                            }
-                          >
-                            {(
-                              ["candidat", "recruteur", "admin"] as Role[]
-                            ).map((r) => (
-                              <option key={r} value={r}>{LABELS_ROLE[r]}</option>
-                            ))}
-                          </select>
+                          {c.role === "admin" ? (
+                            <span className="small muted">Provisionnement serveur uniquement</span>
+                          ) : (
+                            <select
+                              className="select"
+                              value={choisi}
+                              disabled={soiMeme}
+                              onChange={(e) =>
+                                setRolesChoisis({
+                                  ...rolesChoisis,
+                                  [c.id]: e.target.value as RoleModifiable,
+                                })
+                              }
+                            >
+                              {(["candidat", "recruteur"] as const).map((r) => (
+                                <option key={r} value={r}>{LABELS_ROLE[r]}</option>
+                              ))}
+                            </select>
+                          )}
                         </td>
                         <td>
                           <button
                             className="btn"
-                            disabled={soiMeme || choisi === c.role}
+                            disabled={soiMeme || c.role === "admin" || choisi === c.role}
                             onClick={() => void appliquerRole(c, choisi)}
                           >
                             Appliquer

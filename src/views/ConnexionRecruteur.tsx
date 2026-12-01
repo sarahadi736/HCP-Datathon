@@ -9,12 +9,10 @@ type Mode = "connexion" | "inscription";
 export default function ConnexionRecruteur({
   onConnecte,
   onVersCandidat,
-  onVersAdmin,
   modeInitial = "connexion",
 }: {
   onConnecte: (role: Role) => void;
   onVersCandidat: () => void;
-  onVersAdmin: () => void;
   modeInitial?: Mode;
 }) {
   const { rafraichir } = useSession();
@@ -217,9 +215,6 @@ export default function ConnexionRecruteur({
         <div className="auth-recruteur-liens">
           <button type="button" onClick={onVersCandidat}>
             Je cherche un emploi → <strong>Espace candidat</strong>
-          </button>
-          <button type="button" onClick={onVersAdmin}>
-            Accès administration →
           </button>
         </div>
       </div>

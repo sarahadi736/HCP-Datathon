@@ -27,7 +27,15 @@ type ViewKey =
   | "connexion-candidat"
   | "connexion-recruteur"
   | "connexion-admin"
+  | "admin-dashboard"
   | "espace";
+
+function vueDepuisUrl(): ViewKey {
+  const chemin = window.location.pathname.replace(/\/+$/, "") || "/";
+  if (chemin === "/admin/login") return "connexion-admin";
+  if (chemin === "/admin/dashboard") return "admin-dashboard";
+  return "accueil";
+}
 
 const SECTIONS: Record<Role, SectionEspace[]> = {
   candidat: [
@@ -60,17 +68,37 @@ const TITRE_ROLE: Record<Role, string> = {
 };
 
 function Coque() {
-  const { session, deconnexion } = useSession();
+  const { session, chargement: chargementSession, deconnexion } = useSession();
   const [data, setData] = useState<Dataset | null>(null);
   const [geo, setGeo] = useState<GeoJSON.FeatureCollection | null>(null);
   const [offresMarche, setOffresMarche] = useState<OffresMarche | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [view, setView] = useState<ViewKey>("accueil");
+  const [view, setView] = useState<ViewKey>(vueDepuisUrl);
   const [section, setSection] = useState("tableau");
   const [modeDemande, setModeDemande] = useState<"connexion" | "inscription">("connexion");
   const [secteurInitial, setSecteurInitial] = useState<string | undefined>();
 
   const role: Role | null = session?.utilisateur?.role ?? null;
+
+  useEffect(() => {
+    const chemin =
+      view === "connexion-admin"
+        ? "/admin/login"
+        : view === "admin-dashboard"
+          ? "/admin/dashboard"
+          : window.location.pathname.startsWith("/admin/")
+            ? "/"
+            : null;
+    if (chemin && window.location.pathname !== chemin) {
+      window.history.pushState(null, "", chemin);
+    }
+  }, [view]);
+
+  useEffect(() => {
+    const synchroniserVue = () => setView(vueDepuisUrl());
+    window.addEventListener("popstate", synchroniserVue);
+    return () => window.removeEventListener("popstate", synchroniserVue);
+  }, []);
 
   useEffect(() => {
     loadData()
@@ -85,11 +113,20 @@ function Coque() {
   }, []);
 
   useEffect(() => {
-    if (role && view.startsWith("connexion")) {
-      setView("espace");
+    if (role && view.startsWith("connexion") && view !== "connexion-admin") {
+      setView(role === "admin" ? "admin-dashboard" : "espace");
       setSection("tableau");
     }
   }, [role, view]);
+
+  useEffect(() => {
+    if (view === "connexion-admin" && role === "admin") {
+      setView("admin-dashboard");
+      setSection("tableau");
+    } else if (view === "admin-dashboard" && !chargementSession && role !== "admin") {
+      setView("connexion-admin");
+    }
+  }, [chargementSession, role, view]);
 
   const nomEspace = useMemo(() => {
     if (role === "candidat" && session?.profil) {
@@ -138,9 +175,9 @@ function Coque() {
     setView("territoires");
   }
 
-  function connecte() {
+  function connecte(roleConnecte: Role) {
     setSection("tableau");
-    setView("espace");
+    setView(roleConnecte === "admin" ? "admin-dashboard" : "espace");
   }
 
   async function quitter() {
@@ -168,7 +205,27 @@ function Coque() {
     </>
   ) : null;
 
-  if (view === "espace" && role && data) {
+  if (
+    (view === "espace" && role) ||
+    (view === "admin-dashboard" && role === "admin")
+  ) {
+    if (!data) {
+      return error ? (
+        <main className="container">
+          <div className="card">
+            <div className="card-body">
+              <p className="strong">Impossible de charger les données.</p>
+              <p className="small muted">{error}</p>
+            </div>
+          </div>
+        </main>
+      ) : (
+        <div className="loader">
+          <div className="spinner" />
+          Chargement des données territoriales…
+        </div>
+      );
+    }
     return (
       <EspaceLayout
         sections={SECTIONS[role]}
@@ -196,7 +253,7 @@ function Coque() {
   return (
     <Localiser>
     <div className={`app ${view === "accueil" ? "app--hero" : ""}`}>
-      <header className="topbar">
+      {view !== "connexion-admin" && view !== "admin-dashboard" && <header className="topbar">
         <div className="topbar-inner">
           <button
             className="logo-bouton"
@@ -257,7 +314,7 @@ function Coque() {
                 className="user-chip"
                 onClick={() => {
                   setSection("tableau");
-                  setView("espace");
+                  setView(role === "admin" ? "admin-dashboard" : "espace");
                 }}
               >
                 <span className="dot" />
@@ -270,9 +327,15 @@ function Coque() {
             )}
           </div>
         </div>
-      </header>
+      </header>}
 
-      {error && (
+      {view === "connexion-admin" && (
+        <main className="admin-login-main">
+          <ConnexionAdmin onConnecte={connecte} />
+        </main>
+      )}
+
+      {view !== "connexion-admin" && error && (
         <main className="container">
           <div className="card">
             <div className="card-body">
@@ -287,14 +350,14 @@ function Coque() {
         </main>
       )}
 
-      {!error && (!data || !geo) && (
+      {view !== "connexion-admin" && !error && (!data || !geo) && (
         <div className="loader">
           <div className="spinner" />
           Chargement des données territoriales…
         </div>
       )}
 
-      {!error && data && geo && view === "accueil" && (
+      {view !== "connexion-admin" && !error && data && geo && view === "accueil" && (
         <main>
           <Accueil
             data={data}
@@ -312,7 +375,7 @@ function Coque() {
         </main>
       )}
 
-      {!error && data && geo && view !== "accueil" && (
+      {view !== "connexion-admin" && !error && data && geo && view !== "accueil" && (
         <main className="container">
           {view === "territoires" && (
             <Territoires data={data} geo={geo} initialSecteur={secteurInitial} />
@@ -326,7 +389,6 @@ function Coque() {
               modeInitial={modeDemande}
               onConnecte={connecte}
               onVersRecruteur={() => ouvrirConnexion("recruteur")}
-              onVersAdmin={() => ouvrirConnexion("admin")}
             />
           )}
           {view === "connexion-recruteur" && (
@@ -334,26 +396,20 @@ function Coque() {
               modeInitial={modeDemande}
               onConnecte={connecte}
               onVersCandidat={() => ouvrirConnexion("candidat")}
-              onVersAdmin={() => ouvrirConnexion("admin")}
-            />
-          )}
-          {view === "connexion-admin" && (
-            <ConnexionAdmin
-              onConnecte={connecte}
-              onVersCandidat={() => ouvrirConnexion("candidat")}
-              onVersRecruteur={() => ouvrirConnexion("recruteur")}
             />
           )}
 
-          <footer className="footer">
-            <span>
-              ATNM · {data.meta.version} · {data.meta.genere_le}
-            </span>
-            <span>
-              Sources : HCP (RGPH 2024, enquête emploi) · geoBoundaries (ODbL) · offres ReKrute et
-              Emploi.ma (collecte publique)
-            </span>
-          </footer>
+          {view !== "admin-dashboard" && (
+            <footer className="footer">
+              <span>
+                ATNM · {data.meta.version} · {data.meta.genere_le}
+              </span>
+              <span>
+                Sources : HCP (RGPH 2024, enquête emploi) · geoBoundaries (ODbL) · offres ReKrute et
+                Emploi.ma (collecte publique)
+              </span>
+            </footer>
+          )}
         </main>
       )}
     </div>

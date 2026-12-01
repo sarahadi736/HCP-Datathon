@@ -64,4 +64,4 @@ if (process.env.ATNM_ADMIN_PASSWORD) {
   console.log(`  mot de passe : ${motDePasse}`);
   console.log("  (affiché une seule fois — notez-le maintenant)");
 }
-console.log("\nLes autres administrateurs peuvent être nommés depuis l'espace Administration.\n");
+console.log("\nLes autres comptes administrateurs doivent aussi être provisionnés côté serveur.\n");

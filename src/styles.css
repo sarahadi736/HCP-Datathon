@@ -1686,6 +1686,10 @@ textarea.input { resize: vertical; line-height: 1.55; }
 }
 
 /* --- administration --- */
+.admin-login-main {
+  min-height: 100vh; display: grid; place-items: center; padding: 24px;
+}
+.admin-login-main > .view { width: min(100%, 1320px); }
 .auth-admin {
   background:
     radial-gradient(900px 420px at 50% -20%, rgba(240, 201, 135, 0.18), transparent 65%),

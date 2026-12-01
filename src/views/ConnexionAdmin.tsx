@@ -1,60 +1,34 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { api, ErreurApi, type Role } from "../api";
+import { useState, type FormEvent } from "react";
+import { api, ErreurApi } from "../api";
 import { useSession } from "../session";
 import { Icon } from "../components/Icons";
 import { Localiser } from "../i18n";
 
-type Mode = "connexion" | "inscription";
-
 export default function ConnexionAdmin({
   onConnecte,
-  onVersCandidat,
-  onVersRecruteur,
 }: {
-  onConnecte: (role: Role) => void;
-  onVersCandidat: () => void;
-  onVersRecruteur: () => void;
+  onConnecte: (role: "admin") => void;
 }) {
   const { rafraichir } = useSession();
-  const [mode, setMode] = useState<Mode>("connexion");
-  const [initRequise, setInitRequise] = useState(false);
   const [email, setEmail] = useState("");
   const [motDePasse, setMotDePasse] = useState("");
   const [erreur, setErreur] = useState<string | null>(null);
   const [envoi, setEnvoi] = useState(false);
-
-  // L'administration n'a pas d'inscription publique : l'initialisation n'est
-  // proposée que tant qu'aucun compte administrateur n'existe.
-  useEffect(() => {
-    api
-      .etatAdmin()
-      .then((r) => setInitRequise(r.initialisationRequise))
-      .catch(() => setInitRequise(false));
-  }, []);
 
   async function soumettre(evenement: FormEvent) {
     evenement.preventDefault();
     setErreur(null);
     setEnvoi(true);
     try {
-      if (mode === "inscription" && initRequise) {
-        const { utilisateur } = await api.creerAdminInitial(email, motDePasse);
-        await rafraichir();
-        setInitRequise(false);
-        onConnecte(utilisateur.role);
-      } else {
-        const { utilisateur } = await api.connexion(email, motDePasse);
-        await rafraichir();
-        onConnecte(utilisateur.role);
-      }
+      const { utilisateur } = await api.connexionAdmin(email, motDePasse);
+      await rafraichir();
+      onConnecte(utilisateur.role);
     } catch (e) {
       setErreur(e instanceof ErreurApi ? e.message : "Connexion impossible, réessayez.");
     } finally {
       setEnvoi(false);
     }
   }
-
-  const initialisation = mode === "inscription" && initRequise;
 
   return (
     <Localiser>
@@ -72,33 +46,9 @@ export default function ConnexionAdmin({
           </div>
 
           <p className="auth-admin-texte">
-            {initialisation
-              ? "Aucun administrateur n'existe encore. Ce premier compte ouvrira la console : vérification des recruteurs et des entreprises."
-              : "Accès réservé aux administrateurs. Vous y vérifiez les entreprises et les recruteurs avant leur accès aux profils."}
+            Accès réservé aux administrateurs. Vous y vérifiez les entreprises et les recruteurs
+            avant leur accès aux profils.
           </p>
-
-          {initRequise && (
-            <div className="tabs">
-              <button
-                className={mode === "connexion" ? "active" : ""}
-                onClick={() => {
-                  setMode("connexion");
-                  setErreur(null);
-                }}
-              >
-                Connexion
-              </button>
-              <button
-                className={mode === "inscription" ? "active" : ""}
-                onClick={() => {
-                  setMode("inscription");
-                  setErreur(null);
-                }}
-              >
-                Initialisation
-              </button>
-            </div>
-          )}
 
           <form className="stack" onSubmit={soumettre}>
             <label className="field">
@@ -118,10 +68,9 @@ export default function ConnexionAdmin({
               <input
                 className="input"
                 type="password"
-                autoComplete={initialisation ? "new-password" : "current-password"}
+                autoComplete="current-password"
                 value={motDePasse}
                 onChange={(e) => setMotDePasse(e.target.value)}
-                minLength={initialisation ? 8 : undefined}
                 required
               />
             </label>
@@ -129,32 +78,13 @@ export default function ConnexionAdmin({
             {erreur && <p className="small error-text" role="alert">{erreur}</p>}
 
             <button className="btn primary" type="submit" disabled={envoi}>
-              {envoi
-                ? "Traitement…"
-                : initialisation
-                  ? "Créer l'administrateur"
-                  : "Ouvrir la console"}
+              {envoi ? "Vérification…" : "Ouvrir le tableau de bord"}
             </button>
           </form>
 
           <div className="auth-admin-note">
-            {initialisation ? (
-              <>L'opération est journalisée et l'initialisation ne sera plus proposée ensuite.</>
-            ) : (
-              <>
-                Aucune inscription publique. Le compte est créé par la plateforme
-                (<code>npm run admin:create</code>) ou nommé par un administrateur en place.
-              </>
-            )}
-          </div>
-
-          <div className="auth-admin-liens">
-            <button type="button" onClick={onVersCandidat}>
-              Espace candidat
-            </button>
-            <button type="button" onClick={onVersRecruteur}>
-              Espace entreprise
-            </button>
+            Aucun compte administrateur ne peut être créé depuis cette page. La création est
+            réservée au provisionnement serveur (<code>npm run admin:create</code>).
           </div>
         </div>
       </div>
