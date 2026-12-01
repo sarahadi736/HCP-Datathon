@@ -6,9 +6,9 @@ import ReseauFormation from "./territoires/ReseauFormation";
 import Prospectives from "./Prospectives";
 import { Localiser } from "../i18n";
 
-type Onglet = "carte" | "competences" | "reseau" | "prospectives";
+export type OngletTerritoire = "carte" | "competences" | "reseau" | "prospectives";
 
-const ONGLETS: { cle: Onglet; label: string }[] = [
+const ONGLETS: { cle: OngletTerritoire; label: string }[] = [
   { cle: "carte", label: "Carte & statistiques" },
   { cle: "competences", label: "Compétences" },
   { cle: "reseau", label: "Réseau & formation régionale" },
@@ -19,12 +19,18 @@ export default function Territoires({
   data,
   geo,
   initialSecteur,
+  initialOnglet,
+  initialProvince,
 }: {
   data: Dataset;
   geo: GeoJSON.FeatureCollection;
   initialSecteur?: string;
+  initialOnglet?: OngletTerritoire;
+  initialProvince?: string;
 }) {
-  const [onglet, setOnglet] = useState<Onglet>(initialSecteur ? "competences" : "carte");
+  const [onglet, setOnglet] = useState<OngletTerritoire>(
+    initialOnglet ?? (initialSecteur ? "competences" : "carte"),
+  );
 
   return (
     <Localiser>
@@ -62,7 +68,9 @@ export default function Territoires({
         role="tabpanel"
         aria-labelledby={`territoires-tab-${onglet}`}
       >
-        {onglet === "carte" && <CarteStatistiques data={data} geo={geo} />}
+        {onglet === "carte" && (
+          <CarteStatistiques data={data} geo={geo} initialProvince={initialProvince} />
+        )}
         {onglet === "competences" && <Competences data={data} initialSecteur={initialSecteur} />}
         {onglet === "reseau" && <ReseauFormation data={data} />}
         {onglet === "prospectives" && <Prospectives data={data} />}

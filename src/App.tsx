@@ -15,6 +15,7 @@ import { EspaceLayout, type SectionEspace } from "./components/EspaceLayout";
 import Background3D from "./components/Background3D";
 import { Icon } from "./components/Icons";
 import { Logo } from "./components/Logo";
+import Footer from "./components/Footer";
 import ChatbotFlottant from "./components/ChatbotFlottant";
 import type { Role } from "./api";
 import { FournisseurLangue, Localiser, SelecteurLangue, useLangue } from "./i18n";
@@ -29,6 +30,13 @@ type ViewKey =
   | "connexion-admin"
   | "admin-dashboard"
   | "espace";
+
+type OngletTerritoire = "carte" | "competences" | "reseau" | "prospectives";
+type NavigationTerritoire = {
+  onglet?: OngletTerritoire;
+  secteur?: string;
+  province?: string;
+};
 
 function vueDepuisUrl(): ViewKey {
   const chemin = window.location.pathname.replace(/\/+$/, "") || "/";
@@ -76,9 +84,16 @@ function Coque() {
   const [view, setView] = useState<ViewKey>(vueDepuisUrl);
   const [section, setSection] = useState("tableau");
   const [modeDemande, setModeDemande] = useState<"connexion" | "inscription">("connexion");
-  const [secteurInitial, setSecteurInitial] = useState<string | undefined>();
+  const [territoireInitial, setTerritoireInitial] = useState<NavigationTerritoire>({});
 
   const role: Role | null = session?.utilisateur?.role ?? null;
+
+  function remonterPage() {
+    if (window.location.hash) {
+      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+    }
+    window.scrollTo(0, 0);
+  }
 
   useEffect(() => {
     const chemin =
@@ -161,18 +176,45 @@ function Coque() {
   }
 
   function ouvrirInscription(r: Role) {
+    setTerritoireInitial({});
     setModeDemande("inscription");
     setView(vueConnexion(r));
+    remonterPage();
   }
 
   function ouvrirConnexion(r: Role = "candidat") {
+    setTerritoireInitial({});
     setModeDemande("connexion");
     setView(vueConnexion(r));
+    remonterPage();
+  }
+
+  function ouvrirTerritoires(initial: NavigationTerritoire = {}) {
+    setTerritoireInitial(initial);
+    setView("territoires");
+    remonterPage();
   }
 
   function ouvrirMetiers(secteur: string) {
-    setSecteurInitial(secteur);
-    setView("territoires");
+    ouvrirTerritoires({ onglet: "competences", secteur });
+  }
+
+  function ouvrirOffres() {
+    setTerritoireInitial({});
+    setView("offres");
+    remonterPage();
+  }
+
+  function ouvrirAccueil() {
+    setTerritoireInitial({});
+    setView("accueil");
+    remonterPage();
+  }
+
+  function ouvrirAssistant() {
+    setTerritoireInitial({});
+    setView("assistant");
+    remonterPage();
   }
 
   function connecte(roleConnecte: Role) {
@@ -182,7 +224,7 @@ function Coque() {
 
   async function quitter() {
     await deconnexion();
-    setView("accueil");
+    ouvrirAccueil();
   }
 
   const contenuEspace = role ? (
@@ -194,8 +236,8 @@ function Coque() {
           offresMarche={offresMarche}
           section={section}
           onSection={setSection}
-          onAllerOffres={() => setView("offres")}
-          onAllerTerritoires={() => setView("territoires")}
+          onAllerOffres={ouvrirOffres}
+          onAllerTerritoires={() => ouvrirTerritoires()}
         />
       )}
       {section !== "assistant" && role === "recruteur" && (
@@ -241,9 +283,9 @@ function Coque() {
         sousTitre={sousTitreEspace}
         tone={role}
         image={role === "recruteur" ? "/images/entreprise.jpg" : undefined}
-        onRetour={() => setView("accueil")}
+        onRetour={ouvrirAccueil}
         onDeconnexion={() => void quitter()}
-        onAllerOffres={() => setView("offres")}
+        onAllerOffres={ouvrirOffres}
       >
         {contenuEspace}
       </EspaceLayout>
@@ -258,8 +300,7 @@ function Coque() {
           <button
             className="logo-bouton"
             onClick={() => {
-              setSecteurInitial(undefined);
-              setView("accueil");
+              ouvrirAccueil();
             }}
             aria-label="Retour à l'accueil"
             style={{ background: "none", border: 0, padding: 0 }}
@@ -270,29 +311,20 @@ function Coque() {
           <nav className="mainnav" aria-label="Navigation principale">
             <button
               className={view === "accueil" ? "active" : ""}
-              onClick={() => {
-                setSecteurInitial(undefined);
-                setView("accueil");
-              }}
+              onClick={ouvrirAccueil}
             >
               Accueil
             </button>
             <button
               className={view === "territoires" ? "active" : ""}
-              onClick={() => {
-                setSecteurInitial(undefined);
-                setView("territoires");
-              }}
+              onClick={() => ouvrirTerritoires()}
             >
               Territoires & Analyses
             </button>
-            <button className={view === "offres" ? "active" : ""} onClick={() => {
-              setSecteurInitial(undefined);
-              setView("offres");
-            }}>
+            <button className={view === "offres" ? "active" : ""} onClick={ouvrirOffres}>
               Offres d'emploi
             </button>
-            <button className={view === "assistant" ? "active" : ""} onClick={() => setView("assistant")}>
+            <button className={view === "assistant" ? "active" : ""} onClick={ouvrirAssistant}>
               Votre assistant ATLAS
             </button>
           </nav>
@@ -301,10 +333,7 @@ function Coque() {
             <SelecteurLangue />
             <button
               className="topbar-round"
-              onClick={() => {
-                setSecteurInitial(undefined);
-                setView("offres");
-              }}
+              onClick={ouvrirOffres}
               aria-label="Rechercher une offre"
             >
               <Icon name="search" size={18} />
@@ -362,23 +391,37 @@ function Coque() {
           <Accueil
             data={data}
             onEspace={ouvrirInscription}
-            onOffres={() => {
-              setSecteurInitial(undefined);
-              setView("offres");
-            }}
-            onExplorer={() => {
-              setSecteurInitial(undefined);
-              setView("territoires");
-            }}
+            onOffres={ouvrirOffres}
+            onExplorer={() => ouvrirTerritoires()}
             onVoirMetiers={ouvrirMetiers}
           />
         </main>
       )}
 
+      {view === "accueil" && !error && data && geo && (
+        <Footer
+          variant="full"
+          onAccueil={ouvrirAccueil}
+          onTerritoires={() => ouvrirTerritoires()}
+          onProvince={(province) => ouvrirTerritoires({ onglet: "carte", province })}
+          onCompetences={(secteur) => ouvrirTerritoires({ onglet: "competences", secteur })}
+          onFormation={() => ouvrirTerritoires({ onglet: "reseau" })}
+          onOffres={ouvrirOffres}
+          onInscription={ouvrirInscription}
+          onAssistant={ouvrirAssistant}
+        />
+      )}
+
       {view !== "connexion-admin" && !error && data && geo && view !== "accueil" && (
         <main className="container">
           {view === "territoires" && (
-            <Territoires data={data} geo={geo} initialSecteur={secteurInitial} />
+            <Territoires
+              data={data}
+              geo={geo}
+              initialSecteur={territoireInitial.secteur}
+              initialOnglet={territoireInitial.onglet}
+              initialProvince={territoireInitial.province}
+            />
           )}
           {view === "offres" && (
             <Offres data={data} offresMarche={offresMarche} onConnexion={ouvrirConnexion} />
@@ -400,15 +443,7 @@ function Coque() {
           )}
 
           {view !== "admin-dashboard" && (
-            <footer className="footer">
-              <span>
-                ATNM · {data.meta.version} · {data.meta.genere_le}
-              </span>
-              <span>
-                Sources : HCP (RGPH 2024, enquête emploi) · geoBoundaries (ODbL) · offres ReKrute et
-                Emploi.ma (collecte publique)
-              </span>
-            </footer>
+            <Footer variant="compact" version={data.meta.version} generatedAt={data.meta.genere_le} />
           )}
         </main>
       )}

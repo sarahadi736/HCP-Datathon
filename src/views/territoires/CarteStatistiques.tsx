@@ -18,15 +18,19 @@ import { Localiser, traduire } from "../../i18n";
 export default function CarteStatistiques({
   data,
   geo,
+  initialProvince,
 }: {
   data: Dataset;
   geo: GeoJSON.FeatureCollection;
+  initialProvince?: string;
 }) {
   const [indicateur, setIndicateur] = useState<IndicateurKey>("chomage");
   const [annee, setAnnee] = useState<number>(data.meta.annee_reference);
   const [code, setCode] = useState(
-    [...data.provinces].sort((a, b) => (b.dernier.taux_chomage ?? 0) - (a.dernier.taux_chomage ?? 0))[0]
-      .code,
+    data.provinces.find((province) => province.code === initialProvince)?.code ??
+      [...data.provinces].sort(
+        (a, b) => (b.dernier.taux_chomage ?? 0) - (a.dernier.taux_chomage ?? 0),
+      )[0].code,
   );
 
   const meta = INDICATEURS.find((i) => i.key === indicateur)!;
