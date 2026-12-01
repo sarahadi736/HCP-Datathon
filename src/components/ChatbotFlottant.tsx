@@ -7,6 +7,7 @@ import {
 } from "../api";
 import { Icon } from "./Icons";
 import { useAssistantSpeech } from "../hooks/useAssistantSpeech";
+import { Localiser, traduire } from "../i18n";
 
 type MessageWidget = MessageAssistant & { response?: ReponseAssistant };
 type LangueWidget = "fr-FR" | "ar-MA" | "darija";
@@ -47,13 +48,14 @@ type FenetreVocale = Window & {
 
 const ACCUEIL: MessageWidget = {
   role: "assistant",
-  content: "Bonjour ! Je peux vous aider à trouver un métier, une formation ou une offre dans la région.",
+  content: "Bonjour ! Je peux répondre à vos questions sur les données HCP, les métiers, les formations et les offres de la région. Les recruteurs connectés peuvent aussi me questionner sur leur entreprise et leurs offres.",
 };
 
 const SUGGESTIONS = [
   "Je cherche un emploi",
   "Quels métiers correspondent à mes compétences ?",
   "Quelles formations existent près de chez moi ?",
+  "Que disent les données HCP sur mon secteur ?",
 ];
 
 export default function ChatbotFlottant() {
@@ -175,6 +177,7 @@ export default function ChatbotFlottant() {
   }
 
   return (
+    <Localiser>
     <div className="chatbot-flottant">
       {ouvert && (
         <section className="chatbot-fenetre" role="dialog" aria-label="Chatbot ATLAS">
@@ -236,7 +239,7 @@ export default function ChatbotFlottant() {
                   }
                 }}
               />
-              <span>J'accepte l'envoi de mes messages et des réponses à lire à Gemini. Pour la dictée, le navigateur peut transmettre l'audio à son service de reconnaissance. Avec l'offre gratuite, Google peut utiliser les contenus envoyés à Gemini pour améliorer ses produits. ATNM ne conserve pas cette conversation.</span>
+              <span>J'accepte l'envoi de mes messages et des données territoriales publiques HCP à Gemini. Si je suis connecté comme recruteur, la fiche synthétique de mon entreprise, ses offres publiées et le nombre agrégé de candidatures peuvent aussi être transmis. Pour la dictée, le navigateur peut transmettre l'audio à son service de reconnaissance. Avec l'offre gratuite, Google peut utiliser les contenus envoyés à Gemini pour améliorer ses produits. ATNM ne conserve pas cette conversation.</span>
             </label>
             <div className="chatbot-commandes">
               <select aria-label="Langue de dictée" value={langue} onChange={(event) => setLangue(event.target.value as LangueWidget)}>
@@ -282,20 +285,23 @@ export default function ChatbotFlottant() {
         {ouvert ? <span aria-hidden="true">×</span> : <Icon name="chat" size={27} />}
       </button>
     </div>
+    </Localiser>
   );
 }
 
 function References({ response }: { response: ReponseAssistant }) {
   const suggestions = [
     ...response.offers.platform.slice(0, 2).map((offre) => `${offre.titre} · ${offre.ville}`),
-    ...response.professions.slice(0, 2).map((metier) => `${metier.nom} · ${metier.secteur}`),
-    ...response.trainings.slice(0, 2).map((formation) => `${formation.organisme} · ${formation.province}`),
+    ...response.professions.slice(0, 2).map((metier) => `${traduire(metier.nom)} · ${traduire(metier.secteur)}`),
+    ...response.trainings.slice(0, 2).map((formation) => `${formation.organisme} · ${traduire(formation.province)}`),
     ...response.offers.market.slice(0, 2).map((offre) => `${offre.titre} · ${offre.ville} · ${offre.source}`),
   ].slice(0, 3);
   if (suggestions.length === 0) return null;
   return (
+    <Localiser>
     <ul className="chatbot-references">
       {suggestions.map((suggestion) => <li key={suggestion}>{suggestion}</li>)}
     </ul>
+    </Localiser>
   );
 }

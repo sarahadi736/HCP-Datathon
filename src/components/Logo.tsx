@@ -1,3 +1,5 @@
+import { Localiser } from "../i18n";
+
 export function Logo({
   clair = false,
   sousTitre = true,
@@ -8,6 +10,7 @@ export function Logo({
   const trait = clair ? "#ffffff" : "#0e2a4d";
   const accent = clair ? "#7dd3c8" : "#0e9f8a";
   return (
+    <Localiser>
     <span className={`logo ${clair ? "logo--clair" : ""}`}>
       <svg className="logo-mark" viewBox="0 0 64 56" aria-hidden="true">
         <path
@@ -31,5 +34,6 @@ export function Logo({
         {sousTitre && <span className="logo-sub">Atlas des Talents du Nord du Maroc</span>}
       </span>
     </span>
+    </Localiser>
   );
 }

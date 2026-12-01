@@ -17,6 +17,7 @@ import { Icon } from "./components/Icons";
 import { Logo } from "./components/Logo";
 import ChatbotFlottant from "./components/ChatbotFlottant";
 import type { Role } from "./api";
+import { FournisseurLangue, Localiser, SelecteurLangue, useLangue } from "./i18n";
 
 type ViewKey =
   | "accueil"
@@ -153,6 +154,7 @@ function Coque() {
       {section !== "assistant" && role === "candidat" && (
         <EspaceCandidat
           data={data!}
+          offresMarche={offresMarche}
           section={section}
           onSection={setSection}
           onAllerOffres={() => setView("offres")}
@@ -184,6 +186,7 @@ function Coque() {
         image={role === "recruteur" ? "/images/entreprise.jpg" : undefined}
         onRetour={() => setView("accueil")}
         onDeconnexion={() => void quitter()}
+        onAllerOffres={() => setView("offres")}
       >
         {contenuEspace}
       </EspaceLayout>
@@ -191,6 +194,7 @@ function Coque() {
   }
 
   return (
+    <Localiser>
     <div className={`app ${view === "accueil" ? "app--hero" : ""}`}>
       <header className="topbar">
         <div className="topbar-inner">
@@ -232,11 +236,12 @@ function Coque() {
               Offres d'emploi
             </button>
             <button className={view === "assistant" ? "active" : ""} onClick={() => setView("assistant")}>
-              ATLAS
+              Votre assistant ATLAS
             </button>
           </nav>
 
           <div className="topbar-actions">
+            <SelecteurLangue />
             <button
               className="topbar-round"
               onClick={() => {
@@ -352,17 +357,27 @@ function Coque() {
         </main>
       )}
     </div>
+    </Localiser>
+  );
+}
+
+function AppInteractive() {
+  const { langue } = useLangue();
+  return (
+    <div className="app-locale" data-langue={langue}>
+      <Background3D />
+      <Coque />
+      <ChatbotFlottant />
+    </div>
   );
 }
 
 export default function App() {
   return (
     <FournisseurSession>
-      <>
-        <Background3D />
-        <Coque />
-        <ChatbotFlottant />
-      </>
+      <FournisseurLangue>
+        <AppInteractive />
+      </FournisseurLangue>
     </FournisseurSession>
   );
 }

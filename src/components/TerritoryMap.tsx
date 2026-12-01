@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import L from "leaflet";
+import { Localiser, traduire, useLangue } from "../i18n";
 
 const RAMP = ["#dceaf0", "#b8d6e0", "#8dbccb", "#5d9fb2", "#2f7f96", "#0e7c86", "#0a5f6b"];
 
@@ -15,6 +16,7 @@ type Props = {
 };
 
 export default function TerritoryMap({ geo, values, names, selected, onSelect, title, subtitle, format }: Props) {
+  const { langue } = useLangue();
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerRef = useRef<L.GeoJSON | null>(null);
@@ -70,7 +72,7 @@ export default function TerritoryMap({ geo, values, names, selected, onSelect, t
       },
       onEachFeature: (feature, lyr) => {
         const code = (feature.properties as { code: string }).code;
-        const name = names[code] ?? code;
+        const name = traduire(names[code] ?? code);
         lyr.bindTooltip(`${name} : ${format(values[code] ?? null)}`, {
           className: "province-tip",
           sticky: true,
@@ -90,9 +92,10 @@ export default function TerritoryMap({ geo, values, names, selected, onSelect, t
       },
     }).addTo(map);
     layerRef.current = layer;
-  }, [geo, values, names, selected, min, max, format]);
+  }, [geo, values, names, selected, min, max, format, langue]);
 
   return (
+    <Localiser>
     <div className="map-wrap">
       <div className="card-head">
         <div>
@@ -111,5 +114,6 @@ export default function TerritoryMap({ geo, values, names, selected, onSelect, t
       </div>
       <div ref={containerRef} className="map" role="img" aria-label={`Carte : ${title}`} />
     </div>
+    </Localiser>
   );
 }

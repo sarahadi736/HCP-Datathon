@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { api, ErreurApi, type Role } from "../api";
 import { useSession } from "../session";
 import { Icon } from "../components/Icons";
+import { Localiser } from "../i18n";
 
 type Mode = "connexion" | "inscription";
 
@@ -55,6 +56,7 @@ export default function ConnexionCandidat({
   }
 
   return (
+    <Localiser>
     <div className="view">
       <div className="connexion">
         <div className="connexion-visuel">
@@ -182,5 +184,6 @@ export default function ConnexionCandidat({
         </div>
       </div>
     </div>
+    </Localiser>
   );
 }

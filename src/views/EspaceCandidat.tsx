@@ -8,10 +8,11 @@ import {
   type Langue,
   type Offre,
 } from "../api";
-import type { Dataset } from "../data";
+import type { Dataset, OffreMarche, OffresMarche } from "../data";
 import { useSession } from "../session";
 import { Badge, Card, Empty, StatCard } from "../components/ui";
 import { Avatar, Icon } from "../components/Icons";
+import { Localiser, traduire } from "../i18n";
 
 const NIVEAUX_ETUDES = [
   "Sans diplôme",
@@ -40,6 +41,22 @@ const STATUTS: Record<string, { label: string; tone: "critical" | "warn" | "ok" 
 
 const normaliser = (v: string) =>
   v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+const MOTS_COURANTS = new Set([
+  "avec", "dans", "pour", "sur", "les", "des", "une", "aux", "est", "etre", "être",
+  "par", "plus", "moins", "poste", "offre", "emploi", "recherche", "cherche", "profil",
+  "experience", "expérience", "competence", "compétence", "niveau", "travail",
+]);
+
+function scoreOffreMarche(offre: OffreMarche, motsProfil: string[], lieu: string) {
+  const titre = normaliser(offre.titre).replace(/[^a-z0-9]+/g, " ");
+  const motsTitre = new Set(titre.split(" ").filter(Boolean));
+  const motsCorrespondants = motsProfil.filter((mot) => motsTitre.has(mot));
+  if (motsCorrespondants.length === 0) return 0;
+
+  const lieuCorrespond = lieu && normaliser(`${offre.ville} ${offre.province}`).includes(lieu);
+  return motsCorrespondants.length + (lieuCorrespond ? 0.5 : 0);
+}
 
 interface Brouillon {
   prenom: string;
@@ -87,12 +104,14 @@ const VIDE: Brouillon = {
 
 export default function EspaceCandidat({
   data,
+  offresMarche,
   section,
   onSection,
   onAllerOffres,
   onAllerTerritoires,
 }: {
   data: Dataset;
+  offresMarche: OffresMarche | null;
   section: string;
   onSection: (cle: string) => void;
   onAllerOffres: () => void;
@@ -186,6 +205,32 @@ export default function EspaceCandidat({
       .sort((a, b) => b.score - a.score || b.possedes - a.possedes)
       .slice(0, 6);
   }, [brouillon.competences, data.metiers]);
+
+  const offresMarcheRecommandees = useMemo(() => {
+    const textesProfil = [
+      brouillon.specialite,
+      brouillon.categorie,
+      brouillon.preferencesProfessionnelles,
+      ...brouillon.competences,
+      ...brouillon.experiences.map((experience) => experience.poste),
+      ...brouillon.secteurs.map(
+        (code) => data.secteurs.find((secteur) => secteur.code === code)?.nom ?? "",
+      ),
+    ];
+    const motsProfil = [...new Set(
+      textesProfil
+        .flatMap((texte) => normaliser(texte).replace(/[^a-z0-9]+/g, " ").split(" "))
+        .filter((mot) => mot.length >= 3 && !MOTS_COURANTS.has(mot)),
+    )];
+    const lieu = normaliser(brouillon.province || brouillon.ville);
+
+    return (offresMarche?.offres ?? [])
+      .map((offre) => ({ offre, score: scoreOffreMarche(offre, motsProfil, lieu) }))
+      .filter((resultat) => resultat.score > 0)
+      .sort((a, b) => b.score - a.score || a.offre.titre.localeCompare(b.offre.titre, "fr"))
+      .slice(0, 5)
+      .map(({ offre }) => offre);
+  }, [brouillon, data.secteurs, offresMarche]);
 
   function modifier<K extends keyof Brouillon>(cle: K, valeur: Brouillon[K]) {
     setBrouillon((b) => ({ ...b, [cle]: valeur }));
@@ -282,6 +327,7 @@ export default function EspaceCandidat({
   }
 
   return (
+    <Localiser>
     <div className="view">
       <div className="space-greeting">
         <Avatar
@@ -418,6 +464,53 @@ export default function EspaceCandidat({
               </div>
             </Card>
           </div>
+
+          <Card
+            title="Offres du marché correspondant à votre profil"
+            sub="Annonces externes à ATNM, recommandées selon les mots-clés de votre profil."
+          >
+            {offresMarcheRecommandees.length === 0 ? (
+              <Empty>
+                Aucune annonce externe ne correspond encore aux mots-clés de votre profil.
+                Ajoutez une spécialité ou des compétences pour recevoir des recommandations.
+              </Empty>
+            ) : (
+              <div>
+                {offresMarcheRecommandees.map((offre) => {
+                  let url: string | null = null;
+                  try {
+                    const candidate = new URL(offre.url);
+                    if (candidate.protocol === "https:" || candidate.protocol === "http:") {
+                      url = candidate.href;
+                    }
+                  } catch {
+                    url = null;
+                  }
+                  return (
+                    <div key={offre.id} className="offer-item">
+                      <span className="offer-logo">
+                        <Icon name="briefcase" size={20} />
+                      </span>
+                      <div className="offer-main">
+                        <div className="offer-titre">{offre.titre}</div>
+                        <div className="offer-meta">
+                          {offre.entreprise || "Entreprise non précisée"} · {offre.ville || "Lieu non précisé"}
+                        </div>
+                        <div className="offer-tags">
+                          <span className="tag tag--bleu">{offre.source} · externe</span>
+                        </div>
+                      </div>
+                      {url && (
+                        <a className="btn primary" href={url} target="_blank" rel="noopener noreferrer">
+                          Voir l'annonce
+                        </a>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </Card>
 
           <div className="banner-avenir">
             <span className="banner-icone">
@@ -949,7 +1042,7 @@ export default function EspaceCandidat({
                     <div style={{ minWidth: 0 }}>
                       <div className="strong">{r.metier.nom}</div>
                       <div className="small muted">
-                        {r.metier.secteur} · {r.possedes}/{r.total} compétences couvertes
+                        {traduire(r.metier.secteur)} · {r.possedes}/{r.total} compétences couvertes
                       </div>
                     </div>
                     <div className="row">
@@ -966,5 +1059,6 @@ export default function EspaceCandidat({
         </div>
       )}
     </div>
+    </Localiser>
   );
 }

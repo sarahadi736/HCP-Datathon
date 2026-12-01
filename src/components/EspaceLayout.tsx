@@ -1,6 +1,8 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { api, type Notification } from "../api";
 import { Avatar, Icon, type IconName } from "./Icons";
 import { Logo } from "./Logo";
+import { Localiser, SelecteurLangue, traduire } from "../i18n";
 
 export interface SectionEspace {
   cle: string;
@@ -20,6 +22,7 @@ export function EspaceLayout({
   image,
   onRetour,
   onDeconnexion,
+  onAllerOffres,
   children,
 }: {
   sections: SectionEspace[];
@@ -33,9 +36,89 @@ export function EspaceLayout({
   image?: string;
   onRetour: () => void;
   onDeconnexion: () => void;
+  onAllerOffres: () => void;
   children: ReactNode;
 }) {
+  const notificationsActives = tone === "candidat" || tone === "recruteur";
+  const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [nbNonLues, setNbNonLues] = useState(0);
+  const [notificationsOuvertes, setNotificationsOuvertes] = useState(false);
+  const [erreurNotifications, setErreurNotifications] = useState<string | null>(null);
+
+  useEffect(() => {
+    setNotifications([]);
+    setNbNonLues(0);
+    setNotificationsOuvertes(false);
+    setErreurNotifications(null);
+    if (!notificationsActives) return;
+    let actif = true;
+    const charger = async () => {
+      try {
+        const resultat = await api.notifications();
+        if (actif) {
+          setNotifications(resultat.notifications);
+          setNbNonLues(resultat.nonLues);
+          setErreurNotifications(null);
+        }
+      } catch (e) {
+        if (actif) setErreurNotifications(e instanceof Error ? e.message : "Chargement des notifications impossible.");
+      }
+    };
+    void charger();
+    const minuterie = window.setInterval(() => void charger(), 60_000);
+    return () => {
+      actif = false;
+      window.clearInterval(minuterie);
+    };
+  }, [notificationsActives, tone]);
+
+  async function marquerToutesLues() {
+    try {
+      await api.marquerNotificationsLues();
+      const maintenant = new Date().toISOString();
+      setNotifications((liste) => liste.map((notification) => (
+        notification.lueLe ? notification : { ...notification, lueLe: maintenant }
+      )));
+      setNbNonLues(0);
+      setErreurNotifications(null);
+    } catch (e) {
+      setErreurNotifications(e instanceof Error ? e.message : "Mise à jour des notifications impossible.");
+    }
+  }
+
+  async function ouvrirNotification(notification: Notification) {
+    let urlSure = "";
+    if (notification.url) {
+      try {
+        const url = new URL(notification.url);
+        if (url.protocol === "https:" || url.protocol === "http:") {
+          urlSure = url.href;
+          window.open(urlSure, "_blank", "noopener,noreferrer");
+        }
+      } catch {
+        setErreurNotifications("Le lien de cette notification est invalide.");
+      }
+    }
+    if (!notification.lueLe) {
+      try {
+        await api.marquerNotificationLue(notification.id);
+        setNotifications((liste) => liste.map((item) => (
+          item.id === notification.id ? { ...item, lueLe: new Date().toISOString() } : item
+        )));
+        setNbNonLues((nombre) => Math.max(0, nombre - 1));
+      } catch (e) {
+        setErreurNotifications(e instanceof Error ? e.message : "Mise à jour de la notification impossible.");
+      }
+    }
+    setNotificationsOuvertes(false);
+
+    if (urlSure) return;
+    if (notification.section === "offres") onAllerOffres();
+    else if (notification.section) onSection(notification.section);
+  }
+
   return (
+    <Localiser>
     <div className={`espace espace--${tone}`}>
       <aside className="sidebar">
         <div
@@ -48,7 +131,7 @@ export function EspaceLayout({
         <div className="sidebar-user">
           <Avatar nom={nom} size={46} image={photo} />
           <div style={{ minWidth: 0 }}>
-            <div className="sidebar-role">{role}</div>
+            <div className="sidebar-role">{traduire(role)}</div>
             <div className="sidebar-nom">{nom}</div>
             <div className="sidebar-statut">{sousTitre}</div>
           </div>
@@ -87,14 +170,70 @@ export function EspaceLayout({
             {tone === "admin" ? "Console d'administration" : "Tanger-Tétouan-Al Hoceïma"}
           </span>
           <span className="spacer" />
-          <span className="topbar-round" aria-hidden="true">
-            <Icon name="bell" size={18} />
-            <span className="dot" />
-          </span>
+          <SelecteurLangue />
+          {notificationsActives ? (
+            <div className="notification-zone">
+              <button
+                type="button"
+                className="topbar-round notification-bell"
+                aria-label={`Notifications${nbNonLues ? `, ${nbNonLues} non lue${nbNonLues > 1 ? "s" : ""}` : ""}`}
+                aria-expanded={notificationsOuvertes}
+                onClick={() => setNotificationsOuvertes((ouverte) => !ouverte)}
+              >
+                <Icon name="bell" size={18} />
+                {nbNonLues > 0 && <span className="notification-badge">{nbNonLues > 9 ? "9+" : nbNonLues}</span>}
+              </button>
+              {notificationsOuvertes && (
+                <section className="notifications-panel" aria-label="Vos notifications">
+                  <header className="notifications-head">
+                    <strong>Notifications</strong>
+                    <button
+                      type="button"
+                      className="notifications-read-all"
+                      onClick={() => void marquerToutesLues()}
+                      disabled={nbNonLues === 0}
+                    >
+                      Tout marquer comme lu
+                    </button>
+                  </header>
+                  <p className="notifications-note">Elles sont visibles dans l’application. Aucun email n’est envoyé.</p>
+                  {erreurNotifications && <p className="notifications-error" role="alert">{erreurNotifications}</p>}
+                  {notifications.length === 0 ? (
+                    <p className="notifications-empty">Aucune notification pour le moment.</p>
+                  ) : (
+                    <div className="notifications-list">
+                      {notifications.map((notification) => (
+                        <button
+                          type="button"
+                          className={`notification-item ${notification.lueLe ? "" : "notification-item--unread"}`}
+                          key={notification.id}
+                          onClick={() => void ouvrirNotification(notification)}
+                        >
+                          <span className="notification-item-title">{notification.titre}</span>
+                          <span className="notification-item-message">{notification.message}</span>
+                          <time dateTime={notification.creeLe}>
+                            {new Date(notification.creeLe).toLocaleString("fr-FR", {
+                              dateStyle: "short",
+                              timeStyle: "short",
+                            })}
+                          </time>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </section>
+              )}
+            </div>
+          ) : (
+            <span className="topbar-round" aria-hidden="true">
+              <Icon name="bell" size={18} />
+            </span>
+          )}
           <Avatar nom={nom} size={36} image={photo} />
         </header>
         <main className="espace-content">{children}</main>
       </div>
     </div>
+    </Localiser>
   );
 }

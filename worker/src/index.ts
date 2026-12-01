@@ -69,6 +69,173 @@ async function journaliser(
     .run();
 }
 
+async function creerNotification(
+  env: Env,
+  notification: {
+    utilisateurId: string;
+    type: string;
+    titre: string;
+    message: string;
+    section: string;
+    cleUnique: string;
+    url?: string;
+  },
+): Promise<void> {
+  await env.DB.prepare(
+    `INSERT OR IGNORE INTO notifications
+       (id, utilisateur_id, type, titre, message, section, url, cle_unique, cree_le)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+  )
+    .bind(
+      identifiant(),
+      notification.utilisateurId,
+      notification.type,
+      notification.titre,
+      notification.message,
+      notification.section,
+      notification.url ?? "",
+      notification.cleUnique,
+      maintenant(),
+    )
+    .run();
+}
+
+function normaliserRecherche(valeur: string): string {
+  return valeur.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+function motsProfil(profil: Ligne): Set<string> {
+  const exclus = new Set([
+    "avec", "dans", "pour", "sur", "les", "des", "une", "aux", "est", "etre", "par",
+    "plus", "moins", "poste", "offre", "emploi", "recherche", "profil", "niveau", "travail",
+  ]);
+  const experiences = lireListeJson<{ poste?: string }>(profil.experiences);
+  const termes = [
+    profil.specialite,
+    profil.categorie,
+    profil.diplome,
+    profil.preferences_professionnelles,
+    ...lireListeJson<string>(profil.competences),
+    ...lireListeJson<string>(profil.secteurs),
+    ...experiences.map((experience) => experience.poste ?? ""),
+  ];
+  return new Set(
+    termes
+      .flatMap((terme) => normaliserRecherche(String(terme ?? "")).replace(/[^a-z0-9]+/g, " ").split(" "))
+      .filter((mot) => mot.length >= 3 && !exclus.has(mot)),
+  );
+}
+
+function correspondAuProfil(mots: Set<string>, texteOffre: string): boolean {
+  if (mots.size === 0) return false;
+  const motsOffre = new Set(
+    normaliserRecherche(texteOffre).replace(/[^a-z0-9]+/g, " ").split(" ").filter(Boolean),
+  );
+  return [...mots].some((mot) => motsOffre.has(mot));
+}
+
+async function notifierNouvellesOffres(env: Env, req: Request, utilisateurId: string): Promise<void> {
+  const profil = await env.DB.prepare(
+    "SELECT * FROM candidats WHERE id = ?",
+  ).bind(utilisateurId).first<Ligne>();
+  if (!profil) return;
+
+  const mots = motsProfil(profil);
+  if (mots.size === 0) return;
+  const activation = await env.DB.prepare(
+    "SELECT valeur FROM notification_config WHERE cle = 'activees_le'",
+  ).first<{ valeur: string }>();
+  const depuis = (activation?.valeur ?? maintenant()).slice(0, 10);
+  const premiereVueMin = profil.cree_le.slice(0, 10) > depuis ? profil.cree_le.slice(0, 10) : depuis;
+
+  const response = await env.ASSETS.fetch(new Request(new URL("/data/offres_marche.json", req.url)));
+  if (!response.ok) throw new ErreurApi(503, "Les offres du marché sont temporairement indisponibles.");
+  const donnees = await response.json() as { offres?: unknown };
+  if (!Array.isArray(donnees.offres)) {
+    throw new ErreurApi(503, "Le fichier des offres du marché est invalide.");
+  }
+
+  for (const valeur of donnees.offres) {
+    if (!valeur || typeof valeur !== "object") continue;
+    const offre = valeur as Record<string, unknown>;
+    const id = texte(offre.id, 100);
+    const titre = texte(offre.titre, 180);
+    const url = texte(offre.url, 500);
+    const premiereVue = texte(offre.premiere_vue, 10);
+    if (
+      !id || !titre || offre.origine !== "collecte" || premiereVue < premiereVueMin ||
+      !correspondAuProfil(mots, `${titre} ${texte(offre.entreprise, 140)}`)
+    ) continue;
+
+    let urlSure = "";
+    try {
+      const candidate = new URL(url);
+      if (candidate.protocol === "https:" || candidate.protocol === "http:") urlSure = candidate.href;
+    } catch {
+      urlSure = "";
+    }
+
+    await creerNotification(env, {
+      utilisateurId,
+      type: "offre_marche",
+      titre: "Nouvelle offre correspondant à votre profil",
+      message: `${titre} · ${texte(offre.source, 80)}`,
+      section: "candidatures",
+      url: urlSure,
+      cleUnique: `offre-marche:${id}`,
+    });
+  }
+
+  const offresPlateforme = await env.DB.prepare(
+    `SELECT id, titre, description, competences, secteur, metier_code
+       FROM offres
+      WHERE statut = 'publiee' AND cree_le >= ?
+        AND (expire_le IS NULL OR expire_le > ?)`,
+  )
+    .bind(`${premiereVueMin}T00:00:00.000Z`, maintenant())
+    .all<Ligne>();
+  for (const offre of offresPlateforme.results ?? []) {
+    const details = [
+      offre.titre,
+      offre.description,
+      offre.secteur,
+      offre.metier_code,
+      ...lireListeJson<string>(offre.competences),
+    ].join(" ");
+    if (!correspondAuProfil(mots, details)) continue;
+    await creerNotification(env, {
+      utilisateurId,
+      type: "offre_plateforme",
+      titre: "Nouvelle offre correspondant à votre profil",
+      message: `${offre.titre} · publiée sur ATNM`,
+      section: "offres",
+      cleUnique: `offre-plateforme:${offre.id}`,
+    });
+  }
+}
+
+async function notifierExpirationOffres(env: Env, utilisateurId: string): Promise<void> {
+  const maintenantIso = maintenant();
+  const limite = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString();
+  const offres = await env.DB.prepare(
+    `SELECT id, titre, expire_le FROM offres
+      WHERE entreprise_id = ? AND statut = 'publiee'
+        AND expire_le > ? AND expire_le <= ?`,
+  )
+    .bind(utilisateurId, maintenantIso, limite)
+    .all<Ligne>();
+  for (const offre of offres.results ?? []) {
+    await creerNotification(env, {
+      utilisateurId,
+      type: "expiration_offre",
+      titre: "Une offre arrive bientôt à expiration",
+      message: `${offre.titre} · échéance le ${offre.expire_le}`,
+      section: "offres",
+      cleUnique: `expiration-offre:${offre.id}:${offre.expire_le}`,
+    });
+  }
+}
+
 /* ------------------------------------------------------------- sérialisation */
 
 function versProfilCandidat(ligne: Ligne, proprietaire: boolean): Record<string, unknown> {
@@ -154,6 +321,54 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     return json({ ok: true, service: "atnm", version: "1.0.0", maintenant: maintenant() });
   }
 
+  if (methode === "GET" && chemin === "/api/notifications") {
+    const u = exiger(utilisateur, "candidat", "recruteur");
+    if (u.role === "candidat") await notifierNouvellesOffres(env, req, u.id);
+    if (u.role === "recruteur") await notifierExpirationOffres(env, u.id);
+
+    const [resultat, compteur] = await Promise.all([
+      env.DB.prepare(
+        `SELECT id, type, titre, message, section, url, cree_le, lue_le
+           FROM notifications WHERE utilisateur_id = ?
+          ORDER BY cree_le DESC LIMIT 30`,
+      ).bind(u.id).all<Ligne>(),
+      env.DB.prepare(
+        "SELECT COUNT(*) AS n FROM notifications WHERE utilisateur_id = ? AND lue_le IS NULL",
+      ).bind(u.id).first<{ n: number }>(),
+    ]);
+    return json({
+      notifications: (resultat.results ?? []).map((ligne) => ({
+        id: ligne.id,
+        type: ligne.type,
+        titre: ligne.titre,
+        message: ligne.message,
+        section: ligne.section,
+        url: ligne.url,
+        creeLe: ligne.cree_le,
+        lueLe: ligne.lue_le,
+      })),
+      nonLues: compteur?.n ?? 0,
+    });
+  }
+
+  if (methode === "PATCH" && chemin === "/api/notifications/lues") {
+    const u = exiger(utilisateur, "candidat", "recruteur");
+    await env.DB.prepare(
+      "UPDATE notifications SET lue_le = ? WHERE utilisateur_id = ? AND lue_le IS NULL",
+    ).bind(maintenant(), u.id).run();
+    return json({ ok: true });
+  }
+
+  const notificationId = /^\/api\/notifications\/([0-9a-f-]{36})$/.exec(chemin);
+  if (methode === "PATCH" && notificationId) {
+    const u = exiger(utilisateur, "candidat", "recruteur");
+    const resultat = await env.DB.prepare(
+      "UPDATE notifications SET lue_le = COALESCE(lue_le, ?) WHERE id = ? AND utilisateur_id = ?",
+    ).bind(maintenant(), notificationId[1], u.id).run();
+    if (!resultat.meta.changes) throw new ErreurApi(404, "Notification introuvable.");
+    return json({ ok: true });
+  }
+
   /* ---- assistant IA ---------------------------------------------------- */
   if (methode === "POST" && chemin === "/api/assistant/speech") {
     const tailleAnnoncee = Number(req.headers.get("content-length") ?? 0);
@@ -198,7 +413,12 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
       key: req.headers.get("cf-connecting-ip") ?? "local",
     });
     if (!limite.success) throw new ErreurApi(429, "Trop de messages. Réessayez dans une minute.");
-    return json(await repondreAssistant(env, url, corps));
+    return json(await repondreAssistant(
+      env,
+      url,
+      corps,
+      utilisateur?.role === "recruteur" ? utilisateur.id : undefined,
+    ));
   }
 
   /* ---- inscription / connexion ---------------------------------------- */
@@ -794,7 +1014,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     const message = texte(corps.message, 1500);
 
     const offre = await env.DB.prepare(
-      `SELECT o.id, o.statut, e.statut AS entreprise_statut
+      `SELECT o.id, o.titre, o.statut, e.id AS entreprise_id, e.statut AS entreprise_statut
          FROM offres o JOIN entreprises e ON e.id = o.entreprise_id WHERE o.id = ?`,
     )
       .bind(offreId)
@@ -811,11 +1031,20 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     if (deja) throw new ErreurApi(409, "Vous avez déjà postulé à cette offre.");
 
     const date = maintenant();
+    const candidatureId = identifiant();
     await env.DB.prepare(
       "INSERT INTO candidatures (id, offre_id, candidat_id, message, statut, cree_le, maj_le) VALUES (?, ?, ?, ?, 'recue', ?, ?)",
     )
-      .bind(identifiant(), offreId, u.id, message, date, date)
+      .bind(candidatureId, offreId, u.id, message, date, date)
       .run();
+    await creerNotification(env, {
+      utilisateurId: offre.entreprise_id,
+      type: "nouvelle_candidature",
+      titre: "Nouvelle candidature reçue",
+      message: `Une candidature a été déposée pour « ${offre.titre} ».`,
+      section: "candidatures",
+      cleUnique: `candidature:${candidatureId}`,
+    });
     await journaliser(env, u, "candidature.depot", offreId);
     return json({ ok: true }, { status: 201 });
   }
@@ -872,9 +1101,22 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     const corps = await lireCorps<Record<string, unknown>>(req);
     const statut = texte(corps.statut, 20);
     if (statut !== "acceptee" && statut !== "refusee") throw new ErreurApi(400, "Statut invalide.");
+    const contact = await env.DB.prepare(
+      "SELECT entreprise_id, statut FROM contacts WHERE id = ? AND candidat_id = ?",
+    ).bind(reponseContact[1], u.id).first<Ligne>();
+    if (!contact) throw new ErreurApi(404, "Sollicitation introuvable.");
+    if (contact.statut === statut) return json({ ok: true });
     await env.DB.prepare("UPDATE contacts SET statut = ? WHERE id = ? AND candidat_id = ?")
       .bind(statut, reponseContact[1], u.id)
       .run();
+    await creerNotification(env, {
+      utilisateurId: contact.entreprise_id,
+      type: "reponse_candidat",
+      titre: "Réponse à votre prise de contact",
+      message: `Le candidat a ${statut === "acceptee" ? "accepté" : "refusé"} votre sollicitation.`,
+      section: "cvtheque",
+      cleUnique: `reponse-contact:${reponseContact[1]}:${statut}`,
+    });
     return json({ ok: true });
   }
 
@@ -1084,7 +1326,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
 
   if (methode === "POST" && chemin === "/api/recruteur/contacts") {
     const u = exiger(utilisateur, "recruteur", "admin");
-    await entrepriseVerifiee(await entrepriseDe(env, u.id));
+    const entreprise = entrepriseVerifiee(await entrepriseDe(env, u.id));
     const corps = await lireCorps<Record<string, unknown>>(req);
     const candidatId = texte(corps.candidatId, 36);
     const message = texte(corps.message, 1200);
@@ -1096,11 +1338,20 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     if (!candidat) throw new ErreurApi(404, "Candidat introuvable.");
     if (!candidat.partage_profil) throw new ErreurApi(403, "Ce candidat n'autorise pas le partage de son profil.");
 
+    const contactId = identifiant();
     await env.DB.prepare(
       "INSERT INTO contacts (id, entreprise_id, candidat_id, message, statut, cree_le) VALUES (?, ?, ?, ?, 'envoyee', ?)",
     )
-      .bind(identifiant(), u.id, candidatId, message, maintenant())
+      .bind(contactId, u.id, candidatId, message, maintenant())
       .run();
+    await creerNotification(env, {
+      utilisateurId: candidatId,
+      type: "contact_entreprise",
+      titre: "Nouvelle sollicitation d’entreprise",
+      message: `${entreprise.nom} souhaite entrer en contact avec vous.`,
+      section: "candidatures",
+      cleUnique: `contact-entreprise:${contactId}`,
+    });
     await journaliser(env, u, "contact.envoi", candidatId);
     return json({ ok: true }, { status: 201 });
   }
@@ -1141,6 +1392,13 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     if (!STATUTS_CANDIDATURE.includes(statut as (typeof STATUTS_CANDIDATURE)[number])) {
       throw new ErreurApi(400, "Statut invalide.");
     }
+    const candidature = await env.DB.prepare(
+      `SELECT ca.candidat_id, ca.statut AS ancien_statut, o.titre
+         FROM candidatures ca JOIN offres o ON o.id = ca.offre_id
+        WHERE ca.id = ? AND o.entreprise_id = ?`,
+    ).bind(candidatureRecruteur[1], u.id).first<Ligne>();
+    if (!candidature) throw new ErreurApi(404, "Candidature introuvable.");
+    if (candidature.ancien_statut === statut) return json({ ok: true });
     const resultat = await env.DB.prepare(
       `UPDATE candidatures SET statut = ?, maj_le = ?
         WHERE id = ? AND offre_id IN (SELECT id FROM offres WHERE entreprise_id = ?)`,
@@ -1148,6 +1406,21 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
       .bind(statut, maintenant(), candidatureRecruteur[1], u.id)
       .run();
     if (!resultat.meta.changes) throw new ErreurApi(404, "Candidature introuvable.");
+    const libelles: Record<string, string> = {
+      recue: "reçue",
+      etudiee: "étudiée",
+      entretien: "entretien",
+      acceptee: "acceptée",
+      refusee: "refusée",
+    };
+    await creerNotification(env, {
+      utilisateurId: candidature.candidat_id,
+      type: "statut_candidature",
+      titre: "Mise à jour de votre candidature",
+      message: `Votre candidature pour « ${candidature.titre} » est maintenant ${libelles[statut]}.`,
+      section: "candidatures",
+      cleUnique: `statut-candidature:${candidatureRecruteur[1]}:${statut}`,
+    });
     return json({ ok: true });
   }
 

@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import type { Dataset } from "../../data";
 import { Badge, Card, BarRow } from "../../components/ui";
+import { Localiser, traduire } from "../../i18n";
 
 export default function ReseauFormation({ data }: { data: Dataset }) {
   const nomProvince = (code: string) => data.provinces.find((p) => p.code === code)?.nom ?? code;
@@ -30,6 +31,7 @@ export default function ReseauFormation({ data }: { data: Dataset }) {
   );
 
   return (
+    <Localiser>
     <div className="stack">
       <p className="lede" style={{ margin: 0 }}>
         Le réseau régional de formation recensé dans le référentiel et les filières sectorielles du
@@ -40,7 +42,7 @@ export default function ReseauFormation({ data }: { data: Dataset }) {
       <div className="grid grid-main">
         <Card
           title="Organismes recensés"
-          sub={`${data.formations.length} établissements · ${types.map(([t, n]) => `${t} : ${n}`).join(" · ")}`}
+          sub={`${data.formations.length} ${traduire("établissements")} · ${types.map(([t, n]) => `${traduire(t)} : ${n}`).join(" · ")}`}
           flush
         >
           <div className="table-wrap" style={{ maxHeight: 420, overflowY: "auto" }}>
@@ -122,5 +124,6 @@ export default function ReseauFormation({ data }: { data: Dataset }) {
       </Card>
 
     </div>
+    </Localiser>
   );
 }

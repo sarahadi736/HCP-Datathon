@@ -3,6 +3,7 @@ import { api, ErreurApi, type CompteAdmin, type Entreprise, type Role } from "..
 import { useSession } from "../session";
 import { Badge, Card, Empty, Kpi } from "../components/ui";
 import { Avatar, Icon } from "../components/Icons";
+import { Localiser } from "../i18n";
 
 type EntrepriseAdmin = Entreprise & { email: string; creeLe: string };
 
@@ -101,6 +102,7 @@ export default function EspaceAdmin() {
   }
 
   return (
+    <Localiser>
     <div className="view">
       <div className="space-greeting">
         <Avatar
@@ -286,5 +288,6 @@ export default function EspaceAdmin() {
       </Card>
 
     </div>
+    </Localiser>
   );
 }

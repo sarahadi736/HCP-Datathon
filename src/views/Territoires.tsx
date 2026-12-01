@@ -4,6 +4,7 @@ import CarteStatistiques from "./territoires/CarteStatistiques";
 import Competences from "./territoires/Competences";
 import ReseauFormation from "./territoires/ReseauFormation";
 import Prospectives from "./Prospectives";
+import { Localiser } from "../i18n";
 
 type Onglet = "carte" | "competences" | "reseau" | "prospectives";
 
@@ -26,6 +27,7 @@ export default function Territoires({
   const [onglet, setOnglet] = useState<Onglet>(initialSecteur ? "competences" : "carte");
 
   return (
+    <Localiser>
     <div className="view">
       <header className="view-head">
         <p className="eyebrow">Territoires & analyses</p>
@@ -66,5 +68,6 @@ export default function Territoires({
         {onglet === "prospectives" && <Prospectives data={data} />}
       </div>
     </div>
+    </Localiser>
   );
 }

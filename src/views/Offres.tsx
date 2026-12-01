@@ -4,6 +4,7 @@ import type { Dataset, OffreMarche, OffresMarche } from "../data";
 import { fr } from "../data";
 import { useSession } from "../session";
 import { Badge, Card, Empty } from "../components/ui";
+import { localeCourante, Localiser, traduire } from "../i18n";
 
 const TYPES_CONTRAT = ["CDI", "CDD", "Stage", "Alternance", "Freelance"];
 const MAX_AFFICHEES = 200;
@@ -24,6 +25,7 @@ export default function Offres({
   );
 
   return (
+    <Localiser>
     <div className="view">
       <div className="view-head">
         <p className="eyebrow">Marché du travail</p>
@@ -62,6 +64,7 @@ export default function Offres({
         )}
       </div>
     </div>
+    </Localiser>
   );
 }
 
@@ -99,6 +102,7 @@ function Marche({ data, offresMarche }: { data: Dataset; offresMarche: OffresMar
 
   if (!offresMarche || offres.length === 0) {
     return (
+      <Localiser>
       <Card title="Collecte du marché" sub="ReKrute.com et Emploi.ma">
         <Empty>
           Aucune collecte n'est encore importée. Déposez le fichier{" "}
@@ -107,10 +111,12 @@ function Marche({ data, offresMarche }: { data: Dataset; offresMarche: OffresMar
           source et leur lien d'origine.
         </Empty>
       </Card>
+      </Localiser>
     );
   }
 
   return (
+    <Localiser>
     <div className="stack">
       <div className="grid grid-4">
         <div className="card kpi">
@@ -119,7 +125,7 @@ function Marche({ data, offresMarche }: { data: Dataset; offresMarche: OffresMar
           <div className="kpi-foot">
             Mise à jour le {offresMarche.meta.collecte_le}
             {typeof offresMarche.meta.nouvelles === "number" && offresMarche.meta.nouvelles > 0
-              ? ` · ${offresMarche.meta.nouvelles} nouvelle${offresMarche.meta.nouvelles > 1 ? "s" : ""}`
+              ? ` · ${offresMarche.meta.nouvelles} ${traduire(offresMarche.meta.nouvelles > 1 ? "nouvelles" : "nouvelle")}`
               : ""}
           </div>
         </div>
@@ -173,13 +179,13 @@ function Marche({ data, offresMarche }: { data: Dataset; offresMarche: OffresMar
           </select>
         </label>
         <Badge tone="neutral">
-          {fr.format(filtrees.length)} offre{filtrees.length > 1 ? "s" : ""}
+          {fr.format(filtrees.length)} {traduire(filtrees.length === 1 ? "offre" : "offres")}
         </Badge>
       </div>
 
       <div className="grid grid-main" style={{ alignItems: "start" }}>
         <Card
-          title={`${fr.format(filtrees.length)} offre${filtrees.length > 1 ? "s" : ""}`}
+          title={`${fr.format(filtrees.length)} ${traduire(filtrees.length === 1 ? "offre" : "offres")}`}
           sub={
             filtrees.length > MAX_AFFICHEES
               ? `Affichage des ${MAX_AFFICHEES} premières · affinez la recherche`
@@ -241,6 +247,7 @@ function Marche({ data, offresMarche }: { data: Dataset; offresMarche: OffresMar
       </div>
 
     </div>
+    </Localiser>
   );
 }
 
@@ -316,6 +323,7 @@ function Plateforme({ data, onConnexion }: { data: Dataset; onConnexion: () => v
   const estCandidat = session?.utilisateur?.role === "candidat";
 
   return (
+    <Localiser>
     <div className="stack">
       <div className="toolbar">
         <label className="field" style={{ flex: "1 1 240px" }}>
@@ -366,7 +374,7 @@ function Plateforme({ data, onConnexion }: { data: Dataset; onConnexion: () => v
 
       <div className="grid grid-main" style={{ alignItems: "start" }}>
         <Card
-          title={`${offres.length} offre${offres.length > 1 ? "s" : ""}`}
+          title={`${offres.length} ${traduire(offres.length === 1 ? "offre" : "offres")}`}
           sub="Publiées par les entreprises vérifiées. Cliquez pour afficher le détail."
           flush
         >
@@ -396,7 +404,7 @@ function Plateforme({ data, onConnexion }: { data: Dataset; onConnexion: () => v
                     {o.secteur ? ` · ${nomSecteur(o.secteur)}` : ""}
                   </span>
                 </span>
-                <span className="li-sub nowrap">{new Date(o.creeLe).toLocaleDateString("fr-FR")}</span>
+                <span className="li-sub nowrap">{new Date(o.creeLe).toLocaleDateString(localeCourante())}</span>
               </button>
             ))}
           </div>
@@ -475,5 +483,6 @@ function Plateforme({ data, onConnexion }: { data: Dataset; onConnexion: () => v
         </Card>
       </div>
     </div>
+    </Localiser>
   );
 }

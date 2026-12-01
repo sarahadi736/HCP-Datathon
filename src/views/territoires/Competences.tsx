@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { Dataset, Niveau } from "../../data";
 import { Badge, Card, Empty } from "../../components/ui";
+import { Localiser, traduire } from "../../i18n";
 
 const NIVEAUX: Niveau[] = ["CAP", "Technicien", "Bac+3", "Bac+5"];
 
@@ -36,6 +37,7 @@ export default function Competences({
   const secteurInfo = data.secteurs.find((s) => s.code === metier.secteur);
 
   return (
+    <Localiser>
     <div className="stack">
       <p className="lede" style={{ margin: 0 }}>
         Référentiel de travail de {data.metiers.length} métiers et {data.competences.length}{" "}
@@ -131,7 +133,7 @@ export default function Competences({
         <div className="stack">
           <Card
             title={metier.nom}
-            sub={`${secteurInfo?.nom} · ${metier.famille} · ${metier.niveau}`}
+            sub={`${traduire(secteurInfo?.nom ?? "")} · ${traduire(metier.famille)} · ${traduire(metier.niveau)}`}
             action={<Badge tone="neutral">{metier.code}</Badge>}
           >
             <div className="stack">
@@ -170,5 +172,6 @@ export default function Competences({
         </div>
       </div>
     </div>
+    </Localiser>
   );
 }

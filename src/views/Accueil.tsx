@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Dataset } from "../data";
 import { fmt, pct } from "../data";
 import { Icon, type IconName } from "../components/Icons";
+import { Localiser, traduire } from "../i18n";
 
 const ICONES_SECTEURS: Record<string, IconName> = {
   LOG: "map",
@@ -66,6 +67,7 @@ export default function Accueil({
   const chomage = data.region.dernier.taux_chomage;
 
   return (
+    <Localiser>
     <div className="accueil">
       <section className="hero-landing">
         <div className="hero-photo" aria-hidden="true">
@@ -205,14 +207,13 @@ export default function Accueil({
                   <p>{secteur.description}</p>
                   <div className="moteur-footer">
                     <span>
-                      {secteur.metiers.length} métier{secteur.metiers.length > 1 ? "s" : ""} référencé
-                      {secteur.metiers.length > 1 ? "s" : ""}
+                      {secteur.metiers.length} {traduire(secteur.metiers.length === 1 ? "métier référencé" : "métiers référencés")}
                     </span>
                     <button
                       type="button"
                       className="moteur-link"
                       onClick={() => onVoirMetiers(secteur.code)}
-                      aria-label={`Voir les métiers du secteur ${secteur.nom}`}
+                      aria-label={`${traduire("Voir les métiers du secteur")} ${traduire(secteur.nom)}`}
                     >
                       Voir les métiers <Icon name="arrow" size={16} />
                     </button>
@@ -315,5 +316,6 @@ export default function Accueil({
       </section>
 
     </div>
+    </Localiser>
   );
 }

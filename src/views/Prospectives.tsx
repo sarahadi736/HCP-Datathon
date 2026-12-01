@@ -13,6 +13,7 @@ import {
 import type { Dataset } from "../data";
 import { fmt1, fmt2, pct } from "../data";
 import { Badge, Card, Empty, Kpi } from "../components/ui";
+import { Localiser, traduire } from "../i18n";
 
 type Row = { annee: string; hist: number | null; yhat: number | null; band: [number, number] | null };
 
@@ -59,6 +60,7 @@ export default function Prospectives({ data }: { data: Dataset }) {
   );
 
   return (
+    <Localiser>
     <div className="view">
       <header className="view-head">
         <p className="eyebrow">Module 5 · Observation prospective</p>
@@ -113,7 +115,7 @@ export default function Prospectives({ data }: { data: Dataset }) {
           </div>
 
           <Card
-            title={`${prev.nom} — ${prev.indicateur_label.toLowerCase()}`}
+            title={`${traduire(prev.nom)} — ${traduire(prev.indicateur_label.toLowerCase())}`}
             sub={`${prev.n_observations} années observées, projection 2026-2028 avec intervalle à 95 %`}
             action={<Badge tone="neutral">Tendance {prev.tendance_annuelle > 0 ? "+" : ""}{fmt2(prev.tendance_annuelle)} pt/an</Badge>}
           >
@@ -124,30 +126,30 @@ export default function Prospectives({ data }: { data: Dataset }) {
                   <XAxis dataKey="annee" tick={{ fontSize: 11, fill: "#5d6f80" }} />
                   <YAxis tick={{ fontSize: 11, fill: "#5d6f80" }} domain={["dataMin - 1", "dataMax + 1"]} />
                   <Tooltip
-                    labelFormatter={(l: string) => `Année ${l}`}
+                    labelFormatter={(l: string) => `${traduire("Année")} ${l}`}
                     formatter={(v: unknown, name: string) => {
                       if (name === "band") return [null, null];
                       const value = typeof v === "number" ? v : Number(v);
-                      return [pct(value), name === "hist" ? "Observé" : "Projeté"];
+                      return [pct(value), traduire(name === "hist" ? "Observé" : "Projeté")];
                     }}
                     contentStyle={{ borderRadius: 9, border: "1px solid #e2e8ef", fontSize: 12 }}
                   />
-                  <ReferenceLine x="2025" stroke="#9db2c4" strokeDasharray="3 3" label={{ value: "dernier point observé", fontSize: 10, fill: "#8496a6", position: "insideTopRight" }} />
+                  <ReferenceLine x="2025" stroke="#9db2c4" strokeDasharray="3 3" label={{ value: traduire("dernier point observé"), fontSize: 10, fill: "#8496a6", position: "insideTopRight" }} />
                   <Area dataKey="band" stroke="none" fill="#0e7c86" fillOpacity={0.18} isAnimationActive={false} />
-                  <Line dataKey="hist" name="Observé" stroke="#0d1b2a" strokeWidth={2.4} dot={{ r: 3 }} isAnimationActive={false} connectNulls={false} />
-                  <Line dataKey="yhat" name="Projeté" stroke="#0e7c86" strokeWidth={2} strokeDasharray="5 4" dot={{ r: 3 }} isAnimationActive={false} connectNulls={false} />
+                  <Line dataKey="hist" name={traduire("Observé")} stroke="#0d1b2a" strokeWidth={2.4} dot={{ r: 3 }} isAnimationActive={false} connectNulls={false} />
+                  <Line dataKey="yhat" name={traduire("Projeté")} stroke="#0e7c86" strokeWidth={2} strokeDasharray="5 4" dot={{ r: 3 }} isAnimationActive={false} connectNulls={false} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
             <div className="row small muted" style={{ gap: 18, marginTop: 8 }}>
-              <span><span style={{ display: "inline-block", width: 14, height: 2, background: "#0d1b2a", marginRight: 6 }} />Observé (HCP)</span>
-              <span><span style={{ display: "inline-block", width: 14, height: 2, background: "#0e7c86", marginRight: 6 }} />Projeté</span>
-              <span><span style={{ display: "inline-block", width: 14, height: 8, background: "rgba(14,124,134,.20)", marginRight: 6 }} />Intervalle à 95 %</span>
+              <span><span style={{ display: "inline-block", width: 14, height: 2, background: "#0d1b2a", marginRight: 6 }} />{traduire("Observé")} (HCP)</span>
+              <span><span style={{ display: "inline-block", width: 14, height: 2, background: "#0e7c86", marginRight: 6 }} />{traduire("Projeté")}</span>
+              <span><span style={{ display: "inline-block", width: 14, height: 8, background: "rgba(14,124,134,.20)", marginRight: 6 }} />{traduire("Intervalle à 95 %")}</span>
             </div>
           </Card>
 
           <div className="grid grid-2">
-            <Card title="Détail de la projection" sub={`${province?.nom ?? ""} — ${prev.indicateur_label}`} flush>
+            <Card title="Détail de la projection" sub={`${traduire(province?.nom ?? "")} — ${traduire(prev.indicateur_label)}`} flush>
               <div className="table-wrap">
                 <table className="table">
                   <thead>
@@ -220,5 +222,6 @@ export default function Prospectives({ data }: { data: Dataset }) {
         </>
       )}
     </div>
+    </Localiser>
   );
 }

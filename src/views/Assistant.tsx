@@ -3,6 +3,7 @@ import { api, ErreurApi, type BrouillonAssistant, type MessageAssistant, type Re
 import { useSession } from "../session";
 import { Icon } from "../components/Icons";
 import { useAssistantSpeech } from "../hooks/useAssistantSpeech";
+import { Localiser, traduire } from "../i18n";
 
 type MessageAffiche = MessageAssistant & {
   result?: ReponseAssistant;
@@ -47,7 +48,7 @@ type FenetreVocale = Window & {
 
 const MESSAGE_INITIAL: MessageAffiche = {
   role: "assistant",
-  content: "Bonjour ! Je peux vous aider à explorer les métiers, les formations et les offres disponibles dans la région. Vous pouvez aussi lancer un diagnostic professionnel.",
+  content: "Bonjour ! Je peux vous aider à explorer les données HCP, les métiers, les formations et les offres de la région. Je peux aussi répondre aux questions des entreprises et vous accompagner dans un diagnostic professionnel.",
 };
 
 const BROUILLON_VIDE: BrouillonAssistant = {};
@@ -342,6 +343,7 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
   }
 
   return (
+    <Localiser>
     <section className="assistant-page">
       <header className="assistant-heading">
         <div className="assistant-mark">
@@ -421,7 +423,7 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
             />
             <div className="assistant-consent-copy">
               <label htmlFor="assistant-consent-gemini">
-                J'accepte l'envoi de mes messages et des informations de diagnostic à Gemini pour générer les réponses.
+                J'accepte l'envoi de mes messages, des données territoriales publiques HCP et des informations de diagnostic à Gemini. Si je suis connecté comme recruteur, la fiche synthétique de mon entreprise, ses offres publiées et le nombre agrégé de candidatures peuvent aussi être transmis.
               </label>
               <details className="assistant-consent-details">
                 <summary>En savoir plus sur les données</summary>
@@ -522,6 +524,7 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
         </section>
       </div>
     </section>
+    </Localiser>
   );
 }
 
@@ -529,6 +532,7 @@ function References({ result }: { result: ReponseAssistant }) {
   const hasReferences = result.offers.market.length + result.offers.platform.length + result.professions.length + result.trainings.length > 0;
   if (!hasReferences) return null;
   return (
+    <Localiser>
     <div className="assistant-results">
       {result.professions.length > 0 && (
         <div className="assistant-result-group">
@@ -536,7 +540,7 @@ function References({ result }: { result: ReponseAssistant }) {
           {result.professions.map((metier) => (
             <div className="assistant-result" key={metier.code}>
               <strong>{metier.nom}</strong>
-              <span>{metier.secteur} · {metier.famille} · {metier.niveau}</span>
+              <span>{traduire(metier.secteur)} · {traduire(metier.famille)} · {traduire(metier.niveau)}</span>
               {metier.description && <small>{metier.description}</small>}
             </div>
           ))}
@@ -548,7 +552,7 @@ function References({ result }: { result: ReponseAssistant }) {
           {result.trainings.map((formation) => (
             <div className="assistant-result" key={formation.code}>
               <strong>{formation.organisme}</strong>
-              <span>{formation.type} · {formation.province}</span>
+              <span>{traduire(formation.type)} · {traduire(formation.province)}</span>
             </div>
           ))}
         </div>
@@ -581,5 +585,6 @@ function References({ result }: { result: ReponseAssistant }) {
         </div>
       )}
     </div>
+    </Localiser>
   );
 }

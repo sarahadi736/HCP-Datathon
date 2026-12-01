@@ -1,4 +1,5 @@
 /** Types et accès aux données du prototype ATNM (sources officielles HCP). */
+import { localeCourante, traduire } from "./i18n";
 
 export type Niveau = "CAP" | "Technicien" | "Bac+3" | "Bac+5";
 export type Annee = string;
@@ -138,23 +139,34 @@ export interface Dataset {
   kpi: { dimension: string; objectif: string; mesure: string; valeur: number; unite: string }[];
 }
 
-export const fr = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
-export const fr1 = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+export const fr = {
+  format: (value: number) => new Intl.NumberFormat(localeCourante(), { maximumFractionDigits: 0 }).format(value),
+};
+export const fr1 = {
+  format: (value: number) =>
+    new Intl.NumberFormat(localeCourante(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value),
+};
 
 export const fmt = (n: number | null | undefined): string =>
   n === null || n === undefined || Number.isNaN(n) ? "—" : fr.format(n);
 
 export const fmt2 = (n: number | null | undefined): string =>
-  n === null || n === undefined || Number.isNaN(n) ? "—" : n.toFixed(2).replace(".", ",");
+  n === null || n === undefined || Number.isNaN(n)
+    ? "—"
+    : new Intl.NumberFormat(localeCourante(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
 
 export const fmt1 = (n: number | null | undefined): string =>
   n === null || n === undefined || Number.isNaN(n) ? "—" : fr1.format(n);
 
 export const pct = (n: number | null | undefined, digits = 1): string =>
-  n === null || n === undefined || Number.isNaN(n) ? "—" : `${n.toFixed(digits).replace(".", ",")} %`;
+  n === null || n === undefined || Number.isNaN(n)
+    ? "—"
+    : `${new Intl.NumberFormat(localeCourante(), { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n)} %`;
 
 export const delta = (n: number | null | undefined): string =>
-  n === null || n === undefined || Number.isNaN(n) ? "—" : `${n > 0 ? "+" : ""}${n.toFixed(1).replace(".", ",")} pts`;
+  n === null || n === undefined || Number.isNaN(n)
+    ? "—"
+    : `${n > 0 ? "+" : ""}${fr1.format(n)} ${traduire("pts")}`;
 
 /** Niveau de tension sociale d'un taux de chômage (seuils de lecture, non officiels). */
 export function chomageTone(taux: number | null | undefined): "critical" | "warn" | "ok" | "low" | "neutral" {

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Icon, type IconName } from "./Icons";
+import { traduire } from "../i18n";
 
 export function Card({
   title,
@@ -148,7 +149,7 @@ export function Meter({ ratio, color }: { ratio: number; color: string }) {
 }
 
 export function SourceTag({ id }: { id: string }) {
-  return <span className="source-tag" title={`Source : ${id}`}>{id}</span>;
+  return <span className="source-tag" title={`${traduire("Source :")} ${id}`}>{id}</span>;
 }
 
 export function Empty({ children }: { children: ReactNode }) {

@@ -11,8 +11,8 @@ Tanger-Tétouan-Al Hoceïma (8 provinces).
 
 ## 1. Données
 
-Le prototype ne contient **aucune donnée simulée**. Il repose sur deux familles de sources,
-clairement séparées dans l'application.
+Les indicateurs territoriaux et les offres du marché ne contiennent **aucune donnée simulée**.
+La plateforme de mise en relation dispose d'un jeu de démonstration fictif, décrit au § 3.
 
 ### 1.1 Indicateurs territoriaux : sources officielles
 
@@ -71,6 +71,8 @@ fournis : on peut lancer l'application sans exécuter le pipeline.
 
 Pour un déploiement Cloudflare distant, remplacer le `database_id` de démonstration dans
 `worker/wrangler.jsonc` par l'identifiant D1 du projet et créer le bucket R2 `atnm-cv`.
+Appliquer aussi les migrations avant de déployer le Worker :
+`npx wrangler d1 migrations apply atnm --remote --config worker/wrangler.jsonc`.
 Le `--dry-run` valide uniquement la compilation; il ne vérifie pas ces ressources distantes.
 
 ### Lancer l'application
@@ -91,6 +93,32 @@ Sans `npm run dev:api`, l'observatoire fonctionne (il lit des fichiers statiques
 comptes, offres de la plateforme et candidatures sont indisponibles : la connexion renvoie une
 erreur 500. Sans `npm run build`, `npm run dev:api` s'arrête avec une erreur sur le dossier
 `dist`.
+
+### Données de démonstration pour le hackathon
+
+Après `npm run db:local`, charger les exemples **dans la base locale uniquement** :
+
+```bash
+npm run db:seed:local
+```
+
+Le seed relançable crée cinq profils candidats fictifs partageables dans la CVthèque, trois
+entreprises fictives vérifiées, quatre offres et quatre candidatures. Les ICE et adresses sont
+des placeholders ; aucun CV ni coordonnées personnelles réelles ne sont fournis. Le jeu sert à
+présenter la recherche de candidats, les offres, les candidatures et les tableaux de bord.
+**Ne pas charger ce seed sur la base distante ou en production.**
+
+Pour la démonstration, tous les comptes du seed utilisent le mot de passe
+`ATNM-demo-2026!` :
+
+| Espace | Email |
+| --- | --- |
+| Candidat | `amina.demo@example.com` |
+| Recruteur (CVthèque et entreprises) | `recruteur.rif.demo@example.com` |
+
+Les autres comptes candidats sont `youssef.demo@example.com`, `salma.demo@example.com`,
+`omar.demo@example.com` et `nour.demo@example.com`. Les deux autres comptes entreprise sont
+`recruteur.energie.demo@example.com` et `recruteur.logistique.demo@example.com`.
 
 ### Créer le compte administrateur
 
@@ -164,14 +192,20 @@ L'ancien espace « investisseur » a été supprimé : la migration `0002` conve
 ### Assistant ATNM — Gemini
 
 L'assistant appelle Gemini uniquement depuis le Worker. Avant chaque conversation, l'utilisateur
-doit cocher son accord : les messages, les informations de diagnostic et les réponses destinées
-à la synthèse vocale sont envoyés à Gemini. ATNM ne conserve pas l'historique de la conversation. Le diagnostic
-ne modifie le profil D1 qu'après confirmation explicite par un candidat connecté.
+doit cocher son accord : les messages, le jeu de données territorial public complet et les
+informations de diagnostic sont envoyés à Gemini. Pour un recruteur connecté, le Worker ajoute
+également la fiche synthétique de sa propre entreprise, ses offres publiées et le nombre agrégé de
+candidatures, sans coordonnées ni identifiants légaux. ATNM ne conserve pas l'historique de la
+conversation. Le diagnostic ne modifie le profil D1 qu'après confirmation explicite par un
+candidat connecté.
 
-Les réponses s'appuient sur les métiers et formations du référentiel ATNM, les offres vérifiées
-et non expirées de D1, ainsi que l'instantané ReKrute / Emploi.ma. Les annonces de marché peuvent
-être périmées; le site source reste la référence. Le Worker filtre les identifiants retournés
-par le modèle pour n'afficher que les éléments réellement transmis dans le contexte.
+Les réponses peuvent s'appuyer sur les séries HCP, provinces, projections, secteurs, compétences,
+métiers, formations, sources et limites du fichier territorial, ainsi que les offres vérifiées et
+non expirées de D1 et l'instantané ReKrute / Emploi.ma. L'assistant doit préciser les années,
+territoires et sources des indicateurs, distinguer les projections des observations et signaler
+les limites. Les annonces de marché peuvent être périmées; le site source reste la référence. Le
+Worker filtre les identifiants retournés par le modèle pour n'afficher que les éléments réellement
+transmis dans le contexte.
 
 Pour obtenir une clé Gemini, créer une clé API dans Google AI Studio. Pour le développement
 local, créer ou modifier `worker/.dev.vars` (ce fichier est ignoré par Git) :
@@ -256,8 +290,10 @@ la remet à zéro.
   du cahier des charges reste à construire avec ces organismes.
 - Fahs-Anjra ne figure pas dans le fichier de chômage du HCP : la province apparaît sans taux
   plutôt qu'avec une valeur estimée.
-- La plateforme n'envoie pas encore d'emails transactionnels : les demandes de contact et les
-  changements de statut sont visibles dans les espaces, sans notification sortante.
+- Les candidats et recruteurs reçoivent des notifications persistantes dans leur espace pour les
+  changements de candidature, prises de contact, nouvelles offres correspondantes, nouvelles
+  candidatures et rappels d'expiration. Les emails transactionnels ne sont pas configurés ; les
+  notifications sont donc uniquement visibles dans l'application.
 - L'ICE n'est pas contrôlé contre un registre officiel, et les offres publiées sur la plateforme
   ne font l'objet d'aucune modération automatique : la vérification de l'entreprise est une
   décision humaine.

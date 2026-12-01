@@ -6,6 +6,7 @@ import type { Dataset } from "../data";
 import { useSession } from "../session";
 import { Badge, Card, Empty, StatCard } from "../components/ui";
 import { Avatar, Icon } from "../components/Icons";
+import { Localiser } from "../i18n";
 
 const STATUTS_CANDIDATURE = ["recue", "etudiee", "entretien", "acceptee", "refusee"];
 const LABELS_STATUT: Record<string, string> = {
@@ -196,6 +197,7 @@ export default function EspaceRecruteur({
   const statut = entreprise ? STATUT_ENTREPRISE[entreprise.statut] : null;
 
   return (
+    <Localiser>
     <div className="view">
       <div className="space-greeting">
         <Avatar
@@ -720,5 +722,6 @@ export default function EspaceRecruteur({
       )}
 
     </div>
+    </Localiser>
   );
 }

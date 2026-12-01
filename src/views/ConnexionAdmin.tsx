@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { api, ErreurApi, type Role } from "../api";
 import { useSession } from "../session";
 import { Icon } from "../components/Icons";
+import { Localiser } from "../i18n";
 
 type Mode = "connexion" | "inscription";
 
@@ -56,6 +57,7 @@ export default function ConnexionAdmin({
   const initialisation = mode === "inscription" && initRequise;
 
   return (
+    <Localiser>
     <div className="view">
       <div className="auth-admin">
         <div className="auth-admin-carte">
@@ -157,5 +159,6 @@ export default function ConnexionAdmin({
         </div>
       </div>
     </div>
+    </Localiser>
   );
 }

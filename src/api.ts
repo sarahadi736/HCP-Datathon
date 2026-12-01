@@ -116,6 +116,17 @@ export interface CandidatureEnvoyee {
   majLe: string;
 }
 
+export interface Notification {
+  id: string;
+  type: string;
+  titre: string;
+  message: string;
+  section: string;
+  url: string;
+  creeLe: string;
+  lueLe: string | null;
+}
+
 export interface Contact {
   id: string;
   entreprise: string;
@@ -169,7 +180,7 @@ export interface OffrePlateformeAssistant {
 
 export interface ReponseAssistant {
   reply: string;
-  intent: "profile" | "offers" | "professions" | "training" | "orientation" | "help" | "other";
+  intent: "profile" | "offers" | "professions" | "training" | "enterprise" | "orientation" | "help" | "other";
   language: "fr" | "ar" | "darija" | "other";
   profilePatch: BrouillonAssistant;
   draft: BrouillonAssistant;
@@ -299,6 +310,12 @@ export const api = {
     }),
 
   deconnexion: () => requete<{ ok: true }>("/api/auth/deconnexion", { method: "POST" }),
+  notifications: () =>
+    requete<{ notifications: Notification[]; nonLues: number }>("/api/notifications"),
+  marquerNotificationLue: (id: string) =>
+    requete<{ ok: true }>(`/api/notifications/${id}`, { method: "PATCH" }),
+  marquerNotificationsLues: () =>
+    requete<{ ok: true }>("/api/notifications/lues", { method: "PATCH" }),
 
   assistant: (charge: {
     messages: MessageAssistant[];
