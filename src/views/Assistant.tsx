@@ -4,6 +4,7 @@ import { useSession } from "../session";
 import { Icon } from "../components/Icons";
 import { useAssistantSpeech } from "../hooks/useAssistantSpeech";
 import { Localiser, traduire } from "../i18n";
+import { MESSAGE_INITIAL_ADMIN, personaAssistantPourRole } from "../assistantPersona";
 
 type MessageAffiche = MessageAssistant & {
   result?: ReponseAssistant;
@@ -61,6 +62,8 @@ const MESSAGE_INITIAL: Record<PersonaAssistant, MessageAffiche> = {
   },
 };
 
+const MESSAGE_ADMIN: MessageAffiche = MESSAGE_INITIAL_ADMIN;
+
 const PERSONAS: PersonaAssistant[] = ["candidat", "recruteur", "investisseur"];
 const BROUILLON_VIDE: BrouillonAssistant = {};
 const ACTIONS: Record<PersonaAssistant, { titre: string; description: string; question: string }[]> = {
@@ -113,9 +116,10 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
   const zoneMessages = useRef<HTMLDivElement | null>(null);
   const profilCandidat = session?.utilisateur?.role === "candidat" ? session.profil : null;
   const roleConnecte = session?.utilisateur?.role;
-  const personaConnectee: PersonaAssistant | null =
-    roleConnecte === "candidat" || roleConnecte === "recruteur" ? roleConnecte : null;
+  const personaConnectee = personaAssistantPourRole(roleConnecte);
   const persona = personaConnectee ?? personaChoisie;
+  const messageInitial =
+    roleConnecte === "admin" ? MESSAGE_ADMIN : persona ? MESSAGE_INITIAL[persona] : null;
   const voix = useAssistantSpeech(consentement, (message) => {
     setErreur(message);
     if (modeVocalActif.current) {
@@ -137,7 +141,7 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
 
   useEffect(() => {
     arreterModeVocal();
-    setMessages(persona ? [MESSAGE_INITIAL[persona]] : []);
+    setMessages(messageInitial ? [messageInitial] : []);
     setBrouillon(BROUILLON_VIDE);
     setSaisie("");
     setConsentement(false);
@@ -145,7 +149,7 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
     setPretAConfirmer(false);
     setErreur(null);
     setMessageProfil(null);
-  }, [persona]);
+  }, [messageInitial, persona]);
 
   useEffect(() => {
     zoneMessages.current?.scrollTo({ top: zoneMessages.current.scrollHeight, behavior: "smooth" });
@@ -377,7 +381,7 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
 
   function reinitialiser() {
     arreterModeVocal();
-    setMessages(persona ? [MESSAGE_INITIAL[persona]] : []);
+    setMessages(messageInitial ? [messageInitial] : []);
     setBrouillon(BROUILLON_VIDE);
     setSaisie("");
     setConsentement(false);
@@ -409,29 +413,27 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
         </button>
       </header>
 
-      {!persona && (
+      {!persona && chargementSession && (
+        <p className="small muted" role="status">Chargement de votre espace…</p>
+      )}
+
+      {!persona && !chargementSession && roleConnecte !== "admin" && (
         <section className="card assistant-role-chooser">
           <div className="card-head">
             <div className="card-title">Avant de commencer, quel est votre profil ?</div>
           </div>
           <div className="card-body">
-            {chargementSession ? (
-              <p className="small muted">Chargement de votre espace…</p>
-            ) : (
-              <>
-                <p className="small muted">Choisissez votre profil pour personnaliser les réponses de l'assistant.</p>
-                <div className="assistant-actions">
-                  {PERSONAS.map((choix) => (
-                    <button className="assistant-action" key={choix} onClick={() => setPersonaChoisie(choix)}>
-                      <Icon name={choix === "candidat" ? "user" : choix === "recruteur" ? "briefcase" : "chart"} size={20} />
-                      <span>
-                        <strong>{traduire(choix === "candidat" ? "Je suis candidat(e)" : choix === "recruteur" ? "Je suis recruteur" : "Je suis investisseur")}</strong>
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </>
-            )}
+            <p className="small muted">Choisissez votre profil pour personnaliser les réponses de l'assistant.</p>
+            <div className="assistant-actions">
+              {PERSONAS.map((choix) => (
+                <button className="assistant-action" key={choix} onClick={() => setPersonaChoisie(choix)}>
+                  <Icon name={choix === "candidat" ? "user" : choix === "recruteur" ? "briefcase" : "chart"} size={20} />
+                  <span>
+                    <strong>{traduire(choix === "candidat" ? "Je suis candidat(e)" : choix === "recruteur" ? "Je suis recruteur" : "Je suis investisseur")}</strong>
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
         </section>
       )}

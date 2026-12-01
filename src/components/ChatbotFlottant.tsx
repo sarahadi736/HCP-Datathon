@@ -10,6 +10,11 @@ import { Icon } from "./Icons";
 import { useAssistantSpeech } from "../hooks/useAssistantSpeech";
 import { Localiser, traduire } from "../i18n";
 import { useSession } from "../session";
+import {
+  MESSAGE_INITIAL_ADMIN,
+  personaAssistantPourRole,
+  SUGGESTIONS_ADMIN,
+} from "../assistantPersona";
 
 type MessageWidget = MessageAssistant & { response?: ReponseAssistant };
 type LangueWidget = "fr-FR" | "ar-MA" | "darija";
@@ -82,6 +87,8 @@ const SUGGESTIONS: Record<PersonaAssistant, string[]> = {
   ],
 };
 
+const ACCUEIL_ADMIN: MessageWidget = MESSAGE_INITIAL_ADMIN;
+
 const PERSONAS: PersonaAssistant[] = ["candidat", "recruteur", "investisseur"];
 
 export default function ChatbotFlottant() {
@@ -99,16 +106,17 @@ export default function ChatbotFlottant() {
   const zoneMessages = useRef<HTMLDivElement | null>(null);
   const voix = useAssistantSpeech(consentement, setErreur);
   const roleConnecte = session?.utilisateur?.role;
-  const personaConnectee: PersonaAssistant | null =
-    roleConnecte === "candidat" || roleConnecte === "recruteur" ? roleConnecte : null;
+  const personaConnectee = personaAssistantPourRole(roleConnecte);
   const persona = personaConnectee ?? personaChoisie;
+  const messageInitial =
+    roleConnecte === "admin" ? ACCUEIL_ADMIN : persona ? ACCUEIL[persona] : null;
 
   useEffect(() => {
     zoneMessages.current?.scrollTo({ top: zoneMessages.current.scrollHeight, behavior: "smooth" });
   }, [messages, chargement, ouvert]);
 
   useEffect(() => {
-    setMessages(persona ? [ACCUEIL[persona]] : []);
+    setMessages(messageInitial ? [messageInitial] : []);
     setSaisie("");
     setConsentement(false);
     setErreur(null);
@@ -116,7 +124,7 @@ export default function ChatbotFlottant() {
     reconnaissance.current = null;
     voix.arreter();
     setEcoute(false);
-  }, [persona]);
+  }, [messageInitial, persona]);
 
   useEffect(() => () => {
     reconnaissance.current?.stop();
@@ -260,7 +268,7 @@ export default function ChatbotFlottant() {
               </article>
             ))}
             {chargementSession && !persona && <span className="chatbot-attente" role="status">Chargement de votre espace…</span>}
-            {!chargementSession && !persona && (
+            {!chargementSession && !persona && roleConnecte !== "admin" && (
               <div className="chatbot-suggestions chatbot-persona" role="group" aria-label="Choisissez votre profil">
                 <p>Avant de commencer, quel est votre profil ?</p>
                 {PERSONAS.map((choix) => (
@@ -272,7 +280,7 @@ export default function ChatbotFlottant() {
             )}
             {persona && messages.length === 1 && (
               <div className="chatbot-suggestions">
-                {SUGGESTIONS[persona].map((suggestion) => (
+                {(roleConnecte === "admin" ? SUGGESTIONS_ADMIN : SUGGESTIONS[persona]).map((suggestion) => (
                   <button key={suggestion} onClick={() => void envoyer(traduire(suggestion))}>{suggestion}</button>
                 ))}
               </div>
