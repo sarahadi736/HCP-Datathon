@@ -140,6 +140,8 @@ export interface MessageAssistant {
   content: string;
 }
 
+export type PersonaAssistant = "candidat" | "recruteur" | "investisseur";
+
 export interface BrouillonAssistant {
   ville?: string;
   province?: string;
@@ -323,6 +325,7 @@ export const api = {
     profileDraft: BrouillonAssistant;
     diagnosticActive: boolean;
     consentGemini: boolean;
+    assistantPersona: PersonaAssistant;
   }) =>
     requete<ReponseAssistant>("/api/assistant/message", {
       method: "POST",

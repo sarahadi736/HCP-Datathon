@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { api, ErreurApi, type BrouillonAssistant, type MessageAssistant, type ReponseAssistant } from "../api";
+import { api, ErreurApi, type BrouillonAssistant, type MessageAssistant, type PersonaAssistant, type ReponseAssistant } from "../api";
 import { useSession } from "../session";
 import { Icon } from "../components/Icons";
 import { useAssistantSpeech } from "../hooks/useAssistantSpeech";
@@ -46,12 +46,39 @@ type FenetreVocale = Window & {
   webkitSpeechRecognition?: ConstructeurReconnaissance;
 };
 
-const MESSAGE_INITIAL: MessageAffiche = {
-  role: "assistant",
-  content: "Bonjour ! Je peux vous aider à explorer les données HCP, les métiers, les formations et les offres de la région. Je peux aussi répondre aux questions des entreprises et vous accompagner dans un diagnostic professionnel.",
+const MESSAGE_INITIAL: Record<PersonaAssistant, MessageAffiche> = {
+  candidat: {
+    role: "assistant",
+    content: "Bonjour ! Je suis votre assistant candidat. Je peux vous aider avec votre profil, vos compétences, les formations et les offres d'emploi.",
+  },
+  recruteur: {
+    role: "assistant",
+    content: "Bonjour ! Je suis votre assistant recruteur. Je peux vous aider à définir vos besoins, trouver des compétences et utiliser vos offres publiées.",
+  },
+  investisseur: {
+    role: "assistant",
+    content: "Bonjour ! Je suis votre assistant investisseur. Je peux vous aider à explorer les données HCP, les secteurs régionaux et les compétences disponibles.",
+  },
 };
 
+const PERSONAS: PersonaAssistant[] = ["candidat", "recruteur", "investisseur"];
 const BROUILLON_VIDE: BrouillonAssistant = {};
+const ACTIONS: Record<PersonaAssistant, { titre: string; description: string; question: string }[]> = {
+  candidat: [
+    { titre: "Rechercher un emploi", description: "Offres ATNM et annonces du marché", question: "Aide-moi à rechercher des offres d'emploi qui correspondent à mon profil." },
+    { titre: "Explorer métiers & formations", description: "Référentiels régionaux disponibles", question: "Aide-moi à explorer les métiers et formations qui pourraient me convenir." },
+  ],
+  recruteur: [
+    { titre: "Évaluer les compétences locales", description: "Métiers et profils disponibles dans la région", question: "Quelles compétences et quels profils sont disponibles dans ma région pour mes besoins de recrutement ?" },
+    { titre: "Analyser mes offres", description: "Conseils à partir de mes offres publiées", question: "Analyse les offres publiées par mon entreprise et aide-moi à les améliorer." },
+    { titre: "Comprendre le marché régional", description: "Données HCP et besoins de recrutement", question: "Que disent les données HCP sur le marché du travail régional et mes besoins de recrutement ?" },
+  ],
+  investisseur: [
+    { titre: "Explorer les secteurs régionaux", description: "Activités et indicateurs publics HCP", question: "Quels secteurs régionaux présentent des opportunités selon les données HCP disponibles ?" },
+    { titre: "Analyser les données HCP", description: "Indicateurs, territoires et limites des données", question: "Quels indicateurs HCP peuvent éclairer un investissement dans la région ?" },
+    { titre: "Repérer les compétences disponibles", description: "Métiers et réseau de formation régional", question: "Quelles compétences et formations sont disponibles dans les secteurs régionaux ?" },
+  ],
+};
 
 function urlExterneSecurisee(valeur: string): string | null {
   try {
@@ -63,8 +90,9 @@ function urlExterneSecurisee(valeur: string): string | null {
 }
 
 export default function Assistant({ onConnexion }: { onConnexion: () => void }) {
-  const { session, rafraichir } = useSession();
-  const [messages, setMessages] = useState<MessageAffiche[]>([MESSAGE_INITIAL]);
+  const { session, chargement: chargementSession, rafraichir } = useSession();
+  const [messages, setMessages] = useState<MessageAffiche[]>([]);
+  const [personaChoisie, setPersonaChoisie] = useState<PersonaAssistant | null>(null);
   const [brouillon, setBrouillon] = useState<BrouillonAssistant>(BROUILLON_VIDE);
   const [saisie, setSaisie] = useState("");
   const [consentement, setConsentement] = useState(false);
@@ -84,6 +112,10 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
   const demarrerReconnaissanceRef = useRef<() => boolean>(() => false);
   const zoneMessages = useRef<HTMLDivElement | null>(null);
   const profilCandidat = session?.utilisateur?.role === "candidat" ? session.profil : null;
+  const roleConnecte = session?.utilisateur?.role;
+  const personaConnectee: PersonaAssistant | null =
+    roleConnecte === "candidat" || roleConnecte === "recruteur" ? roleConnecte : null;
+  const persona = personaConnectee ?? personaChoisie;
   const voix = useAssistantSpeech(consentement, (message) => {
     setErreur(message);
     if (modeVocalActif.current) {
@@ -104,6 +136,18 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
   const texteEnLecture = voix.texteEnLecture ?? "";
 
   useEffect(() => {
+    arreterModeVocal();
+    setMessages(persona ? [MESSAGE_INITIAL[persona]] : []);
+    setBrouillon(BROUILLON_VIDE);
+    setSaisie("");
+    setConsentement(false);
+    setDiagnosticActif(false);
+    setPretAConfirmer(false);
+    setErreur(null);
+    setMessageProfil(null);
+  }, [persona]);
+
+  useEffect(() => {
     zoneMessages.current?.scrollTo({ top: zoneMessages.current.scrollHeight, behavior: "smooth" });
   }, [messages, envoi]);
 
@@ -120,6 +164,10 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
   ) {
     const contenu = texteUtilisateur.trim();
     if (!contenu || envoi) return;
+    if (!persona) {
+      setErreur("Choisissez votre profil avant de commencer la conversation.");
+      return;
+    }
     if (!depuisModeVocal) {
       if (modeVocalActif.current) arreterModeVocal();
       else if (reconnaissance.current) {
@@ -147,6 +195,7 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
         profileDraft: brouillon,
         diagnosticActive: diagnosticEnCours,
         consentGemini: true,
+        assistantPersona: persona,
       });
       setBrouillon((actuel) => ({ ...actuel, ...resultat.draft, ...resultat.profilePatch }));
       setPretAConfirmer(resultat.readyForConfirmation);
@@ -172,6 +221,7 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
   }
 
   function demarrerDiagnostic() {
+    if (persona !== "candidat") return;
     setDiagnosticActif(true);
     setPretAConfirmer(false);
     void envoyer("Je souhaite faire un diagnostic professionnel. Pose-moi les questions une par une.", true);
@@ -327,7 +377,7 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
 
   function reinitialiser() {
     arreterModeVocal();
-    setMessages([MESSAGE_INITIAL]);
+    setMessages(persona ? [MESSAGE_INITIAL[persona]] : []);
     setBrouillon(BROUILLON_VIDE);
     setSaisie("");
     setConsentement(false);
@@ -359,25 +409,52 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
         </button>
       </header>
 
-      <div className="assistant-grid">
+      {!persona && (
+        <section className="card assistant-role-chooser">
+          <div className="card-head">
+            <div className="card-title">Avant de commencer, quel est votre profil ?</div>
+          </div>
+          <div className="card-body">
+            {chargementSession ? (
+              <p className="small muted">Chargement de votre espace…</p>
+            ) : (
+              <>
+                <p className="small muted">Choisissez votre profil pour personnaliser les réponses de l'assistant.</p>
+                <div className="assistant-actions">
+                  {PERSONAS.map((choix) => (
+                    <button className="assistant-action" key={choix} onClick={() => setPersonaChoisie(choix)}>
+                      <Icon name={choix === "candidat" ? "user" : choix === "recruteur" ? "briefcase" : "chart"} size={20} />
+                      <span>
+                        <strong>{traduire(choix === "candidat" ? "Je suis candidat(e)" : choix === "recruteur" ? "Je suis recruteur" : "Je suis investisseur")}</strong>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        </section>
+      )}
+
+      {persona && <div className="assistant-grid">
         <aside className="card assistant-tools">
           <div className="card-head">
             <div className="card-title">Comment puis-je aider ?</div>
           </div>
           <div className="card-body">
             <div className="assistant-actions">
-              <button className="assistant-action" onClick={demarrerDiagnostic} disabled={envoi}>
-                <Icon name="user" size={20} />
-                <span><strong>Créer mon profil</strong><small>Diagnostic, une question à la fois</small></span>
-              </button>
-              <button className="assistant-action" onClick={() => void envoyer("Aide-moi à rechercher des offres d'emploi qui correspondent à mon profil.")} disabled={envoi}>
-                <Icon name="search" size={20} />
-                <span><strong>Rechercher un emploi</strong><small>Offres ATNM et annonces du marché</small></span>
-              </button>
-              <button className="assistant-action" onClick={() => void envoyer("Aide-moi à explorer les métiers et formations qui pourraient me convenir.")} disabled={envoi}>
-                <Icon name="chart" size={20} />
-                <span><strong>Explorer métiers & formations</strong><small>Référentiels régionaux disponibles</small></span>
-              </button>
+              {persona === "candidat" && (
+                <button className="assistant-action" onClick={demarrerDiagnostic} disabled={envoi}>
+                  <Icon name="user" size={20} />
+                  <span><strong>Créer mon profil</strong><small>Diagnostic, une question à la fois</small></span>
+                </button>
+              )}
+              {ACTIONS[persona].map((action) => (
+                <button className="assistant-action" key={action.titre} onClick={() => void envoyer(traduire(action.question))} disabled={envoi}>
+                  <Icon name="chart" size={20} />
+                  <span><strong>{traduire(action.titre)}</strong><small>{traduire(action.description)}</small></span>
+                </button>
+              ))}
             </div>
             <label className="field assistant-language">
               <span className="field-label">Langue vocale</span>
@@ -388,9 +465,11 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
               </select>
             </label>
             <p className="assistant-note">La reconnaissance de la Darija dépend du navigateur. Les réponses arabes et darija sont lues par Gemini. Vous pouvez arrêter le mode vocal et écrire à tout moment.</p>
-            <button className="btn assistant-reset" onClick={onConnexion} disabled={Boolean(profilCandidat)}>
-              {profilCandidat ? "Compte candidat connecté" : "Connexion candidat pour enregistrer"}
-            </button>
+            {persona === "candidat" && (
+              <button className="btn assistant-reset" onClick={onConnexion} disabled={Boolean(profilCandidat)}>
+                {profilCandidat ? "Compte candidat connecté" : "Connexion candidat pour enregistrer"}
+              </button>
+            )}
           </div>
         </aside>
 
@@ -522,7 +601,7 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
           </form>
           <p className="assistant-footnote">Les conversations ne sont pas enregistrées par ATNM. Les recommandations d'offres du marché peuvent être périmées.</p>
         </section>
-      </div>
+      </div>}
     </section>
     </Localiser>
   );

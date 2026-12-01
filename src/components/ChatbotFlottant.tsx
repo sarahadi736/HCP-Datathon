@@ -3,11 +3,13 @@ import {
   api,
   ErreurApi,
   type MessageAssistant,
+  type PersonaAssistant,
   type ReponseAssistant,
 } from "../api";
 import { Icon } from "./Icons";
 import { useAssistantSpeech } from "../hooks/useAssistantSpeech";
 import { Localiser, traduire } from "../i18n";
+import { useSession } from "../session";
 
 type MessageWidget = MessageAssistant & { response?: ReponseAssistant };
 type LangueWidget = "fr-FR" | "ar-MA" | "darija";
@@ -46,21 +48,47 @@ type FenetreVocale = Window & {
   webkitSpeechRecognition?: ConstructeurVocal;
 };
 
-const ACCUEIL: MessageWidget = {
-  role: "assistant",
-  content: "Bonjour ! Je peux répondre à vos questions sur les données HCP, les métiers, les formations et les offres de la région. Les recruteurs connectés peuvent aussi me questionner sur leur entreprise et leurs offres.",
+const ACCUEIL: Record<PersonaAssistant, MessageWidget> = {
+  candidat: {
+    role: "assistant",
+    content: "Bonjour ! Je suis votre assistant candidat. Je peux vous aider avec votre profil, vos compétences, les formations et les offres d'emploi.",
+  },
+  recruteur: {
+    role: "assistant",
+    content: "Bonjour ! Je suis votre assistant recruteur. Je peux vous aider à définir vos besoins, trouver des compétences et utiliser vos offres publiées.",
+  },
+  investisseur: {
+    role: "assistant",
+    content: "Bonjour ! Je suis votre assistant investisseur. Je peux vous aider à explorer les données HCP, les secteurs régionaux et les compétences disponibles.",
+  },
 };
 
-const SUGGESTIONS = [
-  "Je cherche un emploi",
-  "Quels métiers correspondent à mes compétences ?",
-  "Quelles formations existent près de chez moi ?",
-  "Que disent les données HCP sur mon secteur ?",
-];
+const SUGGESTIONS: Record<PersonaAssistant, string[]> = {
+  candidat: [
+    "Je cherche un emploi",
+    "Quels métiers correspondent à mes compétences ?",
+    "Quelles formations existent près de chez moi ?",
+    "Que disent les données HCP sur mon secteur ?",
+  ],
+  recruteur: [
+    "Quelles compétences sont disponibles dans ma région ?",
+    "Aide-moi à définir un profil pour mon recrutement.",
+    "Analyse les offres publiées par mon entreprise.",
+  ],
+  investisseur: [
+    "Quels secteurs régionaux sont les plus porteurs selon les données HCP ?",
+    "Quelles compétences et formations sont disponibles dans la région ?",
+    "Quels indicateurs HCP peuvent éclairer un investissement régional ?",
+  ],
+};
+
+const PERSONAS: PersonaAssistant[] = ["candidat", "recruteur", "investisseur"];
 
 export default function ChatbotFlottant() {
+  const { session, chargement: chargementSession } = useSession();
   const [ouvert, setOuvert] = useState(false);
-  const [messages, setMessages] = useState<MessageWidget[]>([ACCUEIL]);
+  const [messages, setMessages] = useState<MessageWidget[]>([]);
+  const [personaChoisie, setPersonaChoisie] = useState<PersonaAssistant | null>(null);
   const [saisie, setSaisie] = useState("");
   const [consentement, setConsentement] = useState(false);
   const [chargement, setChargement] = useState(false);
@@ -70,10 +98,25 @@ export default function ChatbotFlottant() {
   const reconnaissance = useRef<ReconnaissanceVocale | null>(null);
   const zoneMessages = useRef<HTMLDivElement | null>(null);
   const voix = useAssistantSpeech(consentement, setErreur);
+  const roleConnecte = session?.utilisateur?.role;
+  const personaConnectee: PersonaAssistant | null =
+    roleConnecte === "candidat" || roleConnecte === "recruteur" ? roleConnecte : null;
+  const persona = personaConnectee ?? personaChoisie;
 
   useEffect(() => {
     zoneMessages.current?.scrollTo({ top: zoneMessages.current.scrollHeight, behavior: "smooth" });
   }, [messages, chargement, ouvert]);
+
+  useEffect(() => {
+    setMessages(persona ? [ACCUEIL[persona]] : []);
+    setSaisie("");
+    setConsentement(false);
+    setErreur(null);
+    reconnaissance.current?.stop();
+    reconnaissance.current = null;
+    voix.arreter();
+    setEcoute(false);
+  }, [persona]);
 
   useEffect(() => () => {
     reconnaissance.current?.stop();
@@ -82,6 +125,10 @@ export default function ChatbotFlottant() {
   async function envoyer(texteUtilisateur: string) {
     const contenu = texteUtilisateur.trim();
     if (!contenu || chargement) return;
+    if (!persona) {
+      setErreur("Choisissez votre profil avant de commencer la conversation.");
+      return;
+    }
     if (!consentement) {
       setErreur("Acceptez d'abord l'envoi des messages à Gemini.");
       return;
@@ -99,6 +146,7 @@ export default function ChatbotFlottant() {
         profileDraft: {},
         diagnosticActive: false,
         consentGemini: true,
+        assistantPersona: persona,
       });
       const messageAssistant: MessageWidget = { role: "assistant", content: response.reply, response };
       setMessages((precedents) => [...precedents, messageAssistant].slice(-20));
@@ -211,10 +259,21 @@ export default function ChatbotFlottant() {
                 )}
               </article>
             ))}
-            {messages.length === 1 && (
+            {chargementSession && !persona && <span className="chatbot-attente" role="status">Chargement de votre espace…</span>}
+            {!chargementSession && !persona && (
+              <div className="chatbot-suggestions chatbot-persona" role="group" aria-label="Choisissez votre profil">
+                <p>Avant de commencer, quel est votre profil ?</p>
+                {PERSONAS.map((choix) => (
+                  <button key={choix} onClick={() => setPersonaChoisie(choix)}>
+                    {traduire(choix === "candidat" ? "Je suis candidat(e)" : choix === "recruteur" ? "Je suis recruteur" : "Je suis investisseur")}
+                  </button>
+                ))}
+              </div>
+            )}
+            {persona && messages.length === 1 && (
               <div className="chatbot-suggestions">
-                {SUGGESTIONS.map((suggestion) => (
-                  <button key={suggestion} onClick={() => void envoyer(suggestion)}>{suggestion}</button>
+                {SUGGESTIONS[persona].map((suggestion) => (
+                  <button key={suggestion} onClick={() => void envoyer(traduire(suggestion))}>{suggestion}</button>
                 ))}
               </div>
             )}
@@ -223,7 +282,7 @@ export default function ChatbotFlottant() {
 
           {erreur && <p className="chatbot-erreur" role="alert">{erreur}</p>}
 
-          <div className="chatbot-pied">
+          {persona && <div className="chatbot-pied">
             <label className="chatbot-consentement">
               <input
                 type="checkbox"
@@ -273,7 +332,7 @@ export default function ChatbotFlottant() {
               </form>
             </div>
             <small className="chatbot-note">*Darija : reconnaissance variable selon le navigateur.</small>
-          </div>
+          </div>}
         </section>
       )}
       <button

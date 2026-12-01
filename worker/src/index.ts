@@ -448,7 +448,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
       env,
       url,
       corps,
-      utilisateur?.role === "recruteur" ? utilisateur.id : undefined,
+      utilisateur ? { id: utilisateur.id, role: utilisateur.role } : undefined,
     ));
   }
 

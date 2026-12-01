@@ -380,12 +380,23 @@ export async function repondreAssistant(
   env: Env,
   url: URL,
   charge: unknown,
-  utilisateurRecruteurId?: string,
+  utilisateur?: { id: string; role: "candidat" | "recruteur" | "admin" },
 ): Promise<Record<string, unknown>> {
   const corps = objet(charge);
   if (corps.consentGemini !== true) {
     throw new ErreurApi(400, "Confirmez votre accord avant d'envoyer la conversation à Gemini.");
   }
+  const personaDemande = corps.assistantPersona;
+  if (
+    personaDemande !== "candidat" &&
+    personaDemande !== "recruteur" &&
+    personaDemande !== "investisseur"
+  ) {
+    throw new ErreurApi(400, "Choisissez votre profil avant d'envoyer un message à l'assistant.");
+  }
+  const persona = utilisateur?.role === "candidat" || utilisateur?.role === "recruteur"
+    ? utilisateur.role
+    : personaDemande;
   const cle = env.GEMINI_API_KEY?.trim();
   if (!cle) throw new ErreurApi(503, "Assistant IA non configuré. L'administrateur doit définir le secret Gemini.");
 
@@ -394,8 +405,8 @@ export async function repondreAssistant(
   const brouillon = validerBrouillon(corps.profileDraft);
   const [sources, contexteEntreprise] = await Promise.all([
     chargerReferences(env, url),
-    utilisateurRecruteurId
-      ? chargerContexteEntreprise(env, utilisateurRecruteurId)
+    utilisateur?.role === "recruteur"
+      ? chargerContexteEntreprise(env, utilisateur.id)
       : Promise.resolve(null),
   ]);
   const requeteUtilisateur = messages.filter((message) => message.role === "user").map((message) => message.content).join(" ");
@@ -424,6 +435,12 @@ export async function repondreAssistant(
   });
   const instructions = [
     "Tu es l'assistant d'orientation et d'emploi de la plateforme ATNM pour Tanger-Tétouan-Al Hoceïma.",
+    `Profil de la personne : ${persona}. Adapte tes réponses à son rôle et à l'espace dans lequel elle se trouve.`,
+    persona === "candidat"
+      ? "Pour un candidat, privilégie l'orientation professionnelle, les compétences, les formations et les offres pertinentes. N'enregistre rien et ne suppose aucun détail personnel sans confirmation explicite."
+      : persona === "recruteur"
+        ? "Pour un recruteur, aide à définir les besoins de recrutement, à comprendre les métiers et compétences disponibles et à utiliser les offres. Utilise les informations privées de l'entreprise uniquement si le contexte authentifié les fournit."
+        : "Pour un investisseur, privilégie les données HCP publiques, les tendances et secteurs régionaux, les compétences et l'écosystème de formation. Ne divulgue aucune donnée privée de candidat ou d'entreprise.",
     "Réponds dans la langue et le registre du dernier message : français, arabe ou darija marocaine. La compréhension de la darija peut être imparfaite; demande une précision si nécessaire.",
     "Pose au maximum une question à la fois. Ne prétends jamais être humain et n'invente aucune offre, formation, statistique, disponibilité ou donnée.",
     "Réponds aussi aux questions des entreprises sur les métiers, compétences, formations et indicateurs du territoire. Les données HCP complètes sont fournies : précise toujours l'année, le territoire et la source des chiffres; distingue les observations des projections et indique les limites ou données manquantes.",
