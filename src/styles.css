@@ -805,15 +805,15 @@ button.stat-card { border: 1px solid var(--line); }
   border-radius: 22px 0 0 22px;
   background-image:
     linear-gradient(120deg, rgba(18, 57, 95, 0.25), rgba(18, 57, 95, 0.05)),
-    url("/images/seniors-tablette.jpg");
+    url("/images/rejoindre-atnm.webp");
   background-size: cover; background-position: center;
-  min-height: 300px;
+  aspect-ratio: 1;
 }
 .rejoindre-carte {
   background: #fff; border: 1px solid var(--line);
   border-radius: 0 22px 22px 0;
   padding: 30px 32px; box-shadow: var(--shadow);
-  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px;
   transform-style: preserve-3d; transition: transform 260ms ease, box-shadow 260ms ease;
 }
 .rejoindre-icone {
@@ -863,7 +863,7 @@ button.stat-card { border: 1px solid var(--line); }
   .verification-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .moteurs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .accueil-rejoindre { grid-template-columns: minmax(0, 1fr); }
-  .rejoindre-visuel { border-radius: 22px 22px 0 0; min-height: 200px; }
+  .rejoindre-visuel { border-radius: 22px 22px 0 0; }
   .rejoindre-carte { border-radius: 0 0 22px 22px; padding: 24px; }
 }
 @media (max-width: 720px) {
