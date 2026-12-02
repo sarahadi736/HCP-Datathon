@@ -1,5 +1,5 @@
 {
- "maj_le": "2026-12-01",
+ "maj_le": "2026-12-02",
  "offres": [
   {
    "id": "RK_189124",
@@ -12,7 +12,7 @@
    "url": "https://www.rekrute.com/offre-emploi-conseiller-clientele-hf---tanger-recrutement-attijariwafa-bank-tanger-189124.html",
    "date_publication": "30/11/2026",
    "premiere_vue": "2026-12-01",
-   "derniere_vue": "2026-12-01",
+   "derniere_vue": "2026-12-02",
    "origine": "collecte"
   },
   {
@@ -26,7 +26,7 @@
    "url": "https://www.rekrute.com/offre-emploi-conseiller-clientele-hf---tetouan-oued-laou-recrutement-attijariwafa-bank-tetouan-189123.html",
    "date_publication": "30/11/2026",
    "premiere_vue": "2026-12-01",
-   "derniere_vue": "2026-12-01",
+   "derniere_vue": "2026-12-02",
    "origine": "collecte"
   },
   {
@@ -40,7 +40,7 @@
    "url": "https://www.rekrute.com/offre-emploi-conseiller-clientele-hf---tetouan-al-houceima-recrutement-attijariwafa-bank-tetouan-189122.html",
    "date_publication": "30/11/2026",
    "premiere_vue": "2026-12-01",
-   "derniere_vue": "2026-12-01",
+   "derniere_vue": "2026-12-02",
    "origine": "collecte"
   },
   {
@@ -54,7 +54,7 @@
    "url": "https://www.rekrute.com/offre-emploi-gestionnaire-clientele-hf---tetouan-al-houceima-recrutement-attijariwafa-bank-tetouan-189121.html",
    "date_publication": "30/11/2026",
    "premiere_vue": "2026-12-01",
-   "derniere_vue": "2026-12-01",
+   "derniere_vue": "2026-12-02",
    "origine": "collecte"
   },
   {
@@ -68,7 +68,7 @@
    "url": "https://www.rekrute.com/offre-emploi-gestionnaire-clientele-hf---tanger-recrutement-attijariwafa-bank-tanger-189120.html",
    "date_publication": "30/11/2026",
    "premiere_vue": "2026-12-01",
-   "derniere_vue": "2026-12-01",
+   "derniere_vue": "2026-12-02",
    "origine": "collecte"
   },
   {
@@ -81,7 +81,7 @@
    "source": "ReKrute",
    "url": "https://www.rekrute.com/fr/offre-emploi-chargee-dadministration-du-personnel-rh-recrutement-groupe-vilavi-tanger-187415.html",
    "origine": "import",
-   "derniere_vue": "2026-12-01",
+   "derniere_vue": "2026-12-02",
    "premiere_vue": "2026-12-01",
    "date_publication": "30/11/2026"
   },
@@ -96,7 +96,7 @@
    "url": "https://www.rekrute.com/offre-emploi-pharmacienne-responsable-recrutement-akdital-al-hoceima-189063.html",
    "date_publication": "27/11/2026",
    "premiere_vue": "2026-11-29",
-   "derniere_vue": "2026-12-01",
+   "derniere_vue": "2026-12-02",
    "origine": "collecte"
   },
   {
@@ -110,7 +110,7 @@
    "url": "https://www.rekrute.com/offre-emploi-pilote-pepp-secteur-automobile-recrutement-alten-maroc-tetouan-189060.html",
    "date_publication": "27/11/2026",
    "premiere_vue": "2026-11-29",
-   "derniere_vue": "2026-12-01",
+   "derniere_vue": "2026-12-02",
    "origine": "collecte"
   },
   {
@@ -124,7 +124,7 @@
    "url": "https://www.rekrute.com/offre-emploi-approvisionneur-recrutement-alten-maroc-tetouan-189058.html",
    "date_publication": "27/11/2026",
    "premiere_vue": "2026-11-29",
-   "derniere_vue": "2026-12-01",
+   "derniere_vue": "2026-12-02",
    "origine": "collecte"
   },
   {
@@ -138,7 +138,7 @@
    "url": "https://www.rekrute.com/offre-emploi-e-bom-pilote-recrutement-alten-maroc-tetouan-189049.html",
    "date_publication": "27/11/2026",
    "premiere_vue": "2026-11-29",
-   "derniere_vue": "2026-12-01",
+   "derniere_vue": "2026-12-02",
    "origine": "collecte"
   },
   {
@@ -238,6 +238,48 @@
    "derniere_vue": "2026-11-20",
    "premiere_vue": "2026-11-20",
    "date_publication": "17/11/2026"
+  },
+  {
+   "id": "RK_189169",
+   "titre": "Chargé(e)s d’Affaires Entreprises",
+   "entreprise": "Cih Bank",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-chargees-daffaires-entreprises-recrutement-cih-bank-tanger-189169.html",
+   "date_publication": "01/12/2026",
+   "premiere_vue": "2026-12-02",
+   "derniere_vue": "2026-12-02",
+   "origine": "collecte"
+  },
+  {
+   "id": "RK_189161",
+   "titre": "Approvisionneur confirmé",
+   "entreprise": "Alten Maroc",
+   "ville": "Tetouan",
+   "province": "Tétouan",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-approvisionneur-confirme-recrutement-alten-maroc-tetouan-189161.html",
+   "date_publication": "01/12/2026",
+   "premiere_vue": "2026-12-02",
+   "derniere_vue": "2026-12-02",
+   "origine": "collecte"
+  },
+  {
+   "id": "RK_188725",
+   "titre": "Responsable service formation en Assurance (H/F) Tanger",
+   "entreprise": "Groupe Vilavi",
+   "ville": "TANGER",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-responsable-service-formation-en-assurance-hf-tanger-recrutement-groupe-vilavi-tanger-188725.html",
+   "date_publication": "01/12/2026",
+   "premiere_vue": "2026-12-02",
+   "derniere_vue": "2026-12-02",
+   "origine": "collecte"
   },
   {
    "id": "OFFER_0101",
