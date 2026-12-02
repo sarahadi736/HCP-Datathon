@@ -204,21 +204,53 @@ function chargerFormations(valeur: unknown): FormationReference[] {
   }).filter((f) => f.code && f.organisme);
 }
 
+function datePublicationOffre(valeur: unknown): Date | null {
+  const valeurDate = texte(valeur, 80);
+  const dateFr = valeurDate.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (dateFr) {
+    return new Date(Date.UTC(Number(dateFr[3]), Number(dateFr[2]) - 1, Number(dateFr[1])));
+  }
+  const timestamp = Date.parse(valeurDate);
+  return Number.isNaN(timestamp) ? null : new Date(timestamp);
+}
+
+function offreActiveDansCollecte(offre: Record<string, unknown>, meta: Record<string, unknown>): boolean {
+  const datePublication = datePublicationOffre(offre.date_publication);
+  if (!datePublication) return false;
+
+  const now = new Date();
+  const dateLimite = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - 30);
+  if (datePublication.getTime() < dateLimite) return false;
+
+  const statuts = objet(meta.statuts_sources);
+  const statutSource = texte(statuts[texte(offre.source, 80)], 100);
+  if (statutSource !== "OK" && !statutSource.startsWith("OK (")) return false;
+
+  const vueDerniereCollecte = typeof offre.vue_derniere_collecte === "boolean"
+    ? offre.vue_derniere_collecte
+    : texte(offre.derniere_vue, 10) === texte(meta.collecte_le, 10);
+  return vueDerniereCollecte;
+}
+
 function chargerOffresMarche(valeur: unknown): OffreMarcheReference[] {
   const racine = objet(valeur);
   if (!Array.isArray(racine.offres)) throw new ErreurApi(503, "Les offres du marché sont indisponibles.");
-  return racine.offres.slice(0, 150).map((item): OffreMarcheReference => {
-    const offre = objet(item);
-    return {
-      id: texte(offre.id, 100),
-      titre: texte(offre.titre, 180),
-      entreprise: texte(offre.entreprise, 140),
-      ville: texte(offre.ville, 80),
-      province: texte(offre.province, 80),
-      source: texte(offre.source, 80),
-      url: texte(offre.url, 500),
-    };
-  }).filter((o) => o.id && o.titre);
+  const meta = objet(racine.meta);
+  return racine.offres
+    .map(objet)
+    .filter((offre) => offreActiveDansCollecte(offre, meta))
+    .slice(0, 150)
+    .map((offre): OffreMarcheReference => {
+      return {
+        id: texte(offre.id, 100),
+        titre: texte(offre.titre, 180),
+        entreprise: texte(offre.entreprise, 140),
+        ville: texte(offre.ville, 80),
+        province: texte(offre.province, 80),
+        source: texte(offre.source, 80),
+        url: texte(offre.url, 500),
+      };
+    }).filter((o) => o.id && o.titre);
 }
 
 async function chargerOffresPlateforme(env: Env): Promise<OffrePlateformeReference[]> {

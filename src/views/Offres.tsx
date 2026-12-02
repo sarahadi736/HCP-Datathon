@@ -19,6 +19,15 @@ const MAX_AFFICHEES = 200;
 
 type Onglet = "marche" | "plateforme";
 
+function urlExterneSecurisee(valeur: string): string | null {
+  try {
+    const url = new URL(valeur);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function Offres({
   data,
   offresMarche,
@@ -31,6 +40,7 @@ export default function Offres({
   const [onglet, setOnglet] = useState<Onglet>(
     offresMarche && offresMarche.offres.length > 0 ? "marche" : "plateforme",
   );
+  const totalOffresMarche = offresMarche ? offresActives(offresMarche).length : 0;
 
   return (
     <Localiser>
@@ -52,7 +62,7 @@ export default function Offres({
           className={onglet === "marche" ? "active" : ""}
           onClick={() => setOnglet("marche")}
         >
-          Offres du marché{offresMarche ? ` (${fr.format(offresMarche.meta.nb_offres)})` : ""}
+          Offres du marché{offresMarche ? ` (${fr.format(totalOffresMarche)})` : ""}
         </button>
         <button
           role="tab"
@@ -84,6 +94,7 @@ function Marche({ data, offresMarche }: { data: Dataset; offresMarche: OffresMar
 
   const offres = offresMarche ? offresActives(offresMarche) : [];
   const archivees = offresMarche ? offresArchivees(offresMarche) : [];
+  const urlSelection = selection ? urlExterneSecurisee(selection.url) : null;
 
   const villes = useMemo(() => {
     const compte = new Map<string, number>();
@@ -121,6 +132,9 @@ function Marche({ data, offresMarche }: { data: Dataset; offresMarche: OffresMar
     () => new Set(offres.map((o) => o.entreprise).filter(Boolean)).size,
     [offres],
   );
+  const nouvelles = offres.filter((offre) =>
+    estNouvelleOffre(offre, offresMarche?.meta.collecte_le ?? ""),
+  ).length;
 
   if (!offresMarche || (offres.length === 0 && archivees.length === 0)) {
     return (
@@ -146,8 +160,8 @@ function Marche({ data, offresMarche }: { data: Dataset; offresMarche: OffresMar
           <div className="kpi-value">{fr.format(offres.length)}</div>
           <div className="kpi-foot">
             {traduire("Mise à jour le")} {offresMarche.meta.collecte_le}
-            {offres.filter((offre) => estNouvelleOffre(offre, offresMarche.meta.collecte_le)).length > 0
-              ? ` · ${offres.filter((offre) => estNouvelleOffre(offre, offresMarche.meta.collecte_le)).length} ${traduire("nouvelles")}`
+            {nouvelles > 0
+              ? ` · ${nouvelles} ${traduire(nouvelles > 1 ? "nouvelles" : "nouvelle")}`
               : ""}
           </div>
           <div className="kpi-foot">
@@ -271,8 +285,8 @@ function Marche({ data, offresMarche }: { data: Dataset; offresMarche: OffresMar
               <p className="small" style={{ margin: 0 }}>
                 {traduire("Publication :")} {selection.date_publication || traduire("Date non précisée")}
               </p>
-              {selection.url && (
-                <a className="btn primary" href={selection.url} target="_blank" rel="noopener noreferrer">
+              {urlSelection && (
+                <a className="btn primary" href={urlSelection} target="_blank" rel="noopener noreferrer">
                   Voir l'annonce d'origine
                 </a>
               )}
@@ -288,25 +302,28 @@ function Marche({ data, offresMarche }: { data: Dataset; offresMarche: OffresMar
           flush
         >
           <div className="list">
-            {archivees.slice(0, MAX_AFFICHEES).map((offre) => (
-              <div key={offre.id} className="list-item">
-                <span className="li-main">
-                  <span className="li-title">
-                    {offre.titre} <Badge tone="warn">{traduire("À vérifier")}</Badge>
-                    <Badge tone="low">{offre.source}</Badge>
+            {archivees.slice(0, MAX_AFFICHEES).map((offre) => {
+              const url = urlExterneSecurisee(offre.url);
+              return (
+                <div key={offre.id} className="list-item">
+                  <span className="li-main">
+                    <span className="li-title">
+                      {offre.titre} <Badge tone="warn">{traduire("À vérifier")}</Badge>
+                      <Badge tone="low">{offre.source}</Badge>
+                    </span>
+                    <span className="li-sub">
+                      {offre.entreprise || "Entreprise non précisée"} · {offre.ville || "Ville non précisée"}
+                      {" · "}{traduire("Publication :")} {offre.date_publication || traduire("Date non précisée")}
+                    </span>
                   </span>
-                  <span className="li-sub">
-                    {offre.entreprise || "Entreprise non précisée"} · {offre.ville || "Ville non précisée"}
-                    {" · "}{traduire("Publication :")} {offre.date_publication || traduire("Date non précisée")}
-                  </span>
-                </span>
-                {offre.url && (
-                  <a className="li-sub nowrap" href={offre.url} target="_blank" rel="noopener noreferrer">
-                    {traduire("Voir la source")}
-                  </a>
-                )}
-              </div>
-            ))}
+                  {url && (
+                    <a className="li-sub nowrap" href={url} target="_blank" rel="noopener noreferrer">
+                      {traduire("Voir la source")}
+                    </a>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </Card>
       )}
