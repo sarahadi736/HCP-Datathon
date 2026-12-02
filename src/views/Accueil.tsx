@@ -136,36 +136,45 @@ export default function Accueil({
               avec ses outils et son langage.
             </p>
           </header>
-          <div className="audience-grid">
-            <article className="audience-card audience-card--candidate">
-              <span className="audience-icon"><Icon name="user" size={28} /></span>
-              <h3>Je cherche un emploi</h3>
-              <p>Faites reconnaître vos compétences et accédez aux opportunités de la région.</p>
-              <ul>
-                <li><Icon name="check" size={20} />Créer un profil professionnel</li>
-                <li><Icon name="check" size={20} />Valoriser ses compétences</li>
-                <li><Icon name="check" size={20} />Consulter les opportunités</li>
-                <li><Icon name="check" size={20} />Découvrir le réseau de formation</li>
-              </ul>
-              <button className="btn primary" onClick={() => onEspace("candidat")}>
-                Créer mon profil <Icon name="arrow" size={16} />
-              </button>
-            </article>
-            <article className="audience-card audience-card--company">
-              <span className="audience-icon"><Icon name="building" size={28} /></span>
-              <h3>Je suis une entreprise</h3>
-              <p>Recrutez localement et comprenez les compétences disponibles dans le Nord.</p>
-              <ul>
-                <li><Icon name="check" size={20} />Publier des offres d'emploi</li>
-                <li><Icon name="check" size={20} />Rechercher des profils et compétences</li>
-                <li><Icon name="check" size={20} />Identifier les compétences de la région</li>
-                <li><Icon name="check" size={20} />Analyser les besoins en recrutement</li>
-              </ul>
-              <button className="btn primary" onClick={() => onEspace("recruteur")}>
-                Inscrire mon entreprise <Icon name="arrow" size={16} />
-              </button>
-            </article>
-          </div>
+          
+<div className="audience-grid">
+  <article className="audience-card audience-card--candidate">
+    <img
+      className="audience-photo"
+      src="/images/espace-candidat.png"
+      alt="Talents et compétences du Nord"
+      loading="lazy"
+    />
+
+    <div className="audience-content">
+      <h3>Je cherche un emploi</h3>
+      <p>Des opportunités à la hauteur de vos compétences.</p>
+
+      <button className="btn primary" onClick={() => onEspace("candidat")}>
+        Créer mon profil <Icon name="arrow" size={16} />
+      </button>
+    </div>
+  </article>
+
+  <article className="audience-card audience-card--company">
+    <img
+      className="audience-photo"
+      src="/images/espace-entreprise.png"
+      alt="Entreprises et investisseurs du Nord"
+      loading="lazy"
+    />
+
+    <div className="audience-content">
+      <h3>Je suis une entreprise</h3>
+      <p>Les bons talents pour vos ambitions.</p>
+
+      <button className="btn primary" onClick={() => onEspace("recruteur")}>
+        Inscrire mon entreprise <Icon name="arrow" size={16} />
+      </button>
+    </div>
+  </article>
+</div>
+
         </div>
       </section>
 
