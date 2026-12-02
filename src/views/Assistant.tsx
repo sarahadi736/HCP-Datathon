@@ -10,7 +10,7 @@ type MessageAffiche = MessageAssistant & {
   result?: ReponseAssistant;
   language?: ReponseAssistant["language"];
 };
-type LangueVocale = "fr-FR" | "ar-MA" | "darija";
+type LangueVocale = "fr-FR" | "ar-MA" | "darija" | "en-US";
 
 interface AlternativeVocale {
   transcript: string;
@@ -464,6 +464,7 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
                 <option value="fr-FR">Français</option>
                 <option value="ar-MA">Arabe (Maroc)</option>
                 <option value="darija">Darija (essai via arabe marocain)</option>
+                <option value="en-US">Anglais</option>
               </select>
             </label>
             <p className="assistant-note">La reconnaissance de la Darija dépend du navigateur. Les réponses arabes et darija sont lues par Gemini. Vous pouvez arrêter le mode vocal et écrire à tout moment.</p>

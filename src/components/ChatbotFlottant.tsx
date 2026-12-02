@@ -17,7 +17,7 @@ import {
 } from "../assistantPersona";
 
 type MessageWidget = MessageAssistant & { response?: ReponseAssistant };
-type LangueWidget = "fr-FR" | "ar-MA" | "darija";
+type LangueWidget = "fr-FR" | "ar-MA" | "darija" | "en-US";
 
 interface AlternativeVocale {
   transcript: string;
@@ -313,6 +313,7 @@ export default function ChatbotFlottant() {
                 <option value="fr-FR">FR</option>
                 <option value="ar-MA">AR</option>
                 <option value="darija">Darija*</option>
+                <option value="en-US">EN</option>
               </select>
               <form onSubmit={soumettre}>
                 <textarea

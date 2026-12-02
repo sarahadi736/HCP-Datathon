@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api, ErreurApi, type ReponseAssistant } from "../api";
 
-type LangueVocale = "fr-FR" | "ar-MA" | "darija";
+type LangueVocale = "fr-FR" | "ar-MA" | "darija" | "en-US";
 type LangueReponse = ReponseAssistant["language"];
 
 interface CacheAudio {
