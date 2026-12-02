@@ -17,6 +17,8 @@ import { Icon } from "./components/Icons";
 import { Logo } from "./components/Logo";
 import Footer from "./components/Footer";
 import ChatbotFlottant from "./components/ChatbotFlottant";
+import SecuriteCompte from "./components/SecuriteCompte";
+import ActionCompte from "./views/ActionCompte";
 import type { Role } from "./api";
 import { FournisseurLangue, Localiser, SelecteurLangue, useLangue } from "./i18n";
 
@@ -28,6 +30,7 @@ type ViewKey =
   | "connexion-candidat"
   | "connexion-recruteur"
   | "connexion-admin"
+  | "auth-action"
   | "admin-dashboard"
   | "espace";
 
@@ -42,6 +45,7 @@ function vueDepuisUrl(): ViewKey {
   const chemin = window.location.pathname.replace(/\/+$/, "") || "/";
   if (chemin === "/admin/login") return "connexion-admin";
   if (chemin === "/admin/dashboard") return "admin-dashboard";
+  if (chemin === "/verify-email" || chemin === "/reset-password") return "auth-action";
   return "accueil";
 }
 
@@ -62,10 +66,12 @@ const SECTIONS: Record<Role, SectionEspace[]> = {
     { cle: "cvtheque", label: "Recherche de profils", icone: "search" },
     { cle: "assistant", label: "ATLAS", icone: "sparkles" },
     { cle: "entreprise", label: "Fiche entreprise", icone: "building" },
+    { cle: "parametres", label: "Sécurité du compte", icone: "settings" },
   ],
   admin: [
     { cle: "pilotage", label: "Recruteurs & vérification", icone: "shield" },
     { cle: "assistant", label: "ATLAS", icone: "sparkles" },
+    { cle: "securite", label: "Sécurité du compte", icone: "settings" },
   ],
 };
 
@@ -106,6 +112,11 @@ function Coque() {
             : null;
     if (chemin && window.location.pathname !== chemin) {
       window.history.pushState(null, "", chemin);
+    } else if (
+      view !== "auth-action" &&
+      ["/verify-email", "/reset-password"].includes(window.location.pathname)
+    ) {
+      window.history.replaceState(null, "", "/");
     }
   }, [view]);
 
@@ -240,12 +251,18 @@ function Coque() {
           onAllerTerritoires={() => ouvrirTerritoires()}
         />
       )}
-      {section !== "assistant" && role === "recruteur" && (
+      {section === "parametres" && role === "recruteur" && <SecuriteCompte />}
+      {section !== "assistant" && section !== "parametres" && role === "recruteur" && (
         <EspaceRecruteur data={data!} section={section} onSection={setSection} />
       )}
-      {section !== "assistant" && role === "admin" && <EspaceAdmin />}
+      {section === "securite" && role === "admin" && <SecuriteCompte />}
+      {section !== "assistant" && section !== "securite" && role === "admin" && <EspaceAdmin />}
     </>
   ) : null;
+
+  if (view === "auth-action") {
+    return <ActionCompte onConnexion={() => ouvrirConnexion("candidat")} />;
+  }
 
   if (
     (view === "espace" && role) ||

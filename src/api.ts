@@ -211,6 +211,29 @@ export interface ReponseSession {
   entreprise?: Entreprise | null;
 }
 
+export interface SessionActive {
+  id: string;
+  creeLe: string;
+  expireLe: string;
+  agent: string;
+  actuelle: boolean;
+}
+
+export interface DefiMfa {
+  mfaRequired?: boolean;
+  mfaSetupRequired?: boolean;
+  challengeToken?: string;
+  setupToken?: string;
+  secret?: string;
+  otpauthUri?: string;
+}
+
+export interface ReponseAuth extends DefiMfa {
+  utilisateur?: Utilisateur;
+  verificationRequired?: boolean;
+  codesRecuperation?: string[];
+}
+
 export interface CelluleAgregat {
   cle: string;
   n: number;
@@ -294,12 +317,12 @@ export const api = {
   supprimerPhoto: () => requete<{ ok: true }>("/api/espace/photo", { method: "DELETE" }),
 
   connexion: (email: string, motDePasse: string) =>
-    requete<{ utilisateur: Utilisateur }>("/api/auth/connexion", {
+    requete<ReponseAuth>("/api/auth/connexion", {
       method: "POST",
       body: JSON.stringify({ email, motDePasse }),
     }),
   connexionAdmin: (email: string, motDePasse: string) =>
-    requete<{ utilisateur: Omit<Utilisateur, "role"> & { role: "admin" } }>(
+    requete<ReponseAuth>(
       "/api/auth/connexion-admin",
       {
         method: "POST",
@@ -308,12 +331,54 @@ export const api = {
     ),
 
   inscription: (charge: Record<string, unknown>) =>
-    requete<{ utilisateur: Utilisateur }>("/api/auth/inscription", {
+    requete<ReponseAuth>("/api/auth/inscription", {
       method: "POST",
       body: JSON.stringify(charge),
     }),
 
   deconnexion: () => requete<{ ok: true }>("/api/auth/deconnexion", { method: "POST" }),
+  verifierEmail: (token: string) =>
+    requete<{ ok: true }>("/api/auth/verifier-email", { method: "POST", body: JSON.stringify({ token }) }),
+  renvoyerVerification: (email: string) =>
+    requete<{ ok: true; message: string }>("/api/auth/renvoyer-verification", {
+      method: "POST",
+      body: JSON.stringify({ email }),
+    }),
+  demanderReinitialisation: (email: string) =>
+    requete<{ ok: true; message: string }>("/api/auth/mot-de-passe-oublie", {
+      method: "POST",
+      body: JSON.stringify({ email }),
+    }),
+  reinitialiserMotDePasse: (token: string, nouveauMotDePasse: string) =>
+    requete<{ ok: true }>("/api/auth/reinitialiser-mot-de-passe", {
+      method: "POST",
+      body: JSON.stringify({ token, nouveauMotDePasse }),
+    }),
+  securiteCompte: () =>
+    requete<{ emailVerifieLe: string | null; mfaActive: boolean }>("/api/auth/securite"),
+  sessionsActives: () => requete<{ sessions: SessionActive[] }>("/api/auth/sessions"),
+  revoquerSession: (id: string) =>
+    requete<{ ok: true }>(`/api/auth/sessions/${encodeURIComponent(id)}`, { method: "DELETE" }),
+  changerMotDePasse: (motDePasseActuel: string, nouveauMotDePasse: string) =>
+    requete<{ ok: true }>("/api/auth/changer-mot-de-passe", {
+      method: "POST",
+      body: JSON.stringify({ motDePasseActuel, nouveauMotDePasse }),
+    }),
+  activerMfa: (motDePasse: string) =>
+    requete<{ setupToken: string; secret: string; otpauthUri: string }>("/api/auth/mfa/activer", {
+      method: "POST",
+      body: JSON.stringify({ motDePasse }),
+    }),
+  confirmerActivationMfa: (setupToken: string, code: string) =>
+    requete<ReponseAuth>("/api/auth/mfa/confirmer-activation", {
+      method: "POST",
+      body: JSON.stringify({ setupToken, code }),
+    }),
+  verifierConnexionMfa: (challengeToken: string, code: string) =>
+    requete<ReponseAuth>("/api/auth/mfa/verifier-connexion", {
+      method: "POST",
+      body: JSON.stringify({ challengeToken, code }),
+    }),
   notifications: () =>
     requete<{ notifications: Notification[]; nonLues: number }>("/api/notifications"),
   marquerNotificationLue: (id: string) =>

@@ -1,11 +1,12 @@
 import { useState, type FormEvent } from "react";
-import { api, ErreurApi, type Role } from "../api";
+import { api, ErreurApi, type DefiMfa, type Role } from "../api";
 import { useSession } from "../session";
 import { Icon } from "../components/Icons";
 import { SelecteurGeographique } from "../components/SelecteurGeographique";
 import { Localiser } from "../i18n";
+import EtapeMfa from "../components/EtapeMfa";
 
-type Mode = "connexion" | "inscription";
+type Mode = "connexion" | "inscription" | "oubli";
 
 export default function ConnexionCandidat({
   onConnecte,
@@ -25,19 +26,30 @@ export default function ConnexionCandidat({
   const [province, setProvince] = useState("");
   const [ville, setVille] = useState("");
   const [erreur, setErreur] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+  const [defiMfa, setDefiMfa] = useState<DefiMfa | null>(null);
   const [envoi, setEnvoi] = useState(false);
 
   async function soumettre(evenement: FormEvent) {
     evenement.preventDefault();
     setErreur(null);
+    setMessage(null);
     setEnvoi(true);
     try {
-      if (mode === "connexion") {
-        const { utilisateur } = await api.connexion(email, motDePasse);
+      if (mode === "oubli") {
+        const resultat = await api.demanderReinitialisation(email);
+        setMessage(resultat.message);
+      } else if (mode === "connexion") {
+        const resultat = await api.connexion(email, motDePasse);
+        if (resultat.mfaRequired || resultat.mfaSetupRequired) {
+          setDefiMfa(resultat);
+          return;
+        }
+        if (!resultat.utilisateur) throw new Error("Réponse de connexion invalide.");
         await rafraichir();
-        onConnecte(utilisateur.role);
+        onConnecte(resultat.utilisateur.role);
       } else {
-        const { utilisateur } = await api.inscription({
+        await api.inscription({
           role: "candidat",
           email,
           motDePasse,
@@ -46,14 +58,34 @@ export default function ConnexionCandidat({
           province,
           ville,
         });
-        await rafraichir();
-        onConnecte(utilisateur.role);
+        setMessage("Compte créé. Consultez votre e-mail et confirmez votre adresse avant de vous connecter.");
+        setMode("connexion");
       }
     } catch (e) {
       setErreur(e instanceof ErreurApi ? e.message : "Connexion impossible, réessayez.");
     } finally {
       setEnvoi(false);
     }
+  }
+
+  async function renvoyerVerification() {
+    setErreur(null);
+    setMessage(null);
+    try {
+      const resultat = await api.renvoyerVerification(email);
+      setMessage(resultat.message);
+    } catch (e) {
+      setErreur(e instanceof ErreurApi ? e.message : "Impossible d’envoyer le lien.");
+    }
+  }
+
+  async function terminerMfa(reponse: { utilisateur?: { role: Role } }) {
+    if (!reponse.utilisateur) {
+      setErreur("La réponse de vérification est invalide.");
+      return;
+    }
+    await rafraichir();
+    onConnecte(reponse.utilisateur.role);
   }
 
   return (
@@ -88,7 +120,7 @@ export default function ConnexionCandidat({
         </div>
 
         <div className="connexion-carte">
-          <div className="tabs">
+          {!defiMfa && mode !== "oubli" && <div className="tabs">
             <button
               className={mode === "connexion" ? "active" : ""}
               onClick={() => {
@@ -107,20 +139,24 @@ export default function ConnexionCandidat({
             >
               Inscription
             </button>
-          </div>
+          </div>}
 
-          <div>
+          {!defiMfa && <div>
             <h1 className="h1" style={{ fontSize: 24, marginBottom: 4 }}>
-              {mode === "connexion" ? "Bon retour" : "Créer mon profil candidat"}
+              {mode === "connexion" ? "Bon retour" : mode === "oubli" ? "Réinitialiser mon mot de passe" : "Créer mon profil candidat"}
             </h1>
             <p className="card-sub" style={{ fontSize: 13 }}>
               {mode === "connexion"
                 ? "Connectez-vous pour retrouver vos candidatures."
-                : "Gratuit, sans condition de diplôme, en moins d'une minute."}
+                : mode === "oubli"
+                  ? "Nous vous enverrons un lien si un compte correspond à cette adresse."
+                  : "Gratuit, sans condition de diplôme, en moins d'une minute."}
             </p>
-          </div>
+          </div>}
 
-          <form className="stack" onSubmit={soumettre}>
+          {defiMfa ? (
+            <EtapeMfa defi={defiMfa} onComplete={(reponse) => void terminerMfa(reponse)} />
+          ) : <form className="stack" onSubmit={soumettre}>
             {mode === "inscription" && (
               <div className="form-2">
                 <label className="field">
@@ -160,7 +196,7 @@ export default function ConnexionCandidat({
               />
             </label>
 
-            <label className="field">
+            {mode !== "oubli" && <label className="field">
               <span className="field-label">Mot de passe</span>
               <input
                 className="input"
@@ -168,24 +204,38 @@ export default function ConnexionCandidat({
                 autoComplete={mode === "connexion" ? "current-password" : "new-password"}
                 value={motDePasse}
                 onChange={(e) => setMotDePasse(e.target.value)}
-                minLength={mode === "inscription" ? 8 : undefined}
+                minLength={mode === "inscription" ? 12 : undefined}
+                maxLength={mode === "inscription" ? 128 : undefined}
                 required
               />
-            </label>
+            </label>}
 
             {erreur && <p className="small error-text" role="alert">{erreur}</p>}
+            {message && <p className="small" role="status">{message}</p>}
 
             <button className="btn primary" type="submit" disabled={envoi}>
-              {envoi ? "Traitement…" : mode === "connexion" ? "Se connecter" : "Créer mon profil"}
+              {envoi ? "Traitement…" : mode === "connexion" ? "Se connecter" : mode === "oubli" ? "Envoyer le lien" : "Créer mon profil"}
             </button>
+            {mode === "connexion" && (
+              <>
+                <button type="button" className="auth-lien" onClick={() => { setMode("oubli"); setErreur(null); setMessage(null); }}>
+                  Mot de passe oublié ?
+                </button>
+                {erreur && <button type="button" className="auth-lien" onClick={() => void renvoyerVerification()}>
+                  Renvoyer le lien de vérification
+                </button>}
+              </>
+            )}
+            {mode === "oubli" && <button type="button" className="auth-lien" onClick={() => { setMode("connexion"); setErreur(null); setMessage(null); }}>
+              Retour à la connexion
+            </button>}
+          </form>}
 
-          </form>
-
-          <div className="auth-liens">
+          {!defiMfa && <div className="auth-liens">
             <button type="button" className="auth-lien" onClick={onVersRecruteur}>
               Vous recrutez ? <strong>Espace entreprise</strong> →
             </button>
-          </div>
+          </div>}
         </div>
       </div>
     </div>

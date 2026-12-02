@@ -1,6 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { api, ErreurApi, type Offre } from "../api";
-import type { Dataset, OffreMarche, OffresMarche } from "../data";
+import {
+  estNouvelleOffre,
+  offresActives,
+  offresArchivees,
+  type Dataset,
+  type OffreMarche,
+  type OffresMarche,
+} from "../data";
 import { fr } from "../data";
 import { useSession } from "../session";
 import { Badge, Card, Empty } from "../components/ui";
@@ -75,10 +82,24 @@ function Marche({ data, offresMarche }: { data: Dataset; offresMarche: OffresMar
   const [source, setSource] = useState("");
   const [selection, setSelection] = useState<OffreMarche | null>(null);
 
-  const offres = offresMarche?.offres ?? [];
+  const offres = offresMarche ? offresActives(offresMarche) : [];
+  const archivees = offresMarche ? offresArchivees(offresMarche) : [];
 
-  const villes = offresMarche?.agregats.par_ville ?? [];
-  const sources = offresMarche?.agregats.par_source ?? [];
+  const villes = useMemo(() => {
+    const compte = new Map<string, number>();
+    for (const offre of offres) compte.set(offre.ville, (compte.get(offre.ville) ?? 0) + 1);
+    return [...compte.entries()]
+      .filter(([ville]) => ville)
+      .map(([libelle, nb]) => ({ libelle, nb }))
+      .sort((a, b) => b.nb - a.nb || a.libelle.localeCompare(b.libelle, "fr"));
+  }, [offres]);
+  const sources = useMemo(() => {
+    const compte = new Map<string, number>();
+    for (const offre of offres) compte.set(offre.source, (compte.get(offre.source) ?? 0) + 1);
+    return [...compte.entries()]
+      .map(([libelle, nb]) => ({ libelle, nb }))
+      .sort((a, b) => b.nb - a.nb || a.libelle.localeCompare(b.libelle, "fr"));
+  }, [offres]);
 
   const filtrees = useMemo(() => {
     const terme = q.trim().toLowerCase();
@@ -101,7 +122,7 @@ function Marche({ data, offresMarche }: { data: Dataset; offresMarche: OffresMar
     [offres],
   );
 
-  if (!offresMarche || offres.length === 0) {
+  if (!offresMarche || (offres.length === 0 && archivees.length === 0)) {
     return (
       <Localiser>
       <Card title="Collecte du marché" sub="ReKrute.com et Emploi.ma">
@@ -121,13 +142,16 @@ function Marche({ data, offresMarche }: { data: Dataset; offresMarche: OffresMar
     <div className="stack">
       <div className="grid grid-4">
         <div className="card kpi">
-          <div className="kpi-label">Offres collectées</div>
+          <div className="kpi-label">{traduire("Total des offres actives")}</div>
           <div className="kpi-value">{fr.format(offres.length)}</div>
           <div className="kpi-foot">
-            Mise à jour le {offresMarche.meta.collecte_le}
-            {typeof offresMarche.meta.nouvelles === "number" && offresMarche.meta.nouvelles > 0
-              ? ` · ${offresMarche.meta.nouvelles} ${traduire(offresMarche.meta.nouvelles > 1 ? "nouvelles" : "nouvelle")}`
+            {traduire("Mise à jour le")} {offresMarche.meta.collecte_le}
+            {offres.filter((offre) => estNouvelleOffre(offre, offresMarche.meta.collecte_le)).length > 0
+              ? ` · ${offres.filter((offre) => estNouvelleOffre(offre, offresMarche.meta.collecte_le)).length} ${traduire("nouvelles")}`
               : ""}
+          </div>
+          <div className="kpi-foot">
+            {fr.format(archivees.length)} {traduire("annonces archivées ou à vérifier")}
           </div>
         </div>
         <div className="card kpi">
@@ -207,10 +231,14 @@ function Marche({ data, offresMarche }: { data: Dataset; offresMarche: OffresMar
                 <span className="li-main">
                   <span className="li-title">
                     {o.titre} <Badge tone="low">{o.source}</Badge>
+                    <Badge tone={estNouvelleOffre(o, offresMarche.meta.collecte_le) ? "ok" : "neutral"}>
+                      {traduire(estNouvelleOffre(o, offresMarche.meta.collecte_le) ? "Nouvelle" : "Déjà connue")}
+                    </Badge>
                   </span>
                   <span className="li-sub">
                     {o.entreprise || "Entreprise non précisée"} · {o.ville || "Ville non précisée"}
                     {o.province && o.province !== o.ville ? ` · ${o.province}` : ""}
+                    {" · "}{traduire("Publication :")} {o.date_publication || traduire("Date non précisée")}
                   </span>
                 </span>
                 <span className="li-sub nowrap">
@@ -227,6 +255,9 @@ function Marche({ data, offresMarche }: { data: Dataset; offresMarche: OffresMar
             <div className="stack">
               <div className="row">
                 <Badge tone="low">{selection.source}</Badge>
+                <Badge tone={estNouvelleOffre(selection, offresMarche.meta.collecte_le) ? "ok" : "neutral"}>
+                  {traduire(estNouvelleOffre(selection, offresMarche.meta.collecte_le) ? "Nouvelle" : "Déjà connue")}
+                </Badge>
                 {selection.ville && <Badge>{selection.ville}</Badge>}
                 {selection.province && <Badge>{selection.province}</Badge>}
               </div>
@@ -237,6 +268,9 @@ function Marche({ data, offresMarche }: { data: Dataset; offresMarche: OffresMar
               <p className="small" style={{ margin: 0 }}>
                 Référence de collecte : <code>{selection.id}</code>
               </p>
+              <p className="small" style={{ margin: 0 }}>
+                {traduire("Publication :")} {selection.date_publication || traduire("Date non précisée")}
+              </p>
               {selection.url && (
                 <a className="btn primary" href={selection.url} target="_blank" rel="noopener noreferrer">
                   Voir l'annonce d'origine
@@ -246,6 +280,36 @@ function Marche({ data, offresMarche }: { data: Dataset; offresMarche: OffresMar
           )}
         </Card>
       </div>
+
+      {archivees.length > 0 && (
+        <Card
+          title={`${fr.format(archivees.length)} ${traduire("annonces archivées ou à vérifier")}`}
+          sub={traduire("Ces annonces sont conservées, mais exclues du total actif.")}
+          flush
+        >
+          <div className="list">
+            {archivees.slice(0, MAX_AFFICHEES).map((offre) => (
+              <div key={offre.id} className="list-item">
+                <span className="li-main">
+                  <span className="li-title">
+                    {offre.titre} <Badge tone="warn">{traduire("À vérifier")}</Badge>
+                    <Badge tone="low">{offre.source}</Badge>
+                  </span>
+                  <span className="li-sub">
+                    {offre.entreprise || "Entreprise non précisée"} · {offre.ville || "Ville non précisée"}
+                    {" · "}{traduire("Publication :")} {offre.date_publication || traduire("Date non précisée")}
+                  </span>
+                </span>
+                {offre.url && (
+                  <a className="li-sub nowrap" href={offre.url} target="_blank" rel="noopener noreferrer">
+                    {traduire("Voir la source")}
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
 
     </div>
     </Localiser>

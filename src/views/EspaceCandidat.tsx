@@ -8,11 +8,21 @@ import {
   type Langue,
   type Offre,
 } from "../api";
-import type { Dataset, OffreMarche, OffresMarche } from "../data";
+import {
+  estNouvelleOffre,
+  offresActives,
+  type Dataset,
+  type OffreMarche,
+  type OffresMarche,
+} from "../data";
 import { useSession } from "../session";
 import { Badge, Card, Empty, StatCard } from "../components/ui";
 import { Avatar, Icon } from "../components/Icons";
+<<<<<<< HEAD
 import { SelecteurGeographique } from "../components/SelecteurGeographique";
+=======
+import SecuriteCompte from "../components/SecuriteCompte";
+>>>>>>> 801069c (verif des emails)
 import { Localiser, traduire } from "../i18n";
 
 const NIVEAUX_ETUDES = [
@@ -220,7 +230,7 @@ export default function EspaceCandidat({
     )];
     const lieu = normaliser(`${brouillon.ville} ${brouillon.province}`);
 
-    return (offresMarche?.offres ?? [])
+    return (offresMarche ? offresActives(offresMarche) : [])
       .map((offre) => ({ offre, score: scoreOffreMarche(offre, motsProfil, lieu) }))
       .filter((resultat) => resultat.score > 0)
       .sort((a, b) => b.score - a.score || a.offre.titre.localeCompare(b.offre.titre, "fr"))
@@ -494,6 +504,12 @@ export default function EspaceCandidat({
                         </div>
                         <div className="offer-tags">
                           <span className="tag tag--bleu">{offre.source} · externe</span>
+                          <span className={`tag ${estNouvelleOffre(offre, offresMarche?.meta.collecte_le ?? "") ? "tag--vert" : ""}`}>
+                            {traduire(estNouvelleOffre(offre, offresMarche?.meta.collecte_le ?? "") ? "Nouvelle" : "Déjà connue")}
+                          </span>
+                          <span className="tag">
+                            {traduire("Publication :")} {offre.date_publication || traduire("Date non précisée")}
+                          </span>
                         </div>
                       </div>
                       {url && (
@@ -857,6 +873,7 @@ export default function EspaceCandidat({
 
       {section === "parametres" && (
         <div className="stack">
+          <SecuriteCompte />
           <Card title="CV" sub="PDF ou DOCX, 5 Mo maximum. Facultatif.">
             {profil?.cv ? (
               <div className="stack">

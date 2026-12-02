@@ -196,32 +196,87 @@ export interface OffreMarche {
   source: string;
   url: string;
   date_publication?: string;
+  premiere_vue?: string;
+  derniere_vue?: string;
+  nouvelle_collecte?: boolean;
+  vue_derniere_collecte?: boolean;
+  raison_archive?: "date_absente" | "source_indisponible" | "absente_collecte";
   origine?: "collecte" | "import";
 }
 
-export interface Compteur {
-  libelle: string;
-  nb: number;
+export interface MetaOffresMarche {
+  collecte_le: string;
+  sources: Compteur[];
+  nb_offres: number;
+  nb_archivees?: number;
+  perimetre: string;
+  methode: string;
+  limites: string;
+  fichier?: string;
+  nouvelles?: number;
+  statuts_sources?: Record<string, string>;
+}
+
+export function estNouvelleOffre(offre: OffreMarche, collecteLe: string): boolean {
+  // Fallback for datasets created before the per-offer collection marker existed.
+  return offre.nouvelle_collecte ?? (offre.origine === "collecte" && offre.premiere_vue === collecteLe);
+}
+
+function datePublication(date: string | undefined): Date | null {
+  if (!date) return null;
+  const frDate = date.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (frDate) {
+    return new Date(Date.UTC(Number(frDate[3]), Number(frDate[2]) - 1, Number(frDate[1])));
+  }
+  const timestamp = Date.parse(date);
+  return Number.isNaN(timestamp) ? null : new Date(timestamp);
+}
+
+function sourceAccessible(source: string, statuts: Record<string, string> | undefined): boolean {
+  const statut = statuts?.[source];
+  return statut === "OK" || statut?.startsWith("OK (") === true;
+}
+
+export function estOffreActive(offre: OffreMarche, meta: MetaOffresMarche): boolean {
+  const publieeLe = datePublication(offre.date_publication);
+  if (!publieeLe) return false;
+
+  const now = new Date();
+  const limite = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - 30);
+  if (publieeLe.getTime() < limite || !sourceAccessible(offre.source, meta.statuts_sources)) return false;
+
+  const vueDansDerniereCollecte = offre.vue_derniere_collecte
+    ?? offre.derniere_vue === meta.collecte_le;
+  return vueDansDerniereCollecte;
 }
 
 export interface OffresMarche {
-  meta: {
-    collecte_le: string;
-    sources: Compteur[];
-    nb_offres: number;
-    perimetre: string;
-    methode: string;
-    limites: string;
-    fichier?: string;
-    nouvelles?: number;
-    statuts_sources?: Record<string, string>;
-  };
+  meta: MetaOffresMarche;
   agregats: {
     par_source: Compteur[];
     par_ville: Compteur[];
     par_province: Compteur[];
   };
   offres: OffreMarche[];
+  offres_archivees?: OffreMarche[];
+}
+
+export function offresActives(donnees: OffresMarche): OffreMarche[] {
+  return donnees.offres.filter((offre) => estOffreActive(offre, donnees.meta));
+}
+
+export function offresArchivees(donnees: OffresMarche): OffreMarche[] {
+  const archivees = donnees.offres_archivees ?? [];
+  const idsArchivees = new Set(archivees.map((offre) => offre.id));
+  const anciennes = donnees.offres.filter(
+    (offre) => !idsArchivees.has(offre.id) && !estOffreActive(offre, donnees.meta),
+  );
+  return [...archivees, ...anciennes];
+}
+
+export interface Compteur {
+  libelle: string;
+  nb: number;
 }
 
 /** Renvoie null si le fichier n'a pas encore été produit par le pipeline. */

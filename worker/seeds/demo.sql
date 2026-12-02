@@ -12,6 +12,18 @@ INSERT OR IGNORE INTO utilisateurs (id, email, role, mot_de_passe, cree_le, acti
   ('e0000000-0000-4000-8000-000000000002', 'recruteur.energie.demo@example.com', 'recruteur', 'pbkdf2$210000$AAAAAAAAAAAAAAAAAAAABw==$Z8m5jgzxIpwjYozs7Z+FluIL38yZGZjqe7tDRVHeFKA=', strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), 1),
   ('e0000000-0000-4000-8000-000000000003', 'recruteur.logistique.demo@example.com', 'recruteur', 'pbkdf2$210000$AAAAAAAAAAAAAAAAAAAACA==$niaz5bxveiavV+eMB2uhEyeW2qbjA5eKuo7J2SlKyPs=', strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), 1);
 
+UPDATE utilisateurs SET email_verifie_le = cree_le
+WHERE id IN (
+  'd0000000-0000-4000-8000-000000000001',
+  'd0000000-0000-4000-8000-000000000002',
+  'd0000000-0000-4000-8000-000000000003',
+  'd0000000-0000-4000-8000-000000000004',
+  'd0000000-0000-4000-8000-000000000005',
+  'e0000000-0000-4000-8000-000000000001',
+  'e0000000-0000-4000-8000-000000000002',
+  'e0000000-0000-4000-8000-000000000003'
+);
+
 INSERT OR IGNORE INTO candidats (
   id, prenom, nom, ville, province, categorie, niveau_etudes, diplome, specialite,
   annees_experience, experiences, competences, langues, types_emploi, secteurs,

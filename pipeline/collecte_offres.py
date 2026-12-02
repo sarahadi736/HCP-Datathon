@@ -32,11 +32,13 @@ import unicodedata
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE = os.path.join(RACINE, "data_raw", "offres_store.json")
 SORTIE = os.path.join(RACINE, "public", "data", "offres_marche.json")
 REGION = "Tanger-Tétouan-Al Hoceïma"
+DUREE_VALIDITE_JOURS = 30
 
 # Villes de la région -> province
 PROVINCES = {
@@ -289,6 +291,105 @@ def compter(valeurs: list[str]) -> list[dict[str, object]]:
     return [{"libelle": k, "nb": v} for k, v in sorted(compte.items(), key=lambda kv: (-kv[1], kv[0]))]
 
 
+def collecte_reussie(statuts: dict[str, str]) -> bool:
+    return any(statut == "OK" or statut.startswith("OK (") for statut in statuts.values())
+
+
+def date_publication_parsee(valeur: object) -> dt.date | None:
+    texte = str(valeur or "").strip()
+    if not texte:
+        return None
+
+    for format_date in ("%d/%m/%Y", "%Y-%m-%d"):
+        try:
+            return dt.datetime.strptime(texte[:10], format_date).date()
+        except ValueError:
+            pass
+
+    try:
+        return dt.datetime.fromisoformat(texte.replace("Z", "+00:00")).date()
+    except ValueError:
+        pass
+
+    try:
+        date_email = parsedate_to_datetime(texte)
+        return date_email.date() if date_email else None
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def fusionner_offres(
+    store: dict[str, dict[str, object]],
+    regionales: list[dict[str, object]],
+    aujourdhui: str,
+) -> int:
+    for offre_connue in store.values():
+        offre_connue["nouvelle_collecte"] = False
+        offre_connue["vue_derniere_collecte"] = False
+
+    nouvelles = 0
+    for offre in regionales:
+        cle = cle_offre(offre)
+        if cle in store:
+            store[cle]["derniere_vue"] = aujourdhui
+            store[cle]["nouvelle_collecte"] = False
+            store[cle]["vue_derniere_collecte"] = True
+            store[cle].setdefault("premiere_vue", aujourdhui)
+            # une fiche déjà connue garde ses libellés ; on complète seulement les champs vides
+            for champ in ("titre", "entreprise", "ville", "province", "region", "date_publication"):
+                if offre.get(champ) and not store[cle].get(champ):
+                    store[cle][champ] = offre[champ]
+        else:
+            store[cle] = {
+                **offre,
+                "premiere_vue": aujourdhui,
+                "derniere_vue": aujourdhui,
+                "origine": "collecte",
+                "nouvelle_collecte": True,
+                "vue_derniere_collecte": True,
+            }
+            nouvelles += 1
+    return nouvelles
+
+
+def classer_offres(
+    store: dict[str, dict[str, object]],
+    aujourd_hui: dt.date,
+    statuts: dict[str, str],
+) -> tuple[list[dict[str, object]], list[dict[str, object]], int]:
+    date_limite = aujourd_hui - dt.timedelta(days=DUREE_VALIDITE_JOURS)
+    sources_accessibles = {
+        source
+        for source, statut in statuts.items()
+        if statut == "OK" or statut.startswith("OK (")
+    }
+    actives: list[dict[str, object]] = []
+    archivees: list[dict[str, object]] = []
+    supprimees = 0
+
+    for cle, offre in list(store.items()):
+        date_publication = date_publication_parsee(offre.get("date_publication"))
+        if date_publication and date_publication < date_limite:
+            del store[cle]
+            supprimees += 1
+            continue
+
+        source_accessible = str(offre.get("source") or "") in sources_accessibles
+        if not date_publication:
+            raison = "date_absente"
+        elif not source_accessible:
+            raison = "source_indisponible"
+        elif offre.get("vue_derniere_collecte") is not True:
+            raison = "absente_collecte"
+        else:
+            actives.append(offre)
+            continue
+
+        archivees.append({**offre, "raison_archive": raison})
+
+    return actives, archivees, supprimees
+
+
 def main() -> int:
     analyseur = argparse.ArgumentParser(description="Collecte et fusion des offres ReKrute / Emploi.ma.")
     analyseur.add_argument("--pages", type=int, default=20, help="pages de résultats ReKrute à parcourir")
@@ -301,32 +402,26 @@ def main() -> int:
 
     trouvees, statuts = collecter(max(1, arguments.pages))
     regionales = [o for o in trouvees if o["province"]]
-    nouvelles = 0
+    if not collecte_reussie(statuts):
+        print("Aucune source n'a pu être collectée ; les données existantes sont conservées.")
+        return 1
 
-    for offre in regionales:
-        cle = cle_offre(offre)
-        if cle in store:
-            store[cle]["derniere_vue"] = aujourdhui
-            store[cle].setdefault("premiere_vue", aujourdhui)
-            # une fiche déjà connue garde ses libellés ; on complète seulement les champs vides
-            for champ in ("titre", "entreprise", "ville", "province", "region", "date_publication"):
-                if offre.get(champ) and not store[cle].get(champ):
-                    store[cle][champ] = offre[champ]
-        else:
-            store[cle] = {**offre, "premiere_vue": aujourdhui, "derniere_vue": aujourdhui, "origine": "collecte"}
-            nouvelles += 1
-
-    offres = sorted(store.values(), key=lambda o: (o.get("date_publication") or "", o["id"]), reverse=True)
+    fusionner_offres(store, regionales, aujourdhui)
+    offres, archives, supprimees = classer_offres(store, dt.date.fromisoformat(aujourdhui), statuts)
+    offres.sort(key=lambda o: (o.get("date_publication") or "", o["id"]), reverse=True)
     offres.sort(key=lambda o: 0 if o.get("province") else 1)
+    archives.sort(key=lambda o: (o.get("date_publication") or "", o["id"]), reverse=True)
+    nouvelles = sum(1 for offre in offres if offre.get("nouvelle_collecte") is True)
 
     donnees = {
         "meta": {
             "collecte_le": aujourdhui,
             "sources": compter([o["source"] for o in offres]),
             "nb_offres": len(offres),
+            "nb_archivees": len(archives),
             "perimetre": f"Annonces localisées dans la région {REGION}, et annonces nationales déjà importées.",
             "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
-            "limites": "Photographie à la date de collecte : une annonce peut être clôturée depuis. ATNM ne vérifie pas ces offres.",
+            "limites": "Les annonces datées de plus de 30 jours sont supprimées. Les annonces sans date ou non vérifiées sont archivées et exclues du total actif.",
             "statuts_sources": statuts,
             "nouvelles": nouvelles,
         },
@@ -336,9 +431,13 @@ def main() -> int:
             "par_province": compter([o["province"] for o in offres]),
         },
         "offres": offres,
+        "offres_archivees": archives,
     }
 
-    print(f"{len(regionales)} offres régionales lues, {nouvelles} nouvelles, {len(offres)} au total")
+    print(
+        f"{len(regionales)} offres régionales lues, {nouvelles} nouvelles, "
+        f"{len(offres)} actives, {len(archives)} archivées, {supprimees} supprimées (>30 jours)"
+    )
     for source, statut in statuts.items():
         print(f"  {source} : {statut}")
 

@@ -33,13 +33,19 @@ Les offres affichées dans l'onglet « Marché du travail » de la page Offres p
 collecte d'annonces publiques sur **ReKrute.com** et **Emploi.ma**
 (`public/data/offres_marche.json`).
 
-- Dernière collecte : 20/11/2026 — **104 offres** (Emploi.ma : 93, ReKrute : 11).
+- La page affiche le total recensé, la date de collecte, les offres détectées lors de la dernière
+  collecte réussie et la date de publication fournie par la source. Une offre marquée « Nouvelle »
+  a été repérée pendant cette collecte.
+- Le total actif comprend les annonces datées de 30 jours maximum, vues dans la dernière collecte
+  d'une source accessible. Les annonces sans date ou non vérifiées restent consultables en archive
+  et ne sont pas comptées; les annonces datées de plus de 30 jours sont supprimées du jeu de données.
 - Périmètre : annonces localisées dans la région, et annonces nationales déjà importées.
 - La description intégrale n'est pas reprise : l'application renvoie vers l'annonce d'origine.
-- C'est une **photographie à la date de collecte** : une annonce peut être clôturée depuis.
-  ATNM ne vérifie pas ces offres.
+- La présence dans les résultats de la dernière collecte ne garantit pas que l'annonce soit encore
+  ouverte : vérifiez toujours son statut sur le site d'origine.
 - La collecte automatique d'Emploi.ma est bloquée (HTTP 403) : ses offres viennent d'un import
-  antérieur, conservé dans `data_raw/offres_store.json`. ReKrute est collecté automatiquement.
+  antérieur, conservé en archive mais exclu du total actif tant que la source reste inaccessible.
+  ReKrute est collecté automatiquement.
 
 ### 1.3 Ce qui n'existe pas en open data et n'est donc pas représenté
 
@@ -74,6 +80,35 @@ Pour un déploiement Cloudflare distant, remplacer le `database_id` de démonstr
 Appliquer aussi les migrations avant de déployer le Worker :
 `npx wrangler d1 migrations apply atnm --remote --config worker/wrangler.jsonc`.
 Le `--dry-run` valide uniquement la compilation; il ne vérifie pas ces ressources distantes.
+
+### Sécurité des comptes
+
+La migration `0010_account_security.sql` ajoute la confirmation d'adresse e-mail, la récupération
+du mot de passe, les sessions révocables et la MFA TOTP. Les nouvelles inscriptions ne donnent
+accès au compte qu'après confirmation de l'adresse. Les comptes publics déjà présents devront
+demander un nouveau lien de vérification; les comptes administrateurs existants sont considérés
+comme vérifiés, mais doivent configurer la MFA à leur prochaine connexion.
+
+Configurer les variables secrètes du Worker avant d'activer les flux e-mail et la MFA :
+
+```bash
+npx wrangler secret put RESEND_API_KEY --config worker/wrangler.jsonc
+npx wrangler secret put EMAIL_FROM --config worker/wrangler.jsonc
+npx wrangler secret put MFA_ENCRYPTION_KEY --config worker/wrangler.jsonc
+```
+
+`EMAIL_FROM` doit être une adresse expéditrice vérifiée dans Resend. `MFA_ENCRYPTION_KEY` est
+une clé aléatoire Base64 représentant exactement 32 octets; générer-la localement avec
+`node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"`.
+Conserver cette clé dans un gestionnaire de secrets et en sauvegarder une copie sécurisée :
+les secrets TOTP stockés dans D1 sont chiffrés avec elle, et sa perte empêchera leur déchiffrement.
+Pour l'environnement local, définir les mêmes noms dans `worker/.dev.vars` sans les versionner.
+
+La limite d'authentification est configurée dans `worker/wrangler.jsonc`. Les mots de passe
+doivent faire 12 à 128 caractères et sont vérifiés via l'API k-anonymity de Have I Been Pwned :
+seul le préfixe de leur empreinte SHA-1 est envoyé, jamais le mot de passe ni son empreinte
+complète. Une indisponibilité de ce service empêche la création ou le changement de mot de passe
+plutôt que de désactiver silencieusement le contrôle.
 
 ### Lancer l'application
 
@@ -155,10 +190,9 @@ python3 -m venv .venv
 .venv/bin/python pipeline/collecte_offres.py   # collecte ReKrute + fusion (à planifier, ex. cron)
 ```
 
-Le CSV fourni est un extrait de **102 lignes** : `npm run data:offres` reconstruit donc un
-instantané de 102 offres, différent des 104 offres actuellement livrées dans
-`public/data/offres_marche.json`. Pour rafraîchir le flux fusionné, utiliser
-`npm run data:collecte`; les offres Emploi.ma déjà importées sont conservées.
+`npm run data:offres` reconstruit un instantané à partir du CSV. Pour rafraîchir le flux fusionné,
+utiliser `npm run data:collecte`. Les annonces datées de plus de 30 jours sont supprimées du store;
+celles sans date ou non vérifiées sont gardées dans `offres_archivees` et exclues du total actif.
 
 `npm run data` enchaîne `fetch_sources.py` et `build_dataset.py` ; `npm run data:offres` et
 `npm run data:collecte` lancent les deux scripts d'offres. Sous Windows, ces scripts npm

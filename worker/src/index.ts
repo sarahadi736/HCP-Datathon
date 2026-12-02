@@ -9,7 +9,10 @@ import {
   listeTexte, lireCorps, lireListeJson, maintenant, origineAutorisee, texte, type Env,
 } from "./http";
 import {
-  creerSession, detruireSession, hacherMotDePasse, utilisateurCourant, verifierMotDePasse,
+  chiffrerSecretMfa, consommerJetonAuth, creerCodesRecuperation, creerJetonAuth, creerSession,
+  dechiffrerSecretMfa, detruireSession, envoyerEmail, empreinteJeton, hacherMotDePasse,
+  lireJetonAuth, nouveauSecretMfa,
+  uriMfa, utilisateurCourant, verifierCodeMfa, verifierMotDePasse, verifierPolitiqueMotDePasse,
   type Role, type Utilisateur,
 } from "./auth";
 import { genererAudioAssistant, repondreAssistant } from "./assistant";
@@ -40,23 +43,179 @@ async function ouvrirSession(
   const corps = await lireCorps<Record<string, unknown>>(req);
   const email = texte(corps.email, 190).toLowerCase();
   const motDePasse = typeof corps.motDePasse === "string" ? corps.motDePasse : "";
+  await limiterAuthentification(env, req, email);
   const ligne = await env.DB.prepare("SELECT * FROM utilisateurs WHERE email = ?").bind(email).first<Ligne>();
-  const valide = ligne ? await verifierMotDePasse(motDePasse, ligne.mot_de_passe) : false;
-  if (!ligne || !valide || !ligne.actif) {
+  const valide = ligne && [...motDePasse.normalize("NFKC")].length <= 128
+    ? await verifierMotDePasse(motDePasse, ligne.mot_de_passe)
+    : false;
+  if (!ligne || !valide || !ligne.actif || !ligne.email_verifie_le) {
     throw new ErreurApi(401, "Email ou mot de passe incorrect.");
   }
   if (!rolesAutorises.includes(ligne.role)) {
     throw new ErreurApi(403, "Cet espace n'est pas accessible avec ce compte.");
   }
+  if (ligne.mfa_active) {
+    const challenge = await creerJetonAuth(env, ligne.id, "mfa_connexion", 5 * 60);
+    return json({ mfaRequired: true, challengeToken: challenge });
+  }
+  if (ligne.role === "admin") {
+    const secret = nouveauSecretMfa();
+    await env.DB.prepare("UPDATE utilisateurs SET mfa_secret_attente = ? WHERE id = ?")
+      .bind(await chiffrerSecretMfa(env, secret), ligne.id)
+      .run();
+    const setup = await creerJetonAuth(env, ligne.id, "mfa_activation", 5 * 60);
+    return json({
+      mfaSetupRequired: true,
+      setupToken: setup,
+      secret,
+      otpauthUri: uriMfa(ligne.email, secret),
+    });
+  }
   await env.DB.prepare("UPDATE utilisateurs SET derniere_connexion = ? WHERE id = ?")
     .bind(maintenant(), ligne.id)
     .run();
-  const reponse = await creerSession(env, req, ligne.id);
+  return reponseConnexion(env, req, ligne.id, ligne.email, ligne.role);
+}
+
+async function reponseConnexion(
+  env: Env,
+  req: Request,
+  utilisateurId: string,
+  email: string,
+  role: Role,
+  codesRecuperation?: string[],
+): Promise<Response> {
+  await env.DB.prepare("UPDATE utilisateurs SET derniere_connexion = ? WHERE id = ?")
+    .bind(maintenant(), utilisateurId)
+    .run();
+  const reponse = await creerSession(env, req, utilisateurId);
   const donnees = await reponse.json<Record<string, unknown>>();
   return json(
-    { ...donnees, utilisateur: { id: ligne.id, email: ligne.email, role: ligne.role } },
+    {
+      ...donnees,
+      utilisateur: { id: utilisateurId, email, role },
+      ...(codesRecuperation ? { codesRecuperation } : {}),
+    },
     { headers: reponse.headers },
   );
+}
+
+async function limiterAuthentification(env: Env, req: Request, email?: string): Promise<void> {
+  const ip = req.headers.get("cf-connecting-ip") ?? "unknown";
+  const limites = [env.AUTH_RATE_LIMITER.limit({ key: `ip:${ip}` })];
+  if (email) {
+    const empreinteEmail = await empreinteJeton(email.toLowerCase());
+    limites.push(env.AUTH_RATE_LIMITER.limit({ key: `email:${empreinteEmail}` }));
+  }
+  const resultats = await Promise.all(limites);
+  if (resultats.some((resultat) => !resultat.success)) {
+    throw new ErreurApi(429, "Trop de tentatives. Réessayez dans quelques minutes.");
+  }
+}
+
+async function envoyerEmailSansEnumeration(
+  env: Env,
+  destinataire: string,
+  sujet: string,
+  contenu: string,
+): Promise<void> {
+  try {
+    await envoyerEmail(env, destinataire, sujet, contenu);
+  } catch (e) {
+    if (!(e instanceof ErreurApi)) throw e;
+    console.error("E-mail de sécurité non envoyé", e.statut);
+  }
+}
+
+function lienApplication(req: Request, env: Env, chemin: string, jeton: string): string {
+  const origine = env.APP_ORIGIN?.replace(/\/$/, "") || new URL(req.url).origin;
+  const lien = new URL(chemin, origine);
+  lien.searchParams.set("token", jeton);
+  return lien.toString();
+}
+
+async function verifierEtActiverMfa(
+  env: Env,
+  req: Request,
+  jeton: string,
+  code: string,
+): Promise<Response> {
+  const autorisation = await lireJetonAuth(env, jeton, "mfa_activation");
+  if (!autorisation) throw new ErreurApi(401, "Cette demande de configuration a expiré. Reconnectez-vous.");
+  const compte = await env.DB.prepare(
+    "SELECT email, role, mfa_secret_attente FROM utilisateurs WHERE id = ? AND actif = 1",
+  ).bind(autorisation.utilisateur_id).first<Ligne>();
+  if (!compte?.mfa_secret_attente) throw new ErreurApi(400, "La configuration MFA a expiré. Recommencez.");
+  await limiterAuthentification(env, req, compte.email);
+  const secret = await dechiffrerSecretMfa(env, compte.mfa_secret_attente);
+  const compteur = await verifierCodeMfa(secret, code);
+  if (compteur === null) throw new ErreurApi(400, "Code de vérification incorrect.");
+  if (!(await consommerJetonAuth(env, autorisation.empreinte))) {
+    throw new ErreurApi(401, "Cette demande de configuration a déjà été utilisée.");
+  }
+  const miseAJour = await env.DB.prepare(
+    `UPDATE utilisateurs SET mfa_secret = mfa_secret_attente, mfa_secret_attente = NULL,
+       mfa_active = 1, mfa_dernier_compteur = ? WHERE id = ? AND mfa_active = 0`,
+  ).bind(compteur, autorisation.utilisateur_id).run();
+  if ((miseAJour.meta.changes ?? 0) !== 1) throw new ErreurApi(409, "La MFA est déjà activée.");
+
+  const codes = creerCodesRecuperation();
+  const statements = [];
+  for (const codeRecuperation of codes) {
+    statements.push(env.DB.prepare(
+      "INSERT INTO codes_recuperation_mfa (utilisateur_id, empreinte) VALUES (?, ?)",
+    ).bind(autorisation.utilisateur_id, await empreinteJeton(codeRecuperation)));
+  }
+  await env.DB.batch(statements);
+  await env.DB.prepare("DELETE FROM sessions WHERE utilisateur_id = ?")
+    .bind(autorisation.utilisateur_id)
+    .run();
+  return reponseConnexion(env, req, autorisation.utilisateur_id, compte.email, compte.role, codes);
+}
+
+async function verifierConnexionMfa(
+  env: Env,
+  req: Request,
+  jeton: string,
+  code: string,
+): Promise<Response> {
+  const autorisation = await lireJetonAuth(env, jeton, "mfa_connexion");
+  if (!autorisation) throw new ErreurApi(401, "Cette vérification a expiré. Reconnectez-vous.");
+  const compte = await env.DB.prepare(
+    "SELECT email, role, mfa_secret, mfa_dernier_compteur FROM utilisateurs WHERE id = ? AND actif = 1 AND mfa_active = 1",
+  ).bind(autorisation.utilisateur_id).first<Ligne>();
+  if (!compte?.mfa_secret) throw new ErreurApi(401, "La vérification MFA n’est plus disponible.");
+  await limiterAuthentification(env, req, compte.email);
+
+  const secret = await dechiffrerSecretMfa(env, compte.mfa_secret);
+  const compteur = await verifierCodeMfa(secret, code, compte.mfa_dernier_compteur ?? 0);
+  let empreinteCodeRecuperation: string | null = null;
+  if (compteur === null && /^[a-fA-F0-9]{16}$/.test(code.replace(/-/g, ""))) {
+    empreinteCodeRecuperation = await empreinteJeton(code.replace(/-/g, "").toUpperCase());
+    const recovery = await env.DB.prepare(
+      "SELECT empreinte FROM codes_recuperation_mfa WHERE utilisateur_id = ? AND empreinte = ? AND utilise_le IS NULL",
+    ).bind(autorisation.utilisateur_id, empreinteCodeRecuperation).first();
+    if (!recovery) empreinteCodeRecuperation = null;
+  }
+  if (compteur === null && !empreinteCodeRecuperation) {
+    throw new ErreurApi(401, "Code de vérification incorrect.");
+  }
+  if (!(await consommerJetonAuth(env, autorisation.empreinte))) {
+    throw new ErreurApi(401, "Cette vérification a déjà été utilisée.");
+  }
+
+  if (compteur !== null) {
+    const resultat = await env.DB.prepare(
+      "UPDATE utilisateurs SET mfa_dernier_compteur = ? WHERE id = ? AND mfa_dernier_compteur < ?",
+    ).bind(compteur, autorisation.utilisateur_id, compteur).run();
+    if ((resultat.meta.changes ?? 0) !== 1) throw new ErreurApi(401, "Ce code a déjà été utilisé.");
+  } else {
+    const resultat = await env.DB.prepare(
+      "UPDATE codes_recuperation_mfa SET utilise_le = ? WHERE utilisateur_id = ? AND empreinte = ? AND utilise_le IS NULL",
+    ).bind(maintenant(), autorisation.utilisateur_id, empreinteCodeRecuperation).run();
+    if ((resultat.meta.changes ?? 0) !== 1) throw new ErreurApi(401, "Ce code de récupération a déjà été utilisé.");
+  }
+  return reponseConnexion(env, req, autorisation.utilisateur_id, compte.email, compte.role);
 }
 
 async function entrepriseDe(env: Env, id: string): Promise<Ligne | null> {
@@ -460,8 +619,9 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     const motDePasse = typeof corps.motDePasse === "string" ? corps.motDePasse : "";
     const roleDemande = texte(corps.role, 20) as Role;
 
+    await limiterAuthentification(env, req, email);
     if (!emailValide(email)) throw new ErreurApi(400, "Adresse email invalide.");
-    if (motDePasse.length < 8) throw new ErreurApi(400, "Le mot de passe doit contenir au moins 8 caractères.");
+    await verifierPolitiqueMotDePasse(motDePasse);
     if (!ROLES_PUBLICS.includes(roleDemande)) throw new ErreurApi(400, "Type de compte inconnu.");
     const localisation = resoudreLocalisation(
       texte(corps.province, 80),
@@ -528,9 +688,15 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
 
     await env.DB.batch(requetes);
     await journaliser(env, { id, email, role, cree_le: date, actif: 1 }, "compte.creation", id, { role });
-    const reponse = await creerSession(env, req, id);
-    const donnees = await reponse.json<Record<string, unknown>>();
-    return json({ ...donnees, utilisateur: { id, email, role } }, { headers: reponse.headers });
+    const jeton = await creerJetonAuth(env, id, "verification_email", 24 * 60 * 60);
+    const lien = lienApplication(req, env, "/verify-email", jeton);
+    await envoyerEmail(
+      env,
+      email,
+      "Confirmez votre adresse e-mail ATNM",
+      `Bonjour,\n\nPour confirmer votre adresse e-mail et activer votre compte, ouvrez ce lien (valable 24 heures) :\n${lien}\n\nSi vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail.`,
+    );
+    return json({ verificationRequired: true });
   }
 
   if (methode === "POST" && chemin === "/api/auth/connexion") {
@@ -539,6 +705,194 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
 
   if (methode === "POST" && chemin === "/api/auth/connexion-admin") {
     return ouvrirSession(env, req, ["admin"]);
+  }
+
+  if (methode === "POST" && chemin === "/api/auth/verifier-email") {
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    const jeton = texte(corps.token, 200);
+    const autorisation = await lireJetonAuth(env, jeton, "verification_email");
+    if (!autorisation) throw new ErreurApi(400, "Ce lien de confirmation est invalide ou a expiré.");
+    if (!(await consommerJetonAuth(env, autorisation.empreinte))) {
+      throw new ErreurApi(400, "Ce lien de confirmation a déjà été utilisé.");
+    }
+    await env.DB.prepare("UPDATE utilisateurs SET email_verifie_le = ? WHERE id = ? AND actif = 1")
+      .bind(maintenant(), autorisation.utilisateur_id)
+      .run();
+    return json({ ok: true });
+  }
+
+  if (methode === "POST" && chemin === "/api/auth/renvoyer-verification") {
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    const email = texte(corps.email, 190).toLowerCase();
+    await limiterAuthentification(env, req, email);
+    if (emailValide(email)) {
+      const compte = await env.DB.prepare(
+        "SELECT id FROM utilisateurs WHERE email = ? AND actif = 1 AND email_verifie_le IS NULL",
+      ).bind(email).first<{ id: string }>();
+      if (compte) {
+        const jeton = await creerJetonAuth(env, compte.id, "verification_email", 24 * 60 * 60);
+        await envoyerEmailSansEnumeration(
+          env,
+          email,
+          "Confirmez votre adresse e-mail ATNM",
+          `Pour confirmer votre adresse e-mail ATNM (lien valable 24 heures), ouvrez :\n${lienApplication(req, env, "/verify-email", jeton)}\n\nSi vous n’avez pas demandé ce lien, ignorez cet e-mail.`,
+        );
+      }
+    }
+    return json({ ok: true, message: "Si le compte doit être vérifié, un lien sera envoyé à cette adresse." });
+  }
+
+  if (methode === "POST" && chemin === "/api/auth/mot-de-passe-oublie") {
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    const email = texte(corps.email, 190).toLowerCase();
+    await limiterAuthentification(env, req, email);
+    if (emailValide(email)) {
+      const compte = await env.DB.prepare(
+        "SELECT id FROM utilisateurs WHERE email = ? AND actif = 1",
+      ).bind(email).first<{ id: string }>();
+      if (compte) {
+        const jeton = await creerJetonAuth(env, compte.id, "reinitialisation", 30 * 60);
+        await envoyerEmailSansEnumeration(
+          env,
+          email,
+          "Réinitialisation du mot de passe ATNM",
+          `Pour définir un nouveau mot de passe (lien valable 30 minutes), ouvrez :\n${lienApplication(req, env, "/reset-password", jeton)}\n\nSi vous n’avez pas demandé cette réinitialisation, ignorez cet e-mail.`,
+        );
+      }
+    }
+    return json({ ok: true, message: "Si un compte correspond à cette adresse, un lien de réinitialisation sera envoyé." });
+  }
+
+  if (methode === "POST" && chemin === "/api/auth/reinitialiser-mot-de-passe") {
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    await limiterAuthentification(env, req);
+    const jeton = texte(corps.token, 200);
+    const nouveau = typeof corps.nouveauMotDePasse === "string" ? corps.nouveauMotDePasse : "";
+    await verifierPolitiqueMotDePasse(nouveau);
+    const autorisation = await lireJetonAuth(env, jeton, "reinitialisation");
+    if (!autorisation) throw new ErreurApi(400, "Ce lien est invalide ou a expiré.");
+    const hash = await hacherMotDePasse(nouveau);
+    if (!(await consommerJetonAuth(env, autorisation.empreinte))) {
+      throw new ErreurApi(400, "Ce lien a déjà été utilisé.");
+    }
+    await env.DB.batch([
+      env.DB.prepare(
+        "UPDATE utilisateurs SET mot_de_passe = ?, email_verifie_le = COALESCE(email_verifie_le, ?) WHERE id = ?",
+      ).bind(hash, maintenant(), autorisation.utilisateur_id),
+      env.DB.prepare("DELETE FROM sessions WHERE utilisateur_id = ?").bind(autorisation.utilisateur_id),
+      env.DB.prepare("DELETE FROM jetons_auth WHERE utilisateur_id = ?").bind(autorisation.utilisateur_id),
+    ]);
+    return json(
+      { ok: true },
+      { headers: { "set-cookie": cookieSupprime() } },
+    );
+  }
+
+  if (methode === "POST" && chemin === "/api/auth/mfa/activer") {
+    const compte = exiger(utilisateur);
+    await limiterAuthentification(env, req, compte.email);
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    const motDePasse = typeof corps.motDePasse === "string" ? corps.motDePasse : "";
+    const ligne = await env.DB.prepare(
+      "SELECT email, mot_de_passe, mfa_active FROM utilisateurs WHERE id = ?",
+    ).bind(compte.id).first<Ligne>();
+    if (!ligne || !(await verifierMotDePasse(motDePasse, ligne.mot_de_passe))) {
+      throw new ErreurApi(401, "Mot de passe incorrect.");
+    }
+    if (ligne.mfa_active) throw new ErreurApi(409, "La MFA est déjà activée.");
+    const secret = nouveauSecretMfa();
+    await env.DB.prepare("UPDATE utilisateurs SET mfa_secret_attente = ? WHERE id = ?")
+      .bind(await chiffrerSecretMfa(env, secret), compte.id)
+      .run();
+    const setup = await creerJetonAuth(env, compte.id, "mfa_activation", 10 * 60);
+    return json({ setupToken: setup, secret, otpauthUri: uriMfa(ligne.email, secret) });
+  }
+
+  if (methode === "POST" && chemin === "/api/auth/mfa/confirmer-activation") {
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    return verifierEtActiverMfa(env, req, texte(corps.setupToken, 200), texte(corps.code, 40));
+  }
+
+  if (methode === "POST" && chemin === "/api/auth/mfa/verifier-connexion") {
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    await limiterAuthentification(env, req);
+    return verifierConnexionMfa(
+      env,
+      req,
+      texte(corps.challengeToken, 200),
+      texte(corps.code, 40),
+    );
+  }
+
+  if (methode === "GET" && chemin === "/api/auth/sessions") {
+    const compte = exiger(utilisateur);
+    const cookie = req.headers.get("cookie") ?? "";
+    const sessionBrute = /atnm_session=([^;]+)/.exec(cookie)?.[1] ?? "";
+    const sessionCourante = sessionBrute ? await empreinteJeton(sessionBrute) : "";
+    const resultat = await env.DB.prepare(
+      "SELECT id, cree_le, expire_le, agent, jeton FROM sessions WHERE utilisateur_id = ? AND expire_le > ? ORDER BY cree_le DESC",
+    ).bind(compte.id, maintenant()).all<Ligne>();
+    return json({
+      sessions: (resultat.results ?? []).map((s) => ({
+        id: s.id,
+        creeLe: s.cree_le,
+        expireLe: s.expire_le,
+        agent: s.agent,
+        actuelle: s.jeton === sessionCourante,
+      })),
+    });
+  }
+
+  if (methode === "DELETE" && chemin.startsWith("/api/auth/sessions/")) {
+    const compte = exiger(utilisateur);
+    const id = decodeURIComponent(chemin.slice("/api/auth/sessions/".length));
+    const cible = await env.DB.prepare(
+      "SELECT jeton FROM sessions WHERE id = ? AND utilisateur_id = ?",
+    ).bind(id, compte.id).first<{ jeton: string }>();
+    if (!cible) throw new ErreurApi(404, "Session introuvable.");
+    const cookie = req.headers.get("cookie") ?? "";
+    const sessionBrute = /atnm_session=([^;]+)/.exec(cookie)?.[1] ?? "";
+    const actuelle = Boolean(sessionBrute) && (await empreinteJeton(sessionBrute)) === cible.jeton;
+    const resultat = await env.DB.prepare(
+      "DELETE FROM sessions WHERE id = ? AND utilisateur_id = ?",
+    ).bind(id, compte.id).run();
+    if ((resultat.meta.changes ?? 0) !== 1) throw new ErreurApi(404, "Session introuvable.");
+    return json(
+      { ok: true },
+      actuelle ? { headers: { "set-cookie": cookieSupprime() } } : {},
+    );
+  }
+
+  if (methode === "POST" && chemin === "/api/auth/changer-mot-de-passe") {
+    const compte = exiger(utilisateur);
+    await limiterAuthentification(env, req, compte.email);
+    const corps = await lireCorps<Record<string, unknown>>(req);
+    const actuel = typeof corps.motDePasseActuel === "string" ? corps.motDePasseActuel : "";
+    const nouveau = typeof corps.nouveauMotDePasse === "string" ? corps.nouveauMotDePasse : "";
+    const ligne = await env.DB.prepare("SELECT mot_de_passe FROM utilisateurs WHERE id = ?")
+      .bind(compte.id).first<{ mot_de_passe: string }>();
+    if (!ligne || !(await verifierMotDePasse(actuel, ligne.mot_de_passe))) {
+      throw new ErreurApi(401, "Mot de passe actuel incorrect.");
+    }
+    await verifierPolitiqueMotDePasse(nouveau);
+    const hash = await hacherMotDePasse(nouveau);
+    await env.DB.batch([
+      env.DB.prepare("UPDATE utilisateurs SET mot_de_passe = ? WHERE id = ?").bind(hash, compte.id),
+      env.DB.prepare("DELETE FROM sessions WHERE utilisateur_id = ?").bind(compte.id),
+      env.DB.prepare("DELETE FROM jetons_auth WHERE utilisateur_id = ?").bind(compte.id),
+    ]);
+    return json({ ok: true }, { headers: { "set-cookie": cookieSupprime() } });
+  }
+
+  if (methode === "GET" && chemin === "/api/auth/securite") {
+    const compte = exiger(utilisateur);
+    const ligne = await env.DB.prepare(
+      "SELECT email_verifie_le, mfa_active FROM utilisateurs WHERE id = ?",
+    ).bind(compte.id).first<Ligne>();
+    return json({
+      emailVerifieLe: ligne?.email_verifie_le ?? null,
+      mfaActive: Boolean(ligne?.mfa_active),
+    });
   }
 
   if (methode === "POST" && chemin === "/api/auth/deconnexion") {
