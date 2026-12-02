@@ -71,7 +71,7 @@ export default function Accueil({
     <div className="accueil">
       <section className="hero-landing">
         <div className="hero-photo" aria-hidden="true">
-          <img src="/images/tanger-hero.jpg" alt="" />
+          <img src="/images/tanger-hero.png" alt="" />
           <span className="hero-photo-blend" />
         </div>
         <span className="hero-aurora-orb hero-aurora-orb--ocean" aria-hidden="true" />
@@ -83,15 +83,17 @@ export default function Accueil({
               <Icon name="pin" size={15} />
               Tanger-Tétouan-Al Hoceïma
             </span>
-            <span className="hero-kicker">Plateforme d'intelligence territoriale</span>
-            <h1>
-              Ensemble, révélons
-              <br />
-              les talents du Nord
+            <h1 className="hero-title">
+              <span className="hero-title-main">
+                Le Nord a du talent.
+              </span>
+              <span className="hero-title-secondary">
+                Donnons-lui de l’avenir.
+              </span>
             </h1>
+            <div className="hero-title-line" />
             <p>
-              Une plateforme pour connecter les compétences, les opportunités et les ambitions de
-              Tanger-Tétouan-Al Hoceïma.
+              Des données aux opportunités, des compétences à la réussite : construisons le Nord de demain.
             </p>
             <div className="hero-actions">
               <button className="hero-button hero-button--primary" type="button" onClick={onExplorer}>
