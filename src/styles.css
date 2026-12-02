@@ -1828,17 +1828,6 @@ textarea.input { resize: vertical; line-height: 1.55; }
 @media (prefers-reduced-motion: reduce) {
   .assistant-status--listening span { animation: none; }
 }
-.assistant-consent {
-  display: flex; gap: 9px; align-items: flex-start; padding: 11px 16px;
-  color: #52627e; background: rgba(247, 250, 255, .58); border-bottom: 1px solid rgba(255, 255, 255, .8);
-  font-size: 11px; line-height: 1.5;
-}
-.assistant-consent input { flex: none; margin: 2px 0 0; accent-color: var(--blue); }
-.assistant-consent-copy { min-width: 0; }
-.assistant-consent-copy > label { cursor: pointer; }
-.assistant-consent-details { margin-top: 3px; color: #687895; font-size: 10px; }
-.assistant-consent-details summary { width: fit-content; color: #5265bb; cursor: pointer; font-weight: 650; }
-.assistant-consent-details p { max-width: 900px; margin: 5px 0 1px; line-height: 1.5; }
 .assistant-messages {
   display: flex; flex-direction: column; gap: 12px; min-height: 280px; max-height: 55vh;
   overflow: auto; padding: 18px; scroll-behavior: smooth;
@@ -2026,8 +2015,6 @@ textarea.input { resize: vertical; line-height: 1.55; }
   padding: 9px 10px 8px; border-top: 1px solid rgba(255, 255, 255, .8);
   background: linear-gradient(115deg, rgba(255, 255, 255, .62), rgba(232, 239, 255, .7));
 }
-.chatbot-consentement { display: flex; align-items: flex-start; gap: 6px; color: #596783; font-size: 9px; line-height: 1.4; }
-.chatbot-consentement input { flex: none; margin: 1px 0 0; accent-color: var(--blue); }
 .chatbot-commandes { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 7px; margin-top: 8px; }
 .chatbot-commandes select {
   max-width: 76px; padding: 7px 4px; color: #53628a; background: rgba(255, 255, 255, .72);
@@ -2047,6 +2034,11 @@ textarea.input { resize: vertical; line-height: 1.55; }
   color: #62719b; background: transparent; border: 0; border-radius: 50%;
 }
 .chatbot-commandes form button:hover, .chatbot-commandes form button.is-listening { color: #4a59bf; background: rgba(117, 129, 231, .14); }
+.chatbot-commandes form .chatbot-parler {
+  display: flex; align-items: center; justify-content: center; gap: 4px; width: auto;
+  padding: 0 8px; border-radius: 999px; font-size: 10px; white-space: nowrap;
+}
+.chatbot-commandes form .chatbot-parler.is-listening { color: #a13d51; background: rgba(235, 87, 116, .14); }
 .chatbot-commandes form .chatbot-envoyer {
   color: #fff; background: linear-gradient(145deg, #38aeca, #596cda 60%, #8856c7);
   box-shadow: 0 4px 10px rgba(79, 98, 196, .24);

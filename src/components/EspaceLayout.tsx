@@ -2,12 +2,37 @@ import { useEffect, useState, type ReactNode } from "react";
 import { api, type Notification } from "../api";
 import { Avatar, Icon, type IconName } from "./Icons";
 import { Logo } from "./Logo";
-import { Localiser, SelecteurLangue, traduire } from "../i18n";
+import { Localiser, SelecteurLangue, localeCourante, traduire } from "../i18n";
 
 export interface SectionEspace {
   cle: string;
   label: string;
   icone: IconName;
+}
+
+function traduireMessageNotification(notification: Notification): string {
+  const { type, message } = notification;
+  if (type === "offre_plateforme") {
+    return message.replace(/ · publiée sur ATNM$/, ` · ${traduire("publiée sur ATNM")}`);
+  }
+  if (type === "expiration_offre") {
+    return message.replace(/ · échéance le /, ` · ${traduire("échéance le")} `);
+  }
+  if (type === "nouvelle_candidature") {
+    const candidature = /^Une candidature a été déposée pour « (.*) »\.$/.exec(message);
+    if (candidature) return `${traduire("Une candidature a été déposée pour")} « ${candidature[1]} ».`;
+  }
+  if (type === "contact_entreprise") {
+    const entreprise = /^(.+) souhaite entrer en contact avec vous\.$/.exec(message);
+    if (entreprise) return `${entreprise[1]} ${traduire("souhaite entrer en contact avec vous")}.`;
+  }
+  if (type === "statut_candidature") {
+    const candidature = /^Votre candidature pour « (.*) » est maintenant (.+)\.$/.exec(message);
+    if (candidature) {
+      return `${traduire("Votre candidature pour")} « ${candidature[1]} » ${traduire("est maintenant")} ${traduire(candidature[2])}.`;
+    }
+  }
+  return traduire(message);
 }
 
 export function EspaceLayout({
@@ -176,7 +201,9 @@ export function EspaceLayout({
               <button
                 type="button"
                 className="topbar-round notification-bell"
-                aria-label={`Notifications${nbNonLues ? `, ${nbNonLues} non lue${nbNonLues > 1 ? "s" : ""}` : ""}`}
+                aria-label={nbNonLues
+                  ? `${traduire("Notifications")}, ${nbNonLues} ${traduire(nbNonLues === 1 ? "non lue" : "non lues")}`
+                  : traduire("Notifications")}
                 aria-expanded={notificationsOuvertes}
                 onClick={() => setNotificationsOuvertes((ouverte) => !ouverte)}
               >
@@ -209,10 +236,10 @@ export function EspaceLayout({
                           key={notification.id}
                           onClick={() => void ouvrirNotification(notification)}
                         >
-                          <span className="notification-item-title">{notification.titre}</span>
-                          <span className="notification-item-message">{notification.message}</span>
+                          <span className="notification-item-title">{traduire(notification.titre)}</span>
+                          <span className="notification-item-message">{traduireMessageNotification(notification)}</span>
                           <time dateTime={notification.creeLe}>
-                            {new Date(notification.creeLe).toLocaleString("fr-FR", {
+                            {new Date(notification.creeLe).toLocaleString(localeCourante(), {
                               dateStyle: "short",
                               timeStyle: "short",
                             })}

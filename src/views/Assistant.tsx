@@ -98,7 +98,6 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
   const [personaChoisie, setPersonaChoisie] = useState<PersonaAssistant | null>(null);
   const [brouillon, setBrouillon] = useState<BrouillonAssistant>(BROUILLON_VIDE);
   const [saisie, setSaisie] = useState("");
-  const [consentement, setConsentement] = useState(false);
   const [diagnosticActif, setDiagnosticActif] = useState(false);
   const [pretAConfirmer, setPretAConfirmer] = useState(false);
   const [langueVocale, setLangueVocale] = useState<LangueVocale>("fr-FR");
@@ -120,7 +119,7 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
   const persona = personaConnectee ?? personaChoisie;
   const messageInitial =
     roleConnecte === "admin" ? MESSAGE_ADMIN : persona ? MESSAGE_INITIAL[persona] : null;
-  const voix = useAssistantSpeech(consentement, (message) => {
+  const voix = useAssistantSpeech((message) => {
     setErreur(message);
     if (modeVocalActif.current) {
       modeVocalActif.current = false;
@@ -144,7 +143,6 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
     setMessages(messageInitial ? [messageInitial] : []);
     setBrouillon(BROUILLON_VIDE);
     setSaisie("");
-    setConsentement(false);
     setDiagnosticActif(false);
     setPretAConfirmer(false);
     setErreur(null);
@@ -180,11 +178,6 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
         setEcoute(false);
       }
     }
-    if (!consentement) {
-      setErreur("Cochez d'abord votre accord pour envoyer les messages à Gemini.");
-      return;
-    }
-
     const messageUtilisateur: MessageAffiche = { role: "user", content: contenu };
     const conversation: MessageAffiche[] = [...messages, messageUtilisateur].slice(-40);
     setMessages(conversation);
@@ -195,10 +188,9 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
     setEnvoi(true);
     try {
       const resultat = await api.assistant({
-        messages: conversation.map(({ role, content }) => ({ role, content })).slice(-20),
+        messages: conversation.map(({ role, content }) => ({ role, content })).slice(-12),
         profileDraft: brouillon,
         diagnosticActive: diagnosticEnCours,
-        consentGemini: true,
         assistantPersona: persona,
       });
       setBrouillon((actuel) => ({ ...actuel, ...resultat.draft, ...resultat.profilePatch }));
@@ -232,10 +224,6 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
   }
 
   function demarrerReconnaissance(): boolean {
-    if (!consentement) {
-      setErreur("Acceptez les conditions avant d'utiliser la reconnaissance vocale.");
-      return false;
-    }
     const fenetre = window as FenetreVocale;
     const Constructeur = fenetre.SpeechRecognition ?? fenetre.webkitSpeechRecognition;
     if (!Constructeur) {
@@ -327,10 +315,6 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
       arreterModeVocal();
       return;
     }
-    if (!consentement) {
-      setErreur("Acceptez d'abord les conditions d'envoi avant de démarrer le mode vocal.");
-      return;
-    }
     modeVocalActif.current = true;
     attenteReponseVocale.current = false;
     setModeVocal(true);
@@ -384,7 +368,6 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
     setMessages(messageInitial ? [messageInitial] : []);
     setBrouillon(BROUILLON_VIDE);
     setSaisie("");
-    setConsentement(false);
     setDiagnosticActif(false);
     setPretAConfirmer(false);
     setErreur(null);
@@ -467,7 +450,9 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
                 <option value="en-US">Anglais</option>
               </select>
             </label>
-            <p className="assistant-note">La reconnaissance de la Darija dépend du navigateur. Les réponses arabes et darija sont lues par Gemini. Vous pouvez arrêter le mode vocal et écrire à tout moment.</p>
+            <p className="assistant-note">
+              {traduire("Les réponses en français, arabe et darija sont lues par Gemini. La reconnaissance vocale de la darija dépend du navigateur. Vous pouvez arrêter le mode vocal et écrire à tout moment.")}
+            </p>
             {persona === "candidat" && (
               <button className="btn assistant-reset" onClick={onConnexion} disabled={Boolean(profilCandidat)}>
                 {profilCandidat ? "Compte candidat connecté" : "Connexion candidat pour enregistrer"}
@@ -480,43 +465,13 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
           <div className="assistant-chat-head">
             <div>
               <strong>Conversation</strong>
-              <div className="small muted">Réponses générées par Gemini avec les références ATNM disponibles.</div>
+              <div className="small muted">
+                {traduire("Vos messages et le contexte utile (profil/diagnostic, données HCP publiques; pour les recruteurs, informations de l'entreprise et statistiques agrégées de candidatures) sont envoyés à Gemini pour générer les réponses.")}
+              </div>
             </div>
             <span className={`assistant-status ${ecoute ? "assistant-status--listening" : parle ? "assistant-status--speaking" : ""}`} role="status" aria-live="polite">
               <span /> {ecoute ? "Je vous écoute" : preparationVoix ? "Préparation de la voix" : parle ? "L'assistant parle" : modeVocal ? "Mode vocal activé" : "Prêt"}
             </span>
-          </div>
-
-          <div className="assistant-consent">
-            <input
-              id="assistant-consent-gemini"
-              type="checkbox"
-              checked={consentement}
-              onChange={(event) => {
-                const accepte = event.target.checked;
-                setConsentement(accepte);
-                if (!accepte) {
-                  arreterModeVocal();
-                  reconnaissance.current?.stop();
-                  reconnaissance.current = null;
-                  setEcoute(false);
-                }
-              }}
-            />
-            <div className="assistant-consent-copy">
-              <label htmlFor="assistant-consent-gemini">
-                J'accepte l'envoi de mes messages, des données territoriales publiques HCP et des informations de diagnostic à Gemini. Si je suis connecté comme recruteur, la fiche synthétique de mon entreprise, ses offres publiées et le nombre agrégé de candidatures peuvent aussi être transmis.
-              </label>
-              <details className="assistant-consent-details">
-                <summary>En savoir plus sur les données</summary>
-                <p>
-                  Le texte des réponses est aussi envoyé à Gemini pour la synthèse vocale en arabe ou darija.
-                  Pour la reconnaissance vocale, le navigateur peut transmettre l'audio à son service.
-                  Avec l'offre gratuite, Google peut utiliser les contenus envoyés à Gemini pour améliorer
-                  ses produits. ATNM ne stocke pas l'historique de cette conversation.
-                </p>
-              </details>
-            </div>
           </div>
 
           <div className="assistant-messages" ref={zoneMessages} aria-live="polite">

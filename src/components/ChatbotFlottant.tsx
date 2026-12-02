@@ -26,6 +26,7 @@ interface AlternativeVocale {
 interface ResultatVocal {
   0: AlternativeVocale;
   length: number;
+  isFinal: boolean;
 }
 
 interface EvenementVocal extends Event {
@@ -97,14 +98,17 @@ export default function ChatbotFlottant() {
   const [messages, setMessages] = useState<MessageWidget[]>([]);
   const [personaChoisie, setPersonaChoisie] = useState<PersonaAssistant | null>(null);
   const [saisie, setSaisie] = useState("");
-  const [consentement, setConsentement] = useState(false);
   const [chargement, setChargement] = useState(false);
   const [ecoute, setEcoute] = useState(false);
+  const [modeVocal, setModeVocal] = useState(false);
   const [langue, setLangue] = useState<LangueWidget>("fr-FR");
   const [erreur, setErreur] = useState<string | null>(null);
   const reconnaissance = useRef<ReconnaissanceVocale | null>(null);
+  const modeVocalActif = useRef(false);
+  const attenteReponseVocale = useRef(false);
+  const minuterieRelance = useRef<number | null>(null);
   const zoneMessages = useRef<HTMLDivElement | null>(null);
-  const voix = useAssistantSpeech(consentement, setErreur);
+  const voix = useAssistantSpeech(setErreur);
   const roleConnecte = session?.utilisateur?.role;
   const personaConnectee = personaAssistantPourRole(roleConnecte);
   const persona = personaConnectee ?? personaChoisie;
@@ -116,32 +120,26 @@ export default function ChatbotFlottant() {
   }, [messages, chargement, ouvert]);
 
   useEffect(() => {
+    arreterModeVocal();
     setMessages(messageInitial ? [messageInitial] : []);
     setSaisie("");
-    setConsentement(false);
     setErreur(null);
-    reconnaissance.current?.stop();
-    reconnaissance.current = null;
-    voix.arreter();
-    setEcoute(false);
   }, [messageInitial, persona]);
 
   useEffect(() => () => {
+    modeVocalActif.current = false;
+    if (minuterieRelance.current !== null) window.clearTimeout(minuterieRelance.current);
     reconnaissance.current?.stop();
   }, []);
 
-  async function envoyer(texteUtilisateur: string) {
+  async function envoyer(texteUtilisateur: string, depuisModeVocal = false) {
     const contenu = texteUtilisateur.trim();
     if (!contenu || chargement) return;
     if (!persona) {
       setErreur("Choisissez votre profil avant de commencer la conversation.");
       return;
     }
-    if (!consentement) {
-      setErreur("Acceptez d'abord l'envoi des messages à Gemini.");
-      return;
-    }
-
+    if (!depuisModeVocal && modeVocalActif.current) arreterModeVocal();
     const messageUtilisateur: MessageWidget = { role: "user", content: contenu };
     const conversation: MessageWidget[] = [...messages, messageUtilisateur].slice(-20);
     setMessages(conversation);
@@ -150,65 +148,126 @@ export default function ChatbotFlottant() {
     setChargement(true);
     try {
       const response = await api.assistant({
-        messages: conversation.map(({ role, content }) => ({ role, content })),
+        messages: conversation.map(({ role, content }) => ({ role, content })).slice(-12),
         profileDraft: {},
         diagnosticActive: false,
-        consentGemini: true,
         assistantPersona: persona,
       });
       const messageAssistant: MessageWidget = { role: "assistant", content: response.reply, response };
       setMessages((precedents) => [...precedents, messageAssistant].slice(-20));
+      if (depuisModeVocal && modeVocalActif.current) {
+        void voix.parler(response.reply, response.language, langue, () => {
+          if (modeVocalActif.current) {
+            attenteReponseVocale.current = false;
+            planifierRelanceVocale();
+          }
+        });
+      }
     } catch (e) {
       setErreur(e instanceof ErreurApi ? e.message : "Impossible de joindre l'assistant.");
+      if (depuisModeVocal) {
+        attenteReponseVocale.current = false;
+        planifierRelanceVocale();
+      }
     } finally {
       setChargement(false);
     }
   }
 
-  function demarrerDictee() {
-    if (!consentement) {
-      setErreur("Acceptez les conditions avant d'utiliser la reconnaissance vocale.");
-      return;
-    }
+  function demarrerReconnaissance(): boolean {
     const fenetre = window as FenetreVocale;
     const Constructeur = fenetre.SpeechRecognition ?? fenetre.webkitSpeechRecognition;
     if (!Constructeur) {
-      setErreur("La dictée n'est pas prise en charge par ce navigateur.");
-      return;
+      setErreur("La reconnaissance vocale n'est pas prise en charge par ce navigateur.");
+      return false;
     }
+    if (chargement || reconnaissance.current) return false;
+    setErreur(null);
     const instance = new Constructeur();
     instance.lang = langue === "darija" ? "ar-MA" : langue;
     instance.interimResults = true;
     instance.maxAlternatives = 1;
+    let transcriptionSoumise = false;
     instance.onresult = (event) => {
-      let transcription = "";
+      let finale = "";
+      let intermediaire = "";
       for (let index = 0; index < event.results.length; index += 1) {
         const resultat = event.results[index];
-        if (resultat?.[0]?.transcript) transcription += resultat[0].transcript;
+        const segment = resultat?.[0]?.transcript ?? "";
+        if (resultat?.isFinal) finale += `${segment} `;
+        else intermediaire += `${segment} `;
       }
+      const transcription = `${finale}${intermediaire}`.trim();
       if (transcription) setSaisie(transcription.trim());
+      if (finale.trim() && modeVocalActif.current && !transcriptionSoumise) {
+        transcriptionSoumise = true;
+        attenteReponseVocale.current = true;
+        void envoyer(finale.trim(), true);
+        instance.stop();
+      }
     };
     instance.onerror = (event) => {
+      if (event.error === "aborted" && (!modeVocalActif.current || attenteReponseVocale.current)) return;
       const erreurs: Record<string, string> = {
         "not-allowed": "L'accès au microphone est refusé.",
         "audio-capture": "Aucun microphone utilisable n'a été détecté.",
         "language-not-supported": "Cette langue n'est pas prise en charge par le navigateur.",
+        "no-speech": "Aucune parole détectée. Réessayez dans un endroit moins bruyant.",
       };
       setErreur(erreurs[event.error] ?? "La dictée a échoué. Vous pouvez écrire votre message.");
+      if (modeVocalActif.current) arreterModeVocal();
     };
     instance.onend = () => {
       setEcoute(false);
       reconnaissance.current = null;
+      if (modeVocalActif.current && !attenteReponseVocale.current) planifierRelanceVocale();
     };
     reconnaissance.current = instance;
-    setErreur(null);
     setEcoute(true);
     try {
       instance.start();
+      return true;
     } catch {
       reconnaissance.current = null;
       setEcoute(false);
       setErreur("Impossible de démarrer le microphone. Vérifiez les autorisations du navigateur.");
+      return false;
+    }
+  }
+
+  function planifierRelanceVocale() {
+    if (minuterieRelance.current !== null) window.clearTimeout(minuterieRelance.current);
+    minuterieRelance.current = window.setTimeout(() => {
+      minuterieRelance.current = null;
+      if (modeVocalActif.current && !attenteReponseVocale.current) demarrerReconnaissance();
+    }, 350);
+  }
+
+  function arreterModeVocal() {
+    modeVocalActif.current = false;
+    attenteReponseVocale.current = false;
+    setModeVocal(false);
+    if (minuterieRelance.current !== null) {
+      window.clearTimeout(minuterieRelance.current);
+      minuterieRelance.current = null;
+    }
+    reconnaissance.current?.stop();
+    reconnaissance.current = null;
+    setEcoute(false);
+    voix.arreter();
+  }
+
+  function basculerModeVocal() {
+    if (modeVocalActif.current) {
+      arreterModeVocal();
+      return;
+    }
+    modeVocalActif.current = true;
+    attenteReponseVocale.current = false;
+    setModeVocal(true);
+    if (!demarrerReconnaissance()) {
+      modeVocalActif.current = false;
+      setModeVocal(false);
     }
   }
 
@@ -221,9 +280,7 @@ export default function ChatbotFlottant() {
   }
 
   function fermer() {
-    reconnaissance.current?.stop();
-    voix.arreter();
-    setEcoute(false);
+    arreterModeVocal();
     setOuvert(false);
   }
 
@@ -243,9 +300,11 @@ export default function ChatbotFlottant() {
             </span>
             <span className="chatbot-identite">
               <strong>ATLAS</strong>
-              <small>Orientation et emploi · IA</small>
+              <small>{traduire("Messages et contexte transmis à Gemini")}</small>
             </span>
-            <span className="chatbot-en-ligne">Gemini</span>
+            <span className="chatbot-en-ligne" role="status" aria-live="polite">
+              {ecoute ? "Je vous écoute" : "Gemini"}
+            </span>
             <button className="chatbot-fermer" onClick={fermer} aria-label="Fermer le chatbot">×</button>
           </header>
 
@@ -291,23 +350,6 @@ export default function ChatbotFlottant() {
           {erreur && <p className="chatbot-erreur" role="alert">{erreur}</p>}
 
           {persona && <div className="chatbot-pied">
-            <label className="chatbot-consentement">
-              <input
-                type="checkbox"
-                checked={consentement}
-                onChange={(event) => {
-                  setConsentement(event.target.checked);
-                  setErreur(null);
-                  if (!event.target.checked) {
-                    reconnaissance.current?.stop();
-                    reconnaissance.current = null;
-                    voix.arreter();
-                    setEcoute(false);
-                  }
-                }}
-              />
-              <span>J'accepte l'envoi de mes messages et des données territoriales publiques HCP à Gemini. Si je suis connecté comme recruteur, la fiche synthétique de mon entreprise, ses offres publiées et le nombre agrégé de candidatures peuvent aussi être transmis. Pour la dictée, le navigateur peut transmettre l'audio à son service de reconnaissance. Avec l'offre gratuite, Google peut utiliser les contenus envoyés à Gemini pour améliorer ses produits. ATNM ne conserve pas cette conversation.</span>
-            </label>
             <div className="chatbot-commandes">
               <select aria-label="Langue de dictée" value={langue} onChange={(event) => setLangue(event.target.value as LangueWidget)}>
                 <option value="fr-FR">FR</option>
@@ -325,15 +367,15 @@ export default function ChatbotFlottant() {
                   maxLength={3000}
                   disabled={chargement}
                 />
-                <button type="button" className={ecoute ? "is-listening" : ""} onClick={() => {
-                  if (ecoute) {
-                    reconnaissance.current?.stop();
-                    setEcoute(false);
-                  } else {
-                    demarrerDictee();
-                  }
-                }} aria-label={ecoute ? "Arrêter la dictée" : "Dicter"}>
+                <button
+                  type="button"
+                  className={`chatbot-parler ${modeVocal ? "is-listening" : ""}`}
+                  onClick={basculerModeVocal}
+                  aria-pressed={modeVocal}
+                  aria-label={traduire(modeVocal ? "Arrêter la conversation vocale" : "Démarrer la conversation vocale")}
+                >
                   <Icon name="mic" size={17} />
+                  <span>{traduire(modeVocal ? "Arrêter" : "Parler")}</span>
                 </button>
                 <button type="submit" className="chatbot-envoyer" disabled={chargement || !saisie.trim()} aria-label="Envoyer le message">
                   <Icon name="arrow" size={17} />

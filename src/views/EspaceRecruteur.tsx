@@ -7,7 +7,7 @@ import { useSession } from "../session";
 import { Badge, Card, Empty, StatCard } from "../components/ui";
 import { Avatar, Icon } from "../components/Icons";
 import { SelecteurGeographique } from "../components/SelecteurGeographique";
-import { Localiser } from "../i18n";
+import { Localiser, localeCourante, traduire } from "../i18n";
 
 const STATUTS_CANDIDATURE = ["recue", "etudiee", "entretien", "acceptee", "refusee"];
 const LABELS_STATUT: Record<string, string> = {
@@ -252,7 +252,7 @@ export default function EspaceRecruteur({
             <div className="row">
               {profilSelectionne.categorie && <Badge>{profilSelectionne.categorie}</Badge>}
               {profilSelectionne.niveauEtudes && <Badge>{profilSelectionne.niveauEtudes}</Badge>}
-              <Badge tone="low">{profilSelectionne.anneesExperience} an(s) d'expérience</Badge>
+              <Badge tone="low">{profilSelectionne.anneesExperience} {traduire("an(s) d'expérience")}</Badge>
               {profilSelectionne.disponibilite && <Badge tone="ok">{profilSelectionne.disponibilite}</Badge>}
             </div>
             <p className="small" style={{ margin: 0 }}>
@@ -260,8 +260,8 @@ export default function EspaceRecruteur({
                 .filter(Boolean)
                 .join(" · ") || "Aucune précision de localisation ou de spécialité."}
             </p>
-            {profilSelectionne.email && <p className="small" style={{ margin: 0 }}>Email : {profilSelectionne.email}</p>}
-            {profilSelectionne.telephone && <p className="small" style={{ margin: 0 }}>Téléphone : {profilSelectionne.telephone}</p>}
+            {profilSelectionne.email && <p className="small" style={{ margin: 0 }}>{traduire("Email :")} {profilSelectionne.email}</p>}
+            {profilSelectionne.telephone && <p className="small" style={{ margin: 0 }}>{traduire("Téléphone :")} {profilSelectionne.telephone}</p>}
             {profilSelectionne.competences.length > 0 && (
               <div>
                 <strong className="small">Compétences</strong>
@@ -276,7 +276,7 @@ export default function EspaceRecruteur({
                     <div className="card-body">
                       <strong>{experience.poste || "Expérience"}</strong>
                       {experience.organisation && <div className="small muted">{experience.organisation}</div>}
-                      {(experience.debut || experience.fin) && <div className="small muted">{experience.debut} – {experience.fin || "Aujourd'hui"}</div>}
+                      {(experience.debut || experience.fin) && <div className="small muted">{experience.debut} – {experience.fin || traduire("Aujourd'hui")}</div>}
                       {experience.description && <p className="small" style={{ marginBottom: 0 }}>{experience.description}</p>}
                     </div>
                   </div>
@@ -290,7 +290,7 @@ export default function EspaceRecruteur({
                   type="button"
                   onClick={() => ouvrirCv(profilSelectionne.id)}
                 >
-                  Ouvrir / télécharger le CV
+                  {traduire("Ouvrir / télécharger le CV")}
                 </button>
               )}
               <span className="spacer" />
@@ -308,7 +308,7 @@ export default function EspaceRecruteur({
               value={`${bord?.offres.publiees ?? 0}`}
               icone="briefcase"
               ton="bleu"
-              foot={`${bord?.offres.total ?? 0} offre(s) au total`}
+              foot={`${bord?.offres.total ?? 0} ${traduire((bord?.offres.total ?? 0) === 1 ? "offre au total" : "offres au total")}`}
               onClick={() => onSection("offres")}
             />
             <StatCard
@@ -316,7 +316,7 @@ export default function EspaceRecruteur({
               value={`${Object.values(bord?.candidatures ?? {}).reduce((a, b) => a + b, 0)}`}
               icone="users"
               ton="vert"
-              foot={`${bord?.candidatures.recue ?? 0} à traiter`}
+              foot={`${bord?.candidatures.recue ?? 0} ${traduire("à traiter")}`}
               onClick={() => onSection("candidatures")}
             />
             <StatCard
@@ -331,7 +331,7 @@ export default function EspaceRecruteur({
               value={`${Object.values(bord?.contacts ?? {}).reduce((a, b) => a + b, 0)}`}
               icone="file"
               ton="violet"
-              foot={`${bord?.contacts.acceptee ?? 0} accepté(s)`}
+              foot={`${bord?.contacts.acceptee ?? 0} ${traduire("contact(s) accepté(s)")}`}
               onClick={() => onSection("cvtheque")}
             />
           </div>
@@ -513,11 +513,11 @@ export default function EspaceRecruteur({
 
               <div className="grid grid-2">
                 {candidats.map((c) => (
-                  <Card key={c.id} title={`${c.prenom} ${c.nom}`.trim() || "Candidat"} sub={`${c.ville || "Ville non précisée"} · ${c.categorie || "Catégorie non précisée"}`}>
+                  <Card key={c.id} title={`${c.prenom} ${c.nom}`.trim() || traduire("Candidat")} sub={`${c.ville || traduire("Ville non précisée")} · ${c.categorie || traduire("Catégorie non précisée")}`}>
                     <div className="stack">
                       <div className="row">
                         {c.niveauEtudes && <Badge>{c.niveauEtudes}</Badge>}
-                        <Badge tone="low">{c.anneesExperience} an(s) d'expérience</Badge>
+                        <Badge tone="low">{c.anneesExperience} {traduire("an(s) d'expérience")}</Badge>
                         {c.disponibilite && <Badge tone="ok">{c.disponibilite}</Badge>}
                       </div>
                       <p className="small" style={{ margin: 0 }}>
@@ -551,7 +551,7 @@ export default function EspaceRecruteur({
               </div>
 
               {contact && (
-                <Card title={`Contacter ${contact.candidat.prenom} ${contact.candidat.nom}`} sub="Le candidat peut accepter ou refuser.">
+                <Card title={`${traduire("Contacter")} ${contact.candidat.prenom} ${contact.candidat.nom}`} sub="Le candidat peut accepter ou refuser.">
                   <div className="stack">
                     <textarea
                       className="input"
@@ -613,7 +613,7 @@ export default function EspaceRecruteur({
                         <td className="strong">{c.candidat}</td>
                         <td>{c.offre}</td>
                         <td>{c.niveauEtudes || "—"}</td>
-                        <td>{new Date(c.creeLe).toLocaleDateString("fr-FR")}</td>
+                        <td>{new Date(c.creeLe).toLocaleDateString(localeCourante())}</td>
                         <td>
                           <button
                             className="btn"

@@ -20,7 +20,7 @@ import { Badge, Card, Empty, StatCard } from "../components/ui";
 import { Avatar, Icon } from "../components/Icons";
 import { SelecteurGeographique } from "../components/SelecteurGeographique";
 import SecuriteCompte from "../components/SecuriteCompte";
-import { Localiser, traduire } from "../i18n";
+import { Localiser, localeCourante, traduire } from "../i18n";
 
 const NIVEAUX_ETUDES = [
   "Sans diplôme",
@@ -320,7 +320,7 @@ export default function EspaceCandidat({
   }
 
   async function supprimerCompte() {
-    if (suppression !== "SUPPRIMER") return;
+    if (suppression !== traduire("SUPPRIMER")) return;
     try {
       await api.supprimerCompte();
       await rafraichir();
@@ -340,7 +340,7 @@ export default function EspaceCandidat({
         />
         <div>
           <h1>
-            Bonjour {profil?.prenom || "à vous"} <span aria-hidden="true">👋</span>
+            {traduire("Bonjour")} {profil?.prenom || traduire("à vous")} <span aria-hidden="true">👋</span>
           </h1>
           <p>Voici un aperçu de votre espace</p>
         </div>
@@ -459,7 +459,7 @@ export default function EspaceCandidat({
                   {completude >= 80 ? "Très bon profil" : completude >= 50 ? "Bon profil" : "Profil à compléter"}
                 </div>
                 <div className="ring-sub">
-                  {brouillon.competences.length} compétence(s) · {brouillon.experiences.length} expérience(s)
+                  {brouillon.competences.length} {traduire("compétence(s)")} · {brouillon.experiences.length} {traduire("expérience(s)")}
                 </div>
                 <button className="btn primary" onClick={() => onSection("profil")}>
                   Compléter mon profil
@@ -862,7 +862,7 @@ export default function EspaceCandidat({
               {enregistrement ? "Enregistrement…" : "Enregistrer mon profil"}
             </button>
             <span className="small muted">
-              {profil?.majLe ? `Dernière mise à jour : ${new Date(profil.majLe).toLocaleString("fr-FR")}` : ""}
+              {profil?.majLe ? `${traduire("Dernière mise à jour :")} ${new Date(profil.majLe).toLocaleString(localeCourante())}` : ""}
             </span>
           </div>
         </div>
@@ -940,8 +940,8 @@ export default function EspaceCandidat({
           <Card title="Supprimer mon compte" sub="Effacement définitif du profil, du CV et des candidatures.">
             <div className="stack">
               <div className="row">
-                <input className="input" value={suppression} onChange={(e) => setSuppression(e.target.value)} placeholder="SUPPRIMER" />
-                <button className="btn danger" onClick={supprimerCompte} disabled={suppression !== "SUPPRIMER"}>
+                <input className="input" value={suppression} onChange={(e) => setSuppression(e.target.value)} placeholder={traduire("SUPPRIMER")} />
+                <button className="btn danger" onClick={supprimerCompte} disabled={suppression !== traduire("SUPPRIMER")}>
                   Supprimer définitivement
                 </button>
               </div>
@@ -973,7 +973,7 @@ export default function EspaceCandidat({
                         <td className="strong">{c.titre}</td>
                         <td>{c.entreprise}</td>
                         <td>{c.ville || "—"}</td>
-                        <td>{new Date(c.creeLe).toLocaleDateString("fr-FR")}</td>
+                        <td>{new Date(c.creeLe).toLocaleDateString(localeCourante())}</td>
                         <td>
                           <Badge tone={STATUTS[c.statut]?.tone ?? "neutral"}>{STATUTS[c.statut]?.label ?? c.statut}</Badge>
                         </td>
@@ -1000,7 +1000,7 @@ export default function EspaceCandidat({
                     </div>
                     <p className="small" style={{ margin: "8px 0" }}>{c.message}</p>
                     <div className="row">
-                      <span className="small muted">{new Date(c.creeLe).toLocaleDateString("fr-FR")}</span>
+                      <span className="small muted">{new Date(c.creeLe).toLocaleDateString(localeCourante())}</span>
                       <span className="spacer" />
                       {c.statut === "envoyee" && (
                         <>

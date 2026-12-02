@@ -390,14 +390,13 @@ export const api = {
     messages: MessageAssistant[];
     profileDraft: BrouillonAssistant;
     diagnosticActive: boolean;
-    consentGemini: boolean;
     assistantPersona: PersonaAssistant;
   }) =>
     requete<ReponseAssistant>("/api/assistant/message", {
       method: "POST",
       body: JSON.stringify(charge),
     }),
-  assistantAudio: (charge: { text: string; language: "ar" | "darija"; consentGemini: boolean }) =>
+  assistantAudio: (charge: { text: string; language: "fr" | "ar" | "darija" }) =>
     requeteAudio("/api/assistant/speech", {
       method: "POST",
       body: JSON.stringify(charge),

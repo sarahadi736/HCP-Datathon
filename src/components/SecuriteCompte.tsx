@@ -3,6 +3,7 @@ import { api, ErreurApi, type DefiMfa, type SessionActive } from "../api";
 import { useSession } from "../session";
 import { Card } from "./ui";
 import EtapeMfa from "./EtapeMfa";
+import { localeCourante } from "../i18n";
 
 export default function SecuriteCompte() {
   const { rafraichir } = useSession();
@@ -168,8 +169,8 @@ export default function SecuriteCompte() {
               <div>
                 <strong>{session.actuelle ? "Cet appareil" : session.agent || "Navigateur inconnu"}</strong>
                 <div className="small muted">
-                  Ouverte le {new Date(session.creeLe).toLocaleString("fr-FR")} · expire le{" "}
-                  {new Date(session.expireLe).toLocaleString("fr-FR")}
+                  Ouverte le {new Date(session.creeLe).toLocaleString(localeCourante())} · expire le{" "}
+                  {new Date(session.expireLe).toLocaleString(localeCourante())}
                 </div>
               </div>
               {!session.actuelle && (

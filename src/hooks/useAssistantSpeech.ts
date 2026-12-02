@@ -10,7 +10,6 @@ interface CacheAudio {
 }
 
 export function useAssistantSpeech(
-  consentement: boolean,
   signalerErreur: (message: string) => void,
 ) {
   const [texteEnLecture, setTexteEnLecture] = useState<string | null>(null);
@@ -54,19 +53,19 @@ export function useAssistantSpeech(
     langueSelectionnee: LangueVocale,
     apresLecture?: () => void,
   ) {
-    const utiliserGemini = langueReponse === "ar" ||
-      langueReponse === "darija" ||
-      langueSelectionnee === "ar-MA" ||
-      langueSelectionnee === "darija";
-    if (utiliserGemini && !consentement) {
-      erreurCourante.current("Acceptez l'envoi à Gemini avant de générer la voix arabe ou darija.");
-      return;
-    }
+    const langueGemini =
+      langueReponse === "darija" || langueSelectionnee === "darija"
+        ? "darija"
+        : langueReponse === "ar" || langueSelectionnee === "ar-MA"
+          ? "ar"
+          : langueReponse === "fr" || langueSelectionnee === "fr-FR"
+            ? "fr"
+            : null;
 
     const idLecture = ++identifiant.current;
     libererAudio();
     setTexteEnLecture(contenu);
-    setTexteEnPreparation(utiliserGemini ? contenu : null);
+    setTexteEnPreparation(langueGemini ? contenu : null);
 
     const terminer = () => {
       if (identifiant.current !== idLecture) return;
@@ -91,7 +90,7 @@ export function useAssistantSpeech(
       erreurCourante.current(message);
     };
 
-    if (!utiliserGemini) {
+    if (!langueGemini) {
       if (!("speechSynthesis" in window)) {
         echouer("La lecture vocale n'est pas prise en charge par ce navigateur.");
         return;
@@ -107,14 +106,11 @@ export function useAssistantSpeech(
       return;
     }
 
-    const langueGemini = langueReponse === "darija" || langueSelectionnee === "darija"
-      ? "darija"
-      : "ar";
     const cleCache = `${langueGemini}:${contenu}`;
     try {
       const blob = cacheAudio.current?.cle === cleCache
         ? cacheAudio.current.blob
-        : await api.assistantAudio({ text: contenu, language: langueGemini, consentGemini: true });
+        : await api.assistantAudio({ text: contenu, language: langueGemini });
       if (identifiant.current !== idLecture) return;
       cacheAudio.current = { cle: cleCache, blob };
       const source = URL.createObjectURL(blob);

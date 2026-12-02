@@ -3,7 +3,7 @@ import { api, ErreurApi, type CompteAdmin, type Entreprise, type Role } from "..
 import { useSession } from "../session";
 import { Badge, Card, Empty, Kpi } from "../components/ui";
 import { Avatar, Icon } from "../components/Icons";
-import { Localiser } from "../i18n";
+import { Localiser, localeCourante, traduire } from "../i18n";
 
 type EntrepriseAdmin = Entreprise & { email: string; creeLe: string };
 type RoleModifiable = Exclude<Role, "admin">;
@@ -55,7 +55,7 @@ export default function EspaceAdmin() {
     setErreur(null);
     try {
       await api.changerRole(compte.id, role);
-      setMessage(`Rôle de ${compte.email} : ${LABELS_ROLE[role].toLowerCase()}.`);
+      setMessage(`${traduire("Rôle de")} ${compte.email}: ${traduire(LABELS_ROLE[role]).toLocaleLowerCase(localeCourante())}.`);
       await charger();
     } catch (e) {
       setErreur(e instanceof ErreurApi ? e.message : "Changement de rôle impossible.");
@@ -151,9 +151,9 @@ export default function EspaceAdmin() {
       </Card>
 
       <div className="grid grid-4">
-        <Kpi label="Comptes" value={`${Object.values(stats?.comptes ?? {}).reduce((a, b) => a + b, 0)}`} foot={`${stats?.comptes.recruteur ?? 0} recruteurs · ${stats?.comptes.candidat ?? 0} candidats`} />
-        <Kpi label="Entreprises vérifiées" value={`${stats?.entreprises.verifiee ?? 0}`} foot={`${stats?.entreprises.en_attente ?? 0} en attente`} />
-        <Kpi label="Offres publiées" value={`${stats?.offres.publiee ?? 0}`} foot={`${stats?.offres.cloturee ?? 0} clôturée(s)`} />
+        <Kpi label="Comptes" value={`${Object.values(stats?.comptes ?? {}).reduce((a, b) => a + b, 0)}`} foot={`${stats?.comptes.recruteur ?? 0} ${traduire("recruteurs")} · ${stats?.comptes.candidat ?? 0} ${traduire("candidats")}`} />
+        <Kpi label="Entreprises vérifiées" value={`${stats?.entreprises.verifiee ?? 0}`} foot={`${stats?.entreprises.en_attente ?? 0} ${traduire("en attente")}`} />
+        <Kpi label="Offres publiées" value={`${stats?.offres.publiee ?? 0}`} foot={`${stats?.offres.cloturee ?? 0} ${traduire("clôturée(s)")}`} />
         <Kpi label="Candidatures" value={`${stats?.candidatures ?? 0}`} foot="Toutes offres confondues" />
       </div>
 
@@ -192,7 +192,7 @@ export default function EspaceAdmin() {
                   <div className="small"><span className="muted">ICE :</span> {e.identifiantLegal || "—"}</div>
                   <div className="small"><span className="muted">Représentant :</span> {e.representant || "—"}</div>
                   <div className="small"><span className="muted">Téléphone :</span> {e.telephone || "—"}</div>
-                  <div className="small"><span className="muted">Inscrite le :</span> {new Date(e.creeLe).toLocaleDateString("fr-FR")}</div>
+                  <div className="small"><span className="muted">Inscrite le :</span> {new Date(e.creeLe).toLocaleDateString(localeCourante())}</div>
                 </div>
                 <div className="row" style={{ marginTop: 10 }}>
                   <input
@@ -252,7 +252,7 @@ export default function EspaceAdmin() {
                         <td>
                           <Badge tone={c.role === "admin" ? "ok" : "neutral"}>{LABELS_ROLE[c.role]}</Badge>
                         </td>
-                        <td className="nowrap">{new Date(c.creeLe).toLocaleDateString("fr-FR")}</td>
+                        <td className="nowrap">{new Date(c.creeLe).toLocaleDateString(localeCourante())}</td>
                         <td>
                           {c.role === "admin" ? (
                             <span className="small muted">Provisionnement serveur uniquement</span>

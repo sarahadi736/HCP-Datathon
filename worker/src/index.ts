@@ -570,11 +570,8 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     const contenu = typeof corps.text === "string" ? corps.text.trim() : "";
     if (!contenu) throw new ErreurApi(400, "Aucun texte à lire.");
     if (contenu.length > 8000) throw new ErreurApi(413, "Le texte à lire est trop volumineux.");
-    if (corps.consentGemini !== true) {
-      throw new ErreurApi(400, "Confirmez votre accord avant d'envoyer le texte à Gemini pour la synthèse vocale.");
-    }
     const langue = corps.language;
-    if (langue !== "ar" && langue !== "darija") {
+    if (langue !== "fr" && langue !== "ar" && langue !== "darija") {
       throw new ErreurApi(400, "Langue de synthèse vocale non prise en charge.");
     }
     const limite = await env.ASSISTANT_RATE_LIMITER.limit({
