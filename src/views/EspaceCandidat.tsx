@@ -18,11 +18,8 @@ import {
 import { useSession } from "../session";
 import { Badge, Card, Empty, StatCard } from "../components/ui";
 import { Avatar, Icon } from "../components/Icons";
-<<<<<<< HEAD
 import { SelecteurGeographique } from "../components/SelecteurGeographique";
-=======
 import SecuriteCompte from "../components/SecuriteCompte";
->>>>>>> 801069c (verif des emails)
 import { Localiser, traduire } from "../i18n";
 
 const NIVEAUX_ETUDES = [
