@@ -10,7 +10,7 @@ type MessageAffiche = MessageAssistant & {
   result?: ReponseAssistant;
   language?: ReponseAssistant["language"];
 };
-type LangueVocale = "fr-FR" | "ar-MA" | "darija" | "en-US";
+type LangueVocale = "fr-FR" | "es-ES" | "ar-MA" | "darija" | "en-US";
 
 interface AlternativeVocale {
   transcript: string;
@@ -445,13 +445,14 @@ export default function Assistant({ onConnexion }: { onConnexion: () => void }) 
               <span className="field-label">Langue vocale</span>
               <select className="select" value={langueVocale} onChange={(event) => setLangueVocale(event.target.value as LangueVocale)} disabled={modeVocal}>
                 <option value="fr-FR">Français</option>
+                <option value="es-ES">{traduire("Espagnol")}</option>
                 <option value="ar-MA">Arabe (Maroc)</option>
                 <option value="darija">Darija (essai via arabe marocain)</option>
                 <option value="en-US">Anglais</option>
               </select>
             </label>
             <p className="assistant-note">
-              {traduire("Les réponses en français, arabe et darija sont lues par Gemini. La reconnaissance vocale de la darija dépend du navigateur. Vous pouvez arrêter le mode vocal et écrire à tout moment.")}
+              {traduire("Les réponses en français, espagnol, arabe et darija sont lues par Gemini. La reconnaissance vocale de la darija dépend du navigateur. Vous pouvez arrêter le mode vocal et écrire à tout moment.")}
             </p>
             {persona === "candidat" && (
               <button className="btn assistant-reset" onClick={onConnexion} disabled={Boolean(profilCandidat)}>

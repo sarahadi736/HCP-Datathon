@@ -17,7 +17,7 @@ import {
 } from "../assistantPersona";
 
 type MessageWidget = MessageAssistant & { response?: ReponseAssistant };
-type LangueWidget = "fr-FR" | "ar-MA" | "darija" | "en-US";
+type LangueWidget = "fr-FR" | "es-ES" | "ar-MA" | "darija" | "en-US";
 
 interface AlternativeVocale {
   transcript: string;
@@ -353,6 +353,7 @@ export default function ChatbotFlottant() {
             <div className="chatbot-commandes">
               <select aria-label="Langue de dictée" value={langue} onChange={(event) => setLangue(event.target.value as LangueWidget)}>
                 <option value="fr-FR">FR</option>
+                <option value="es-ES">ES</option>
                 <option value="ar-MA">AR</option>
                 <option value="darija">Darija*</option>
                 <option value="en-US">EN</option>
