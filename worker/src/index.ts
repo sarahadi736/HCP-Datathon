@@ -571,7 +571,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     if (!contenu) throw new ErreurApi(400, "Aucun texte à lire.");
     if (contenu.length > 8000) throw new ErreurApi(413, "Le texte à lire est trop volumineux.");
     const langue = corps.language;
-    if (langue !== "fr" && langue !== "ar" && langue !== "darija") {
+    if (langue !== "fr" && langue !== "es" && langue !== "ar" && langue !== "darija") {
       throw new ErreurApi(400, "Langue de synthèse vocale non prise en charge.");
     }
     const limite = await env.ASSISTANT_RATE_LIMITER.limit({

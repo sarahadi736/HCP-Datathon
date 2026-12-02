@@ -184,7 +184,7 @@ export interface OffrePlateformeAssistant {
 export interface ReponseAssistant {
   reply: string;
   intent: "profile" | "offers" | "professions" | "training" | "enterprise" | "orientation" | "help" | "other";
-  language: "fr" | "ar" | "darija" | "other";
+  language: "fr" | "es" | "ar" | "darija" | "other";
   profilePatch: BrouillonAssistant;
   draft: BrouillonAssistant;
   readyForConfirmation: boolean;
@@ -396,7 +396,7 @@ export const api = {
       method: "POST",
       body: JSON.stringify(charge),
     }),
-  assistantAudio: (charge: { text: string; language: "fr" | "ar" | "darija" }) =>
+  assistantAudio: (charge: { text: string; language: "fr" | "es" | "ar" | "darija" }) =>
     requeteAudio("/api/assistant/speech", {
       method: "POST",
       body: JSON.stringify(charge),

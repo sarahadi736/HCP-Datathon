@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api, ErreurApi, type ReponseAssistant } from "../api";
 
-type LangueVocale = "fr-FR" | "ar-MA" | "darija" | "en-US";
+type LangueVocale = "fr-FR" | "es-ES" | "ar-MA" | "darija" | "en-US";
 type LangueReponse = ReponseAssistant["language"];
 
 interface CacheAudio {
@@ -54,13 +54,23 @@ export function useAssistantSpeech(
     apresLecture?: () => void,
   ) {
     const langueGemini =
-      langueReponse === "darija" || langueSelectionnee === "darija"
+      langueReponse === "darija"
         ? "darija"
-        : langueReponse === "ar" || langueSelectionnee === "ar-MA"
+                  : langueReponse === "es"
+                  ? "es"
+        : langueReponse === "ar"
           ? "ar"
-          : langueReponse === "fr" || langueSelectionnee === "fr-FR"
+          : langueReponse === "fr"
             ? "fr"
-            : null;
+            : langueSelectionnee === "darija"
+              ? "darija"
+                  : langueSelectionnee === "es-ES"
+                  ? "es"
+              : langueSelectionnee === "ar-MA"
+                ? "ar"
+                : langueSelectionnee === "fr-FR"
+                  ? "fr"
+                  : null;
 
     const idLecture = ++identifiant.current;
     libererAudio();
