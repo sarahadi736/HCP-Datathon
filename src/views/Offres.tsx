@@ -4,6 +4,7 @@ import type { Dataset, OffreMarche, OffresMarche } from "../data";
 import { fr } from "../data";
 import { useSession } from "../session";
 import { Badge, Card, Empty } from "../components/ui";
+import { SelecteurGeographique } from "../components/SelecteurGeographique";
 import { localeCourante, Localiser, traduire } from "../i18n";
 
 const TYPES_CONTRAT = ["CDI", "CDD", "Stage", "Alternance", "Freelance"];
@@ -257,6 +258,7 @@ function Plateforme({ data, onConnexion }: { data: Dataset; onConnexion: () => v
   const [chargement, setChargement] = useState(true);
   const [q, setQ] = useState("");
   const [ville, setVille] = useState("");
+  const [province, setProvince] = useState("");
   const [secteur, setSecteur] = useState("");
   const [type, setType] = useState("");
   const [selection, setSelection] = useState<Offre | null>(null);
@@ -270,7 +272,7 @@ function Plateforme({ data, onConnexion }: { data: Dataset; onConnexion: () => v
     setChargement(true);
     setErreur(null);
     try {
-      const { offres: liste } = await api.offres({ q, ville, secteur, type });
+      const { offres: liste } = await api.offres({ q, ville, province, secteur, type });
       setOffres(liste);
       setSelection((actuelle) => (actuelle ? liste.find((o) => o.id === actuelle.id) ?? null : null));
     } catch (e) {
@@ -278,7 +280,7 @@ function Plateforme({ data, onConnexion }: { data: Dataset; onConnexion: () => v
     } finally {
       setChargement(false);
     }
-  }, [q, ville, secteur, type]);
+  }, [q, ville, province, secteur, type]);
 
   useEffect(() => {
     void charger();
@@ -301,7 +303,6 @@ function Plateforme({ data, onConnexion }: { data: Dataset; onConnexion: () => v
     };
   }, [selection]);
 
-  const villes = useMemo(() => [...new Set(data.provinces.map((p) => p.nom))].sort(), [data.provinces]);
   const nomSecteur = (code: string) => data.secteurs.find((s) => s.code === code)?.nom ?? code;
 
   async function postuler() {
@@ -335,17 +336,18 @@ function Plateforme({ data, onConnexion }: { data: Dataset; onConnexion: () => v
             onChange={(e) => setQ(e.target.value)}
           />
         </label>
-        <label className="field">
-          <span className="field-label">Ville</span>
-          <select className="select" value={ville} onChange={(e) => setVille(e.target.value)}>
-            <option value="">Toutes</option>
-            {villes.map((v) => (
-              <option key={v} value={v}>
-                {v}
-              </option>
-            ))}
-          </select>
-        </label>
+        <SelecteurGeographique
+          idPrefix="filtre-offres"
+          provinceLabel="Province ou préfecture"
+          villeLabel="Ville ou commune"
+          province={province}
+          ville={ville}
+          required={false}
+          onChange={(nouvelleProvince, nouvelleVille) => {
+            setProvince(nouvelleProvince);
+            setVille(nouvelleVille);
+          }}
+        />
         <label className="field">
           <span className="field-label">Secteur</span>
           <select className="select" value={secteur} onChange={(e) => setSecteur(e.target.value)}>

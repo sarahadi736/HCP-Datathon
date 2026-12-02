@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   api, ErreurApi, type CandidatureRecue, type Offre, type ProfilCandidat,
 } from "../api";
@@ -6,6 +6,7 @@ import type { Dataset } from "../data";
 import { useSession } from "../session";
 import { Badge, Card, Empty, StatCard } from "../components/ui";
 import { Avatar, Icon } from "../components/Icons";
+import { SelecteurGeographique } from "../components/SelecteurGeographique";
 import { Localiser } from "../i18n";
 
 const STATUTS_CANDIDATURE = ["recue", "etudiee", "entretien", "acceptee", "refusee"];
@@ -49,14 +50,14 @@ export default function EspaceRecruteur({
     contacts: Record<string, number>;
   } | null>(null);
   const [candidats, setCandidats] = useState<ProfilCandidat[]>([]);
-  const [filtres, setFiltres] = useState({ q: "", ville: "", competence: "", niveau: "" });
+  const [filtres, setFiltres] = useState({ q: "", province: "", ville: "", competence: "", niveau: "" });
   const [contact, setContact] = useState<{ candidat: ProfilCandidat; texte: string } | null>(null);
   const [profilSelectionne, setProfilSelectionne] = useState<ProfilCandidat | null>(null);
   const [chargementProfil, setChargementProfil] = useState(false);
 
   const [fiche, setFiche] = useState<Record<string, string>>({});
   const [nouvelle, setNouvelle] = useState({
-    titre: "", description: "", typeContrat: "CDI", secteur: "", ville: "", niveauRequis: "",
+    titre: "", description: "", typeContrat: "CDI", secteur: "", province: "", ville: "", niveauRequis: "",
     experienceMin: 0, competences: "", salaire: "", places: 1, expireLe: "",
   });
 
@@ -66,6 +67,7 @@ export default function EspaceRecruteur({
       nom: entreprise.nom ?? "",
       secteur: entreprise.secteur ?? "",
       ville: entreprise.ville ?? "",
+      province: entreprise.province ?? "",
       adresse: entreprise.adresse ?? "",
       identifiantLegal: entreprise.identifiantLegal ?? "",
       representant: entreprise.representant ?? "",
@@ -89,7 +91,6 @@ export default function EspaceRecruteur({
     if (section === "tableau") void api.tableauDeBord().then(setBord).catch(() => undefined);
   }, [section, verifie]);
 
-  const provinces = useMemo(() => data.provinces.map((p) => p.nom).sort(), [data.provinces]);
   const LABELS_OFFRE: Record<string, string> = { publiee: "Publiée", brouillon: "Brouillon", cloturee: "Clôturée" };
 
   async function rechercherCandidats() {
@@ -146,7 +147,7 @@ export default function EspaceRecruteur({
         places: Number(nouvelle.places),
       });
       setMessage("Offre publiée.");
-      setNouvelle({ titre: "", description: "", typeContrat: "CDI", secteur: "", ville: "", niveauRequis: "", experienceMin: 0, competences: "", salaire: "", places: 1, expireLe: "" });
+      setNouvelle({ titre: "", description: "", typeContrat: "CDI", secteur: "", province: "", ville: "", niveauRequis: "", experienceMin: 0, competences: "", salaire: "", places: 1, expireLe: "" });
       const r = await api.mesOffres();
       setOffres(r.offres);
     } catch (e) {
@@ -389,15 +390,15 @@ export default function EspaceRecruteur({
                   ))}
                 </select>
               </label>
-              <label className="field">
-                <span className="field-label">Ville</span>
-                <select className="select" value={nouvelle.ville} onChange={(e) => setNouvelle({ ...nouvelle, ville: e.target.value })}>
-                  <option value="">Non précisée</option>
-                  {provinces.map((p) => (
-                    <option key={p} value={p}>{p}</option>
-                  ))}
-                </select>
-              </label>
+              <SelecteurGeographique
+                idPrefix="offre-geographie"
+                provinceLabel="Province ou préfecture"
+                villeLabel="Ville ou commune"
+                province={nouvelle.province}
+                ville={nouvelle.ville}
+                required={false}
+                onChange={(province, ville) => setNouvelle((current) => ({ ...current, province, ville }))}
+              />
               <label className="field">
                 <span className="field-label">Niveau requis</span>
                 <input className="input" value={nouvelle.niveauRequis} onChange={(e) => setNouvelle({ ...nouvelle, niveauRequis: e.target.value })} placeholder="Indifférent" />
@@ -488,15 +489,15 @@ export default function EspaceRecruteur({
                   <span className="field-label">Nom ou spécialité</span>
                   <input className="input" value={filtres.q} onChange={(e) => setFiltres({ ...filtres, q: e.target.value })} />
                 </label>
-                <label className="field">
-                  <span className="field-label">Ville</span>
-                  <select className="select" value={filtres.ville} onChange={(e) => setFiltres({ ...filtres, ville: e.target.value })}>
-                    <option value="">Toutes</option>
-                    {provinces.map((p) => (
-                      <option key={p} value={p}>{p}</option>
-                    ))}
-                  </select>
-                </label>
+                <SelecteurGeographique
+                  idPrefix="filtre-candidats"
+                  provinceLabel="Province ou préfecture"
+                  villeLabel="Ville ou commune"
+                  province={filtres.province}
+                  ville={filtres.ville}
+                  required={false}
+                  onChange={(province, ville) => setFiltres((current) => ({ ...current, province, ville }))}
+                />
                 <label className="field">
                   <span className="field-label">Compétence</span>
                   <input className="input" value={filtres.competence} onChange={(e) => setFiltres({ ...filtres, competence: e.target.value })} />
@@ -690,11 +691,19 @@ export default function EspaceRecruteur({
         </Card>
         <Card title="Fiche de l'entreprise" sub="Ces informations servent à la vérification.">
           <div className="form-2">
+            <SelecteurGeographique
+              idPrefix="profil-entreprise"
+              provinceLabel="Province ou préfecture d’implantation"
+              villeLabel="Ville ou commune d’implantation"
+              province={fiche.province ?? ""}
+              ville={fiche.ville ?? ""}
+              required={false}
+              onChange={(province, ville) => setFiche((current) => ({ ...current, province, ville }))}
+            />
             {(
               [
                 ["nom", "Nom de l'entreprise *"],
                 ["secteur", "Secteur d'activité"],
-                ["ville", "Ville"],
                 ["adresse", "Adresse professionnelle"],
                 ["identifiantLegal", "Identifiant légal (ICE)"],
                 ["representant", "Représentant"],

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { api, ErreurApi, type Role } from "../api";
 import { useSession } from "../session";
 import { Icon } from "../components/Icons";
+import { SelecteurGeographique } from "../components/SelecteurGeographique";
 import { Localiser } from "../i18n";
 
 type Mode = "connexion" | "inscription";
@@ -21,6 +22,7 @@ export default function ConnexionCandidat({
   const [motDePasse, setMotDePasse] = useState("");
   const [prenom, setPrenom] = useState("");
   const [nom, setNom] = useState("");
+  const [province, setProvince] = useState("");
   const [ville, setVille] = useState("");
   const [erreur, setErreur] = useState<string | null>(null);
   const [envoi, setEnvoi] = useState(false);
@@ -41,6 +43,7 @@ export default function ConnexionCandidat({
           motDePasse,
           prenom,
           nom,
+          province,
           ville,
         });
         await rafraichir();
@@ -132,10 +135,17 @@ export default function ConnexionCandidat({
             )}
 
             {mode === "inscription" && (
-              <label className="field">
-                <span className="field-label">Ville</span>
-                <input className="input" value={ville} onChange={(e) => setVille(e.target.value)} />
-              </label>
+              <SelecteurGeographique
+                idPrefix="inscription-candidat"
+                provinceLabel="Province ou préfecture de résidence"
+                villeLabel="Ville ou commune de résidence"
+                province={province}
+                ville={ville}
+                onChange={(nouvelleProvince, nouvelleVille) => {
+                  setProvince(nouvelleProvince);
+                  setVille(nouvelleVille);
+                }}
+              />
             )}
 
             <label className="field">

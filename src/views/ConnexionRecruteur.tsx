@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { api, ErreurApi, type Role } from "../api";
 import { useSession } from "../session";
 import { Icon } from "../components/Icons";
+import { SelecteurGeographique } from "../components/SelecteurGeographique";
 import { Localiser } from "../i18n";
 
 type Mode = "connexion" | "inscription";
@@ -21,7 +22,9 @@ export default function ConnexionRecruteur({
   const [motDePasse, setMotDePasse] = useState("");
   const [nomEntreprise, setNomEntreprise] = useState("");
   const [representant, setRepresentant] = useState("");
+  const [province, setProvince] = useState("");
   const [ville, setVille] = useState("");
+  const [adresse, setAdresse] = useState("");
   const [identifiantLegal, setIdentifiantLegal] = useState("");
   const [erreur, setErreur] = useState<string | null>(null);
   const [envoi, setEnvoi] = useState(false);
@@ -41,7 +44,9 @@ export default function ConnexionRecruteur({
           email,
           motDePasse,
           nomEntreprise,
+          province,
           ville,
+          adresse,
           identifiantLegal,
           representant,
         });
@@ -135,9 +140,25 @@ export default function ConnexionRecruteur({
                       />
                     </label>
                   </div>
+                  <SelecteurGeographique
+                    idPrefix="inscription-entreprise"
+                    provinceLabel="Province ou préfecture d’implantation"
+                    villeLabel="Ville ou commune d’implantation"
+                    province={province}
+                    ville={ville}
+                    onChange={(nouvelleProvince, nouvelleVille) => {
+                      setProvince(nouvelleProvince);
+                      setVille(nouvelleVille);
+                    }}
+                  />
                   <label className="field">
-                    <span className="field-label">Ville</span>
-                    <input className="input" value={ville} onChange={(e) => setVille(e.target.value)} />
+                    <span className="field-label">Adresse professionnelle</span>
+                    <input
+                      className="input"
+                      autoComplete="street-address"
+                      value={adresse}
+                      onChange={(e) => setAdresse(e.target.value)}
+                    />
                   </label>
                 </>
               )}
@@ -194,7 +215,7 @@ export default function ConnexionRecruteur({
                 <span>2</span>
                 <div>
                   <strong>Une fiche vérifiable</strong>
-                  <p>Nom, ville, ICE et représentant légal.</p>
+                  <p>Nom, province, commune, ICE et représentant légal.</p>
                 </div>
               </li>
               <li>

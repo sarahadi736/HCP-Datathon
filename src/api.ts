@@ -56,6 +56,7 @@ export interface Entreprise {
   nom: string;
   secteur: string;
   ville: string;
+  province: string;
   adresse: string;
   identifiantLegal: string;
   representant: string;
@@ -401,7 +402,7 @@ export const api = {
     }),
 
   /* offres */
-  offres: (filtres: { q?: string; ville?: string; secteur?: string; type?: string } = {}) => {
+  offres: (filtres: { q?: string; ville?: string; province?: string; secteur?: string; type?: string } = {}) => {
     const params = new URLSearchParams();
     for (const [cle, valeur] of Object.entries(filtres)) if (valeur) params.set(cle, valeur);
     const suite = params.toString();

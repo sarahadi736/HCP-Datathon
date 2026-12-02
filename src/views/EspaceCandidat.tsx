@@ -12,6 +12,7 @@ import type { Dataset, OffreMarche, OffresMarche } from "../data";
 import { useSession } from "../session";
 import { Badge, Card, Empty, StatCard } from "../components/ui";
 import { Avatar, Icon } from "../components/Icons";
+import { SelecteurGeographique } from "../components/SelecteurGeographique";
 import { Localiser, traduire } from "../i18n";
 
 const NIVEAUX_ETUDES = [
@@ -172,11 +173,6 @@ export default function EspaceCandidat({
     () => [...new Set(data.competences.map((c) => c.nom))].sort((a, b) => a.localeCompare(b, "fr")),
     [data.competences],
   );
-  const provinces = useMemo(
-    () => data.provinces.map((p) => p.nom).sort(),
-    [data.provinces],
-  );
-
   const completude = useMemo(() => {
     const champs = [
       brouillon.prenom,
@@ -222,7 +218,7 @@ export default function EspaceCandidat({
         .flatMap((texte) => normaliser(texte).replace(/[^a-z0-9]+/g, " ").split(" "))
         .filter((mot) => mot.length >= 3 && !MOTS_COURANTS.has(mot)),
     )];
-    const lieu = normaliser(brouillon.province || brouillon.ville);
+    const lieu = normaliser(`${brouillon.ville} ${brouillon.province}`);
 
     return (offresMarche?.offres ?? [])
       .map((offre) => ({ offre, score: scoreOffreMarche(offre, motsProfil, lieu) }))
@@ -572,19 +568,18 @@ export default function EspaceCandidat({
                 <span className="field-label">Téléphone</span>
                 <input className="input" value={brouillon.telephone} onChange={(e) => modifier("telephone", e.target.value)} placeholder="+212 6…" />
               </label>
-              <label className="field">
-                <span className="field-label">Ville</span>
-                <input className="input" value={brouillon.ville} onChange={(e) => modifier("ville", e.target.value)} />
-              </label>
-              <label className="field">
-                <span className="field-label">Province</span>
-                <select className="select" value={brouillon.province} onChange={(e) => modifier("province", e.target.value)}>
-                  <option value="">Non précisée</option>
-                  {provinces.map((p) => (
-                    <option key={p} value={p}>{p}</option>
-                  ))}
-                </select>
-              </label>
+              <SelecteurGeographique
+                idPrefix="profil-candidat"
+                provinceLabel="Province ou préfecture de résidence"
+                villeLabel="Ville ou commune de résidence"
+                province={brouillon.province}
+                ville={brouillon.ville}
+                required={false}
+                onChange={(province, ville) => {
+                  setBrouillon((b) => ({ ...b, province, ville }));
+                  setMessage(null);
+                }}
+              />
               <label className="field">
                 <span className="field-label">Situation professionnelle</span>
                 <input className="input" value={brouillon.situationProfessionnelle} onChange={(e) => modifier("situationProfessionnelle", e.target.value)} placeholder="Ex. en recherche d'emploi, salarié..." />

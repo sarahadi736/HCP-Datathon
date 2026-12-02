@@ -13,6 +13,7 @@ import {
   type Role, type Utilisateur,
 } from "./auth";
 import { genererAudioAssistant, repondreAssistant } from "./assistant";
+import { resoudreLocalisation, trouverProvinceTTA } from "../../shared/geographie";
 
 type Ligne = Record<string, any>;
 
@@ -462,6 +463,13 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     if (!emailValide(email)) throw new ErreurApi(400, "Adresse email invalide.");
     if (motDePasse.length < 8) throw new ErreurApi(400, "Le mot de passe doit contenir au moins 8 caractères.");
     if (!ROLES_PUBLICS.includes(roleDemande)) throw new ErreurApi(400, "Type de compte inconnu.");
+    const localisation = resoudreLocalisation(
+      texte(corps.province, 80),
+      texte(corps.ville, 80),
+    );
+    if (!localisation?.province || !localisation.ville) {
+      throw new ErreurApi(400, "Sélectionnez une province et une commune valides.");
+    }
 
     // Aucun rôle privilégié n'est attribué à l'inscription : l'administration est créée par
     // provisionnement serveur (scripts/creer-admin.mjs).
@@ -488,8 +496,8 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
           id,
           texte(corps.prenom, 60),
           texte(corps.nom, 60),
-          texte(corps.ville, 80),
-          texte(corps.province, 80),
+          localisation.ville,
+          localisation.province,
           date,
           date,
           date,
@@ -498,14 +506,15 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     } else if (role === "recruteur") {
       requetes.push(
         env.DB.prepare(
-          `INSERT INTO entreprises (id, nom, secteur, ville, adresse, identifiant_legal, representant,
+          `INSERT INTO entreprises (id, nom, secteur, ville, province, adresse, identifiant_legal, representant,
              telephone, email_pro, statut, cree_le, maj_le)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'en_attente', ?, ?)`,
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'en_attente', ?, ?)`,
         ).bind(
           id,
           texte(corps.nomEntreprise, 140) || "Entreprise à compléter",
           texte(corps.secteur, 80),
-          texte(corps.ville, 80),
+          localisation.ville,
+          localisation.province,
           texte(corps.adresse, 200),
           texte(corps.identifiantLegal, 40),
           texte(corps.representant, 120),
@@ -563,6 +572,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
             nom: entreprise.nom,
             secteur: entreprise.secteur,
             ville: entreprise.ville,
+            province: entreprise.province ?? "",
             adresse: entreprise.adresse,
             identifiantLegal: entreprise.identifiant_legal,
             representant: entreprise.representant,
@@ -582,7 +592,15 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
   /* ---- offres publiques ------------------------------------------------ */
   if (methode === "GET" && chemin === "/api/offres") {
     const q = texte(url.searchParams.get("q"), 120);
-    const ville = texte(url.searchParams.get("ville"), 80);
+    let ville = texte(url.searchParams.get("ville"), 80);
+    const provinceDemandee = texte(url.searchParams.get("province"), 80);
+    const province = provinceDemandee ? trouverProvinceTTA(provinceDemandee) : "";
+    if (provinceDemandee && !province) throw new ErreurApi(400, "Province de recherche invalide.");
+    if (province && ville) {
+      const localisation = resoudreLocalisation(province, ville);
+      if (!localisation?.ville) throw new ErreurApi(400, "La commune ne correspond pas à la province sélectionnée.");
+      ville = localisation.ville;
+    }
     const secteur = texte(url.searchParams.get("secteur"), 80);
     const typeContrat = texte(url.searchParams.get("type"), 40);
     const limite = entier(url.searchParams.get("limite"), 1, 100, 50);
@@ -600,6 +618,10 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     if (ville) {
       filtres.push("o.ville = ?");
       valeurs.push(ville);
+    }
+    if (province) {
+      filtres.push("o.province = ?");
+      valeurs.push(province);
     }
     if (secteur) {
       filtres.push("o.secteur = ?");
@@ -665,6 +687,22 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     const prenom = texte(corps.prenom, 60);
     const nom = texte(corps.nom, 60);
     if (!prenom || !nom) throw new ErreurApi(400, "Le prénom et le nom sont obligatoires.");
+    const provinceDemandee = texte(corps.province, 80);
+    const villeDemandee = texte(corps.ville, 80);
+    const localisation = resoudreLocalisation(provinceDemandee, villeDemandee);
+    const localisationExistante = localisation
+      ? null
+      : await env.DB.prepare("SELECT province, ville FROM candidats WHERE id = ?")
+          .bind(u.id)
+          .first<Ligne>();
+    if (
+      !localisation &&
+      (localisationExistante?.province !== provinceDemandee || localisationExistante?.ville !== villeDemandee)
+    ) {
+      throw new ErreurApi(400, "La commune doit appartenir à la province sélectionnée.");
+    }
+    const provinceEnregistree = localisation?.province ?? provinceDemandee;
+    const villeEnregistree = localisation?.ville ?? villeDemandee;
 
     const partage = (corps.partage ?? {}) as Record<string, unknown>;
     // Opt-in : sans case cochée explicitement, le profil reste hors de la CVthèque.
@@ -705,8 +743,8 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
         prenom,
         nom,
         texte(corps.telephone, 30),
-        texte(corps.ville, 80),
-        texte(corps.province, 80),
+        villeEnregistree,
+        provinceEnregistree,
         texte(corps.situationProfessionnelle, 100),
         texte(corps.categorie, 80),
         texte(corps.niveauEtudes, 60),
@@ -1132,15 +1170,32 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     const corps = await lireCorps<Record<string, unknown>>(req);
     const nom = texte(corps.nom, 140);
     if (!nom) throw new ErreurApi(400, "Le nom de l'entreprise est obligatoire.");
+    const provinceDemandee = texte(corps.province, 80);
+    const villeDemandee = texte(corps.ville, 80);
+    const localisation = resoudreLocalisation(provinceDemandee, villeDemandee);
+    const localisationExistante = localisation
+      ? null
+      : await env.DB.prepare("SELECT province, ville FROM entreprises WHERE id = ?")
+          .bind(u.id)
+          .first<Ligne>();
+    if (
+      !localisation &&
+      (localisationExistante?.province !== provinceDemandee || localisationExistante?.ville !== villeDemandee)
+    ) {
+      throw new ErreurApi(400, "La commune doit appartenir à la province sélectionnée.");
+    }
+    const provinceEnregistree = localisation?.province ?? provinceDemandee;
+    const villeEnregistree = localisation?.ville ?? villeDemandee;
     await env.DB.prepare(
-      `UPDATE entreprises SET nom = ?, secteur = ?, ville = ?, adresse = ?, identifiant_legal = ?,
+      `UPDATE entreprises SET nom = ?, secteur = ?, ville = ?, province = ?, adresse = ?, identifiant_legal = ?,
          representant = ?, telephone = ?, email_pro = ?, site_web = ?, taille = ?, maj_le = ?
        WHERE id = ?`,
     )
       .bind(
         nom,
         texte(corps.secteur, 80),
-        texte(corps.ville, 80),
+        villeEnregistree,
+        provinceEnregistree,
         texte(corps.adresse, 200),
         texte(corps.identifiantLegal, 40),
         texte(corps.representant, 120),
@@ -1226,7 +1281,15 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     await entrepriseVerifiee(await entrepriseDe(env, u.id));
 
     const q = texte(url.searchParams.get("q"), 120);
-    const ville = texte(url.searchParams.get("ville"), 80);
+    let ville = texte(url.searchParams.get("ville"), 80);
+    const provinceDemandee = texte(url.searchParams.get("province"), 80);
+    const province = provinceDemandee ? trouverProvinceTTA(provinceDemandee) : "";
+    if (provinceDemandee && !province) throw new ErreurApi(400, "Province de recherche invalide.");
+    if (province && ville) {
+      const localisation = resoudreLocalisation(province, ville);
+      if (!localisation?.ville) throw new ErreurApi(400, "La commune ne correspond pas à la province sélectionnée.");
+      ville = localisation.ville;
+    }
     const competence = texte(url.searchParams.get("competence"), 80);
     const niveau = texte(url.searchParams.get("niveau"), 60);
     const categorie = texte(url.searchParams.get("categorie"), 80);
@@ -1241,6 +1304,10 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
     if (ville) {
       filtres.push("c.ville = ?");
       valeurs.push(ville);
+    }
+    if (province) {
+      filtres.push("c.province = ?");
+      valeurs.push(province);
     }
     if (niveau) {
       filtres.push("c.niveau_etudes = ?");
