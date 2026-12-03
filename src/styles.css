@@ -1145,7 +1145,7 @@ html[dir="rtl"] .empty { text-align: right; }
   --chamal-sky: #a8d8f8;
 }
 .espace--recruteur {
-  --sidebar-bg: linear-gradient(170deg, #062b33 0%, #0a4b45 48%, #0f6b52 100%);
+  --sidebar-bg: linear-gradient(170deg, #062b33 0%, #0b635a 48%, #0f6b52 100%);
 }
 .espace--recruteur .sidebar-role { color: #a9e9c9; }
 .espace--recruteur .sidebar-link.active { color: #06413c; }
@@ -1495,7 +1495,7 @@ html[dir="rtl"] .empty { text-align: right; }
   content: "✓";
   position: absolute;
   left: -18px;
-  color: #07875e;
+  color: #0a7654;
   font-weight: 800;
 }
 .espace--recruteur .space-greeting > .btn.primary {
@@ -1814,7 +1814,7 @@ textarea.input { resize: vertical; line-height: 1.55; }
 .auth-recruteur {
   background:
     radial-gradient(1100px 460px at 85% -10%, rgba(16, 185, 129, 0.26), transparent 62%),
-    linear-gradient(160deg, #052a2c 0%, #07453f 55%, #0a5b4a 100%);
+    linear-gradient(160deg, #150f65 0%, #142c62 55%, #07275a 100%);
   border-radius: 26px; padding: 40px 34px 30px; color: #fff;
 }
 .auth-recruteur-head { max-width: 1000px; margin: 0 auto 24px; }
@@ -1837,7 +1837,7 @@ textarea.input { resize: vertical; line-height: 1.55; }
 .auth-recruteur-aside li > span {
   width: 22px; height: 22px; border-radius: 50%; flex: none;
   display: grid; place-items: center; font-size: 11px; font-weight: 800;
-  background: #0f6b52; color: #fff;
+  background: #150f65; color: #fff;
 }
 .auth-recruteur-aside strong { font-size: 12.5px; }
 .auth-recruteur-aside p { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
