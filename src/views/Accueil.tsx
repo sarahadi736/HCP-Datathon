@@ -136,38 +136,63 @@ export default function Accueil({
               avec ses outils et son langage.
             </p>
           </header>
-          
-<div className="audience-grid">
-  <button
-    type="button"
-    className="audience-card audience-card--candidate"
-    onClick={() => onEspace("candidat")}
-    aria-label="Créer un compte Talent"
-  >
-    <img
-      className="audience-photo"
-      src="/images/espace-candidat.png"
-      alt=""
-      loading="lazy"
-    />
-    <span className="audience-card-cta" aria-hidden="true">Créer un compte</span>
-  </button>
+          <div className="audience-grid">
+            <button
+              type="button"
+              className="audience-card audience-card--candidate"
+              onClick={() => onEspace("candidat")}
+              aria-label="Espace candidat"
+            >
+              <span className="audience-photo-wrap" aria-hidden="true">
+                <img
+                  className="audience-photo"
+                  src="/images/espace-candidat-portrait.jpg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span className="audience-card-content">
+                <span className="audience-card-icon audience-card-icon--candidate" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="m2 9 10-5 10 5-10 5L2 9Z" />
+                    <path d="M6 11v5c3.6 2.4 8.4 2.4 12 0v-5" />
+                    <path d="M22 9v6" />
+                  </svg>
+                </span>
+                <span className="audience-card-title">Espace candidat</span>
+              </span>
+              <span className="audience-card-arrow audience-card-arrow--candidate" aria-hidden="true">
+                <Icon name="arrow" size={20} />
+              </span>
+            </button>
 
-  <button
-    type="button"
-    className="audience-card audience-card--company"
-    onClick={() => onEspace("recruteur")}
-    aria-label="Créer un compte Entreprise"
-  >
-    <img
-      className="audience-photo"
-      src="/images/espace-entreprise.png"
-      alt=""
-      loading="lazy"
-    />
-    <span className="audience-card-cta" aria-hidden="true">Créer un compte</span>
-  </button>
-</div>
+            <button
+              type="button"
+              className="audience-card audience-card--company"
+              onClick={() => onEspace("recruteur")}
+              aria-label="Espace recruteur"
+            >
+              <span className="audience-photo-wrap" aria-hidden="true">
+                <img
+                  className="audience-photo"
+                  src="/images/espace-recruteur-portrait.jpg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span className="audience-card-content">
+                <span className="audience-card-icon audience-card-icon--company" aria-hidden="true">
+                  <Icon name="briefcase" size={25} />
+                </span>
+                <span className="audience-card-title">Espace recruteur</span>
+              </span>
+              <span className="audience-card-arrow audience-card-arrow--company" aria-hidden="true">
+                <Icon name="arrow" size={20} />
+              </span>
+            </button>
+          </div>
 
         </div>
       </section>

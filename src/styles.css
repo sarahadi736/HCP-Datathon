@@ -736,62 +736,50 @@ button.stat-card { border: 1px solid var(--line); }
 .audience-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  gap: 18px;
   max-width: 1100px;
   margin: 0 auto;
-  border: 1px solid rgba(115, 184, 220, 0.55);
-  border-radius: 26px;
-  overflow: hidden;
-  background: #fff;
-  box-shadow: 0 14px 34px rgba(31, 91, 117, 0.16);
-  transition: box-shadow 0.3s ease;
 }
-
-.audience-grid:hover { box-shadow: 0 20px 42px rgba(31, 91, 117, 0.2); }
 
 .audience-card {
   appearance: none;
-  display: block;
+  display: flex;
   width: 100%;
-  height: clamp(280px, 31vw, 360px);
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
+  height: clamp(180px, 16vw, 210px);
+  min-height: 180px;
+  align-items: center;
+  padding: 18px 78px 18px 34%;
+  border: 1px solid rgba(131, 174, 202, .28);
+  border-radius: 22px;
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   cursor: pointer;
-  transition: filter 0.2s ease;
+  color: #173d51;
+  font: inherit;
+  text-align: left;
+  box-shadow: 0 12px 30px rgba(31, 73, 101, .12), inset 0 1px 0 rgba(255, 255, 255, .86);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
 }
+.audience-card--candidate { background: linear-gradient(112deg, #f8fcff 0%, #edf8ff 60%, #fff 100%); }
+.audience-card--company { background: linear-gradient(112deg, #fffdfa 0%, #fff8ed 60%, #fff 100%); }
+.audience-card:hover,
+.audience-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(91, 157, 194, .48);
+  box-shadow: 0 18px 36px rgba(31, 73, 101, .18), inset 0 1px 0 rgba(255, 255, 255, .92);
+}
+.audience-card--company:hover,
+.audience-card--company:focus-visible { border-color: rgba(221, 159, 87, .55); }
 
-.audience-card-cta {
+.audience-photo-wrap {
   position: absolute;
-  z-index: 1;
-  left: 50%;
-  bottom: 22px;
-  transform: translateX(-50%);
-  padding: 14px 24px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: 999px;
-  color: #fff;
-  background: linear-gradient(100deg, #168bd4, #174fba);
-  box-shadow: 0 8px 24px rgba(8, 36, 76, 0.35);
-  font-size: clamp(13px, 1.35vw, 15px);
-  font-weight: 750;
-  line-height: 1;
-  white-space: nowrap;
-  pointer-events: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.audience-card--company .audience-card-cta {
-  background: linear-gradient(100deg, #109a78, #087b68);
-  box-shadow: 0 8px 24px rgba(5, 65, 53, 0.35);
-}
-
-.audience-card:hover .audience-card-cta {
-  transform: translate(-50%, -2px);
-  box-shadow: 0 12px 28px rgba(8, 36, 76, 0.4);
+  z-index: 0;
+  inset: 0 auto 0 0;
+  width: 43%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 72%, transparent 100%);
 }
 
 .audience-photo {
@@ -799,26 +787,104 @@ button.stat-card { border: 1px solid var(--line); }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: 20% center;
   transition: transform 0.45s ease;
 }
-
-.audience-card--company .audience-photo { object-position: 55% center; }
+.audience-card--company .audience-photo { object-position: 17% center; }
+.audience-card::before,
 .audience-card::after {
-  content: "";
   position: absolute;
-  inset: 0;
+  z-index: 1;
+  content: "";
   pointer-events: none;
 }
-.audience-card--candidate::after {
-  background: linear-gradient(135deg, rgba(47, 150, 210, 0), rgba(15, 78, 140, .12));
+.audience-card::before {
+  right: -9%;
+  bottom: -31%;
+  left: 17%;
+  height: 64%;
+  border-radius: 50% 50% 0 0 / 35% 45% 0 0;
+  transform: rotate(-3deg);
 }
-.audience-card--company::after {
-  background: linear-gradient(135deg, rgba(56, 191, 157, 0), rgba(15, 112, 91, .12));
+.audience-card::after {
+  right: -15%;
+  bottom: -36%;
+  left: 31%;
+  height: 61%;
+  border-radius: 50% 50% 0 0 / 40% 55% 0 0;
+  transform: rotate(4deg);
+}
+.audience-card--candidate::before { background: rgba(60, 151, 218, .12); }
+.audience-card--candidate::after { background: rgba(31, 111, 190, .12); }
+.audience-card--company::before { background: rgba(235, 155, 74, .15); }
+.audience-card--company::after { background: rgba(213, 166, 68, .18); }
+
+.audience-card-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  max-width: 100%;
+}
+.audience-card-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .34);
+  border-radius: 15px;
+  color: #fff;
+  box-shadow: 0 8px 15px rgba(21, 75, 120, .25), inset 0 1px 0 rgba(255, 255, 255, .3);
+  transform: perspective(350px) rotateY(-7deg) rotateX(3deg);
+}
+.audience-card-icon--candidate { background: linear-gradient(145deg, #399be0, #1762b8); }
+.audience-card-icon--company {
+  color: #fff;
+  background: linear-gradient(145deg, #f3a342, #dc761e);
+  box-shadow: 0 8px 15px rgba(156, 91, 28, .23), inset 0 1px 0 rgba(255, 255, 255, .36);
+}
+.audience-card-icon svg { width: 27px; height: 27px; }
+.audience-card-title {
+  min-width: 0;
+  color: #173d51;
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 780;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.audience-card-arrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  right: 20px;
+  display: grid;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  box-shadow: 0 7px 15px rgba(25, 70, 111, .24);
+  transform: translateY(-50%);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.audience-card-arrow--candidate { background: linear-gradient(145deg, #388fda, #175bb2); }
+.audience-card-arrow--company {
+  background: linear-gradient(145deg, #f0a244, #d87920);
+  box-shadow: 0 7px 15px rgba(157, 94, 31, .23);
+}
+.audience-card:hover .audience-card-arrow,
+.audience-card:focus-visible .audience-card-arrow {
+  box-shadow: 0 10px 20px rgba(25, 70, 111, .32);
+  transform: translate(3px, -50%);
 }
 .audience-card:hover .audience-photo,
-.audience-card:focus-visible .audience-photo { transform: scale(1.035); }
-.audience-card:focus-visible { outline: 4px solid #1766b4; outline-offset: -6px; }
+.audience-card:focus-visible .audience-photo { transform: scale(1.045); }
+.audience-card:focus-visible { outline: 3px solid #1766b4; outline-offset: 3px; }
+.audience-card--company:focus-visible { outline-color: #d87920; }
 
 .moteurs-section {
   max-width: 1320px; width: 100%; margin: 0 auto; padding: 42px 28px 8px;
@@ -971,7 +1037,7 @@ button.stat-card { border: 1px solid var(--line); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .audience-card, .audience-photo, .audience-card-cta, .moteur-card, .verification-card, .rejoindre-carte, .moteur-photo {
+  .audience-card, .audience-photo, .moteur-card, .verification-card, .rejoindre-carte, .moteur-photo {
     transition: none;
   }
   .hero-aurora-orb, .hero-wave { animation: none; }
@@ -1006,8 +1072,26 @@ button.stat-card { border: 1px solid var(--line); }
   .audience-section-inner { padding-left: 18px; padding-right: 18px; }
   .audience-grid, .verification-grid { grid-template-columns: minmax(0, 1fr); }
   .moteurs-grid { grid-template-columns: minmax(0, 1fr); }
-  .audience-card { height: 250px; }
- }
+  .audience-card {
+    height: 200px;
+    min-height: 190px;
+    padding-right: 65px;
+    padding-left: 33%;
+  }
+  .audience-photo-wrap { width: 41%; }
+  .audience-card-icon { width: 46px; height: 46px; }
+  .audience-card-content { gap: 10px; }
+  .audience-card-title { font-size: 19px; }
+  .audience-card-arrow { right: 13px; width: 38px; height: 38px; }
+}
+@media (max-width: 480px) {
+  .audience-card { height: 190px; padding-right: 58px; padding-left: 30%; }
+  .audience-photo-wrap { width: 41%; }
+  .audience-card-icon { width: 42px; height: 42px; }
+  .audience-card-content { gap: 8px; }
+  .audience-card-title { font-size: 17px; }
+  .audience-card-arrow { right: 11px; width: 36px; height: 36px; }
+}
 @media (max-width: 900px) {
   .topbar-inner { flex-wrap: wrap; gap: 10px; padding-top: 10px; padding-bottom: 10px; }
   .mainnav {
