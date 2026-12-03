@@ -594,7 +594,7 @@ button.stat-card { border: 1px solid var(--line); }
   background: linear-gradient(
     180deg,
     transparent 0%,
-    #85cbfa 100%
+    #d9f0fb 100%
   );
 
   pointer-events: none;
@@ -754,6 +754,26 @@ button.stat-card { border: 1px solid var(--line); }
 .audience-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 20px 40px rgba(31, 91, 117, 0.20);
+}
+
+.audience-photo-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.audience-photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.audience-photo-frame--candidate::after {
+  background: linear-gradient(135deg, rgba(47, 150, 210, .08), rgba(15, 78, 140, .42));
+}
+
+.audience-photo-frame--company::after {
+  background: linear-gradient(135deg, rgba(56, 191, 157, .08), rgba(15, 112, 91, .42));
 }
 
 .audience-photo {

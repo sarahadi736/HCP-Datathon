@@ -139,12 +139,14 @@ export default function Accueil({
           
 <div className="audience-grid">
   <article className="audience-card audience-card--candidate">
-    <img
-      className="audience-photo"
-      src="/images/espace-candidat.png"
-      alt="Talents et compétences du Nord"
-      loading="lazy"
-    />
+    <div className="audience-photo-frame audience-photo-frame--candidate">
+      <img
+        className="audience-photo"
+        src="/images/espace-candidat.png"
+        alt="Talents et compétences du Nord"
+        loading="lazy"
+      />
+    </div>
 
     <div className="audience-content">
       <h3>Je cherche un emploi</h3>
@@ -157,12 +159,14 @@ export default function Accueil({
   </article>
 
   <article className="audience-card audience-card--company">
-    <img
-      className="audience-photo"
-      src="/images/espace-entreprise.png"
-      alt="Entreprises et investisseurs du Nord"
-      loading="lazy"
-    />
+    <div className="audience-photo-frame audience-photo-frame--company">
+      <img
+        className="audience-photo"
+        src="/images/espace-entreprise.png"
+        alt="Entreprises et investisseurs du Nord"
+        loading="lazy"
+      />
+    </div>
 
     <div className="audience-content">
       <h3>Je suis une entreprise</h3>
