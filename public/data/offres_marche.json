@@ -1,131 +1,56 @@
 {
  "meta": {
-  "collecte_le": "2026-12-02",
+  "collecte_le": "2026-12-03",
   "sources": [
    {
-    "libelle": "Emploi.ma",
-    "nb": 93
-   },
-   {
     "libelle": "ReKrute",
-    "nb": 26
+    "nb": 9
    }
   ],
-  "nb_offres": 119,
+  "nb_offres": 9,
+  "nb_archivees": 110,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
-  "limites": "Photographie à la date de collecte : une annonce peut être clôturée depuis. ATNM ne vérifie pas ces offres.",
+  "limites": "Les annonces datées de plus de 30 jours sont supprimées. Les annonces sans date ou non vérifiées sont archivées et exclues du total actif.",
   "statuts_sources": {
    "ReKrute": "OK",
    "Emploi.ma": "collecte automatique bloquée (HTTP 403)"
   },
-  "nouvelles": 3
+  "nouvelles": 0
  },
  "agregats": {
   "par_source": [
    {
-    "libelle": "Emploi.ma",
-    "nb": 93
-   },
-   {
     "libelle": "ReKrute",
-    "nb": 26
+    "nb": 9
    }
   ],
   "par_ville": [
    {
     "libelle": "Tanger",
-    "nb": 23
-   },
-   {
-    "libelle": "Meknès",
-    "nb": 18
-   },
-   {
-    "libelle": "Mohammedia",
-    "nb": 15
-   },
-   {
-    "libelle": "Travail à distance",
-    "nb": 15
-   },
-   {
-    "libelle": "Travail en remote",
-    "nb": 13
-   },
-   {
-    "libelle": "Casablanca",
-    "nb": 6
+    "nb": 4
    },
    {
     "libelle": "Tétouan",
-    "nb": 5
-   },
-   {
-    "libelle": "Larache",
-    "nb": 4
-   },
-   {
-    "libelle": "Tetouan",
-    "nb": 4
-   },
-   {
-    "libelle": "Rabat",
     "nb": 3
-   },
-   {
-    "libelle": "Tout le Maroc",
-    "nb": 3
-   },
-   {
-    "libelle": "Al Hoceima",
-    "nb": 2
    },
    {
     "libelle": "TANGER",
-    "nb": 2
-   },
-   {
-    "libelle": "Dakar, Sénégal",
     "nb": 1
    },
    {
-    "libelle": "Essaouira-Marrakech-El Jadida-Agadir",
-    "nb": 1
-   },
-   {
-    "libelle": "Kinshasa, RDC",
-    "nb": 1
-   },
-   {
-    "libelle": "Nador",
-    "nb": 1
-   },
-   {
-    "libelle": "Sala Al Jadida - Parc Technopolis Rabat",
-    "nb": 1
-   },
-   {
-    "libelle": "Télétravail",
+    "libelle": "Tetouan",
     "nb": 1
    }
   ],
   "par_province": [
    {
     "libelle": "Tanger-Assilah",
-    "nb": 25
+    "nb": 5
    },
    {
     "libelle": "Tétouan",
-    "nb": 9
-   },
-   {
-    "libelle": "Larache",
     "nb": 4
-   },
-   {
-    "libelle": "Al Hoceïma",
-    "nb": 2
    }
   ]
  },
@@ -141,8 +66,10 @@
    "url": "https://www.rekrute.com/offre-emploi-conseiller-clientele-hf---tanger-recrutement-attijariwafa-bank-tanger-189124.html",
    "date_publication": "30/11/2026",
    "premiere_vue": "2026-12-01",
-   "derniere_vue": "2026-12-02",
-   "origine": "collecte"
+   "derniere_vue": "2026-12-03",
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": true
   },
   {
    "id": "RK_189123",
@@ -155,8 +82,10 @@
    "url": "https://www.rekrute.com/offre-emploi-conseiller-clientele-hf---tetouan-oued-laou-recrutement-attijariwafa-bank-tetouan-189123.html",
    "date_publication": "30/11/2026",
    "premiere_vue": "2026-12-01",
-   "derniere_vue": "2026-12-02",
-   "origine": "collecte"
+   "derniere_vue": "2026-12-03",
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": true
   },
   {
    "id": "RK_189122",
@@ -169,8 +98,10 @@
    "url": "https://www.rekrute.com/offre-emploi-conseiller-clientele-hf---tetouan-al-houceima-recrutement-attijariwafa-bank-tetouan-189122.html",
    "date_publication": "30/11/2026",
    "premiere_vue": "2026-12-01",
-   "derniere_vue": "2026-12-02",
-   "origine": "collecte"
+   "derniere_vue": "2026-12-03",
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": true
   },
   {
    "id": "RK_189121",
@@ -183,8 +114,10 @@
    "url": "https://www.rekrute.com/offre-emploi-gestionnaire-clientele-hf---tetouan-al-houceima-recrutement-attijariwafa-bank-tetouan-189121.html",
    "date_publication": "30/11/2026",
    "premiere_vue": "2026-12-01",
-   "derniere_vue": "2026-12-02",
-   "origine": "collecte"
+   "derniere_vue": "2026-12-03",
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": true
   },
   {
    "id": "RK_189120",
@@ -197,8 +130,10 @@
    "url": "https://www.rekrute.com/offre-emploi-gestionnaire-clientele-hf---tanger-recrutement-attijariwafa-bank-tanger-189120.html",
    "date_publication": "30/11/2026",
    "premiere_vue": "2026-12-01",
-   "derniere_vue": "2026-12-02",
-   "origine": "collecte"
+   "derniere_vue": "2026-12-03",
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": true
   },
   {
    "id": "OFFER_0002",
@@ -210,10 +145,62 @@
    "source": "ReKrute",
    "url": "https://www.rekrute.com/fr/offre-emploi-chargee-dadministration-du-personnel-rh-recrutement-groupe-vilavi-tanger-187415.html",
    "origine": "import",
-   "derniere_vue": "2026-12-02",
+   "derniere_vue": "2026-12-03",
    "premiere_vue": "2026-12-01",
-   "date_publication": "30/11/2026"
+   "date_publication": "30/11/2026",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": true
   },
+  {
+   "id": "RK_189169",
+   "titre": "Chargé(e)s d’Affaires Entreprises",
+   "entreprise": "Cih Bank",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-chargees-daffaires-entreprises-recrutement-cih-bank-tanger-189169.html",
+   "date_publication": "01/12/2026",
+   "premiere_vue": "2026-12-02",
+   "derniere_vue": "2026-12-03",
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": true
+  },
+  {
+   "id": "RK_189161",
+   "titre": "Approvisionneur confirmé",
+   "entreprise": "Alten Maroc",
+   "ville": "Tetouan",
+   "province": "Tétouan",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-approvisionneur-confirme-recrutement-alten-maroc-tetouan-189161.html",
+   "date_publication": "01/12/2026",
+   "premiere_vue": "2026-12-02",
+   "derniere_vue": "2026-12-03",
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": true
+  },
+  {
+   "id": "RK_188725",
+   "titre": "Responsable service formation en Assurance (H/F) Tanger",
+   "entreprise": "Groupe Vilavi",
+   "ville": "TANGER",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-responsable-service-formation-en-assurance-hf-tanger-recrutement-groupe-vilavi-tanger-188725.html",
+   "date_publication": "01/12/2026",
+   "premiere_vue": "2026-12-02",
+   "derniere_vue": "2026-12-03",
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": true
+  }
+ ],
+ "offres_archivees": [
   {
    "id": "RK_189063",
    "titre": "Pharmacien(ne) responsable",
@@ -226,7 +213,10 @@
    "date_publication": "27/11/2026",
    "premiere_vue": "2026-11-29",
    "derniere_vue": "2026-12-02",
-   "origine": "collecte"
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_189060",
@@ -240,7 +230,10 @@
    "date_publication": "27/11/2026",
    "premiere_vue": "2026-11-29",
    "derniere_vue": "2026-12-02",
-   "origine": "collecte"
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_189058",
@@ -254,7 +247,10 @@
    "date_publication": "27/11/2026",
    "premiere_vue": "2026-11-29",
    "derniere_vue": "2026-12-02",
-   "origine": "collecte"
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_189049",
@@ -268,7 +264,10 @@
    "date_publication": "27/11/2026",
    "premiere_vue": "2026-11-29",
    "derniere_vue": "2026-12-02",
-   "origine": "collecte"
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_188949",
@@ -282,7 +281,10 @@
    "date_publication": "26/11/2026",
    "premiere_vue": "2026-11-29",
    "derniere_vue": "2026-11-30",
-   "origine": "collecte"
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_188937",
@@ -296,7 +298,10 @@
    "date_publication": "26/11/2026",
    "premiere_vue": "2026-11-29",
    "derniere_vue": "2026-11-30",
-   "origine": "collecte"
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_188919",
@@ -310,7 +315,10 @@
    "date_publication": "25/11/2026",
    "premiere_vue": "2026-11-29",
    "derniere_vue": "2026-11-30",
-   "origine": "collecte"
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_188616",
@@ -324,7 +332,10 @@
    "date_publication": "19/11/2026",
    "premiere_vue": "2026-11-20",
    "derniere_vue": "2026-11-20",
-   "origine": "collecte"
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_186752",
@@ -338,7 +349,10 @@
    "date_publication": "18/11/2026",
    "premiere_vue": "2026-11-20",
    "derniere_vue": "2026-11-20",
-   "origine": "collecte"
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "OFFER_0006",
@@ -352,7 +366,10 @@
    "origine": "import",
    "derniere_vue": "2026-11-20",
    "premiere_vue": "2026-11-20",
-   "date_publication": "17/11/2026"
+   "date_publication": "17/11/2026",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "OFFER_0005",
@@ -366,269 +383,10 @@
    "origine": "import",
    "derniere_vue": "2026-11-20",
    "premiere_vue": "2026-11-20",
-   "date_publication": "17/11/2026"
-  },
-  {
-   "id": "RK_189169",
-   "titre": "Chargé(e)s d’Affaires Entreprises",
-   "entreprise": "Cih Bank",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-chargees-daffaires-entreprises-recrutement-cih-bank-tanger-189169.html",
-   "date_publication": "01/12/2026",
-   "premiere_vue": "2026-12-02",
-   "derniere_vue": "2026-12-02",
-   "origine": "collecte"
-  },
-  {
-   "id": "RK_189161",
-   "titre": "Approvisionneur confirmé",
-   "entreprise": "Alten Maroc",
-   "ville": "Tetouan",
-   "province": "Tétouan",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-approvisionneur-confirme-recrutement-alten-maroc-tetouan-189161.html",
-   "date_publication": "01/12/2026",
-   "premiere_vue": "2026-12-02",
-   "derniere_vue": "2026-12-02",
-   "origine": "collecte"
-  },
-  {
-   "id": "RK_188725",
-   "titre": "Responsable service formation en Assurance (H/F) Tanger",
-   "entreprise": "Groupe Vilavi",
-   "ville": "TANGER",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-responsable-service-formation-en-assurance-hf-tanger-recrutement-groupe-vilavi-tanger-188725.html",
-   "date_publication": "01/12/2026",
-   "premiere_vue": "2026-12-02",
-   "derniere_vue": "2026-12-02",
-   "origine": "collecte"
-  },
-  {
-   "id": "OFFER_0101",
-   "titre": "Technicien Régleur en Extrusion Plastique",
-   "entreprise": "",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "Emploi.ma",
-   "url": "https://www.emploi.ma/offre-emploi-maroc/technicien-regleur-extrusion-tanger-9621745",
-   "origine": "import"
-  },
-  {
-   "id": "OFFER_0100",
-   "titre": "Technicien Fabrication Mécanique",
-   "entreprise": "",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "Emploi.ma",
-   "url": "https://www.emploi.ma/offre-emploi-maroc/technicien-fabrication-mecanique-tanger-9621374",
-   "origine": "import"
-  },
-  {
-   "id": "OFFER_0099",
-   "titre": "Maintenance Technician",
-   "entreprise": "",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "Emploi.ma",
-   "url": "https://www.emploi.ma/offre-emploi-maroc/maintenance-technician-tanger-9657788",
-   "origine": "import"
-  },
-  {
-   "id": "OFFER_0097",
-   "titre": "Technicien Fabrication Mécanique ou Mécanique Auto",
-   "entreprise": "",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "Emploi.ma",
-   "url": "https://www.emploi.ma/offre-emploi-maroc/technicien-fabrication-mecanique-mecanique-auto-tanger-9685074",
-   "origine": "import"
-  },
-  {
-   "id": "OFFER_0091",
-   "titre": "Contrôleur de Gestion",
-   "entreprise": "",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "Emploi.ma",
-   "url": "https://www.emploi.ma/offre-emploi-maroc/controleur-gestion-tanger-8395599",
-   "origine": "import"
-  },
-  {
-   "id": "OFFER_0090",
-   "titre": "HR Generalist / Administration RH",
-   "entreprise": "",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "Emploi.ma",
-   "url": "https://www.emploi.ma/offre-emploi-maroc/personnel-administratif-tanger-9637430",
-   "origine": "import"
-  },
-  {
-   "id": "OFFER_0088",
-   "titre": "Technicien de Maintenance",
-   "entreprise": "",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "Emploi.ma",
-   "url": "https://www.emploi.ma/offre-emploi-maroc/technicien-maintenance-tanger-8603130",
-   "origine": "import"
-  },
-  {
-   "id": "OFFER_0080",
-   "titre": "Technicien Maintenance Électrique",
-   "entreprise": "",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "Emploi.ma",
-   "url": "https://www.emploi.ma/offre-emploi-maroc/technicien-maintenance-electrique-tanger-9621386",
-   "origine": "import"
-  },
-  {
-   "id": "OFFER_0076",
-   "titre": "Superviseur Contrôle Sécurité",
-   "entreprise": "",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "Emploi.ma",
-   "url": "https://www.emploi.ma/offre-emploi-maroc/superviseur-controle-securite-tanger-9662214",
-   "origine": "import"
-  },
-  {
-   "id": "OFFER_0074",
-   "titre": "Superviseur RH",
-   "entreprise": "",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "Emploi.ma",
-   "url": "https://www.emploi.ma/offre-emploi-maroc/superviseur-rh-tanger-9596289",
-   "origine": "import"
-  },
-  {
-   "id": "OFFER_0056",
-   "titre": "Technicien de Chantier",
-   "entreprise": "",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "Emploi.ma",
-   "url": "https://www.emploi.ma/offre-emploi-maroc/technicien-chantier-tanger-9574258",
-   "origine": "import"
-  },
-  {
-   "id": "OFFER_0051",
-   "titre": "Chargé(e) de Clientèle",
-   "entreprise": "",
-   "ville": "Tétouan",
-   "province": "Tétouan",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "Emploi.ma",
-   "url": "https://www.emploi.ma/offre-emploi-maroc/chargee-clientele-tetouan-9607588",
-   "origine": "import"
-  },
-  {
-   "id": "OFFER_0047",
-   "titre": "Chauffeur Manitou",
-   "entreprise": "",
-   "ville": "Larache",
-   "province": "Larache",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "Emploi.ma",
-   "url": "https://www.emploi.ma/offre-emploi-maroc/chauffeur-manitou-laarache-9618059",
-   "origine": "import"
-  },
-  {
-   "id": "OFFER_0042",
-   "titre": "Community Manager",
-   "entreprise": "",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "Emploi.ma",
-   "url": "https://www.emploi.ma/offre-emploi-maroc/community-manager-tanger-9649508",
-   "origine": "import"
-  },
-  {
-   "id": "OFFER_0009",
-   "titre": "Responsable Admissions & Réception (H/F)",
-   "entreprise": "AKDITAL",
-   "ville": "Larache",
-   "province": "Larache",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/fr/offre-emploi-responsable-admissions-reception-hf-recrutement-akdital-larache-188492.html",
-   "origine": "import"
-  },
-  {
-   "id": "OFFER_0008",
-   "titre": "Superviseur RH",
-   "entreprise": "Groupe Label'Vie - Carrefour",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/fr/offre-emploi-superviseur-rh---tanger-recrutement-groupe-labelvie---carrefour-tanger-188483.html",
-   "origine": "import"
-  },
-  {
-   "id": "OFFER_0007",
-   "titre": "Administrateur Azure DevOps / AKS",
-   "entreprise": "Akkodis Maroc",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/fr/offre-emploi-administrateur-azure-devops-aks-recrutement-akkodis-maroc-tanger-188451.html",
-   "origine": "import"
-  },
-  {
-   "id": "OFFER_0004",
-   "titre": "Conseiller Commercial VUL Mercedes-Benz (H/F)",
-   "entreprise": "Auto Nejma Maroc S.A.",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/fr/offre-emploi-conseiller-commercial-vul-mercedes-benz-hf-recrutement-auto-nejma-maroc-s.a.-tanger-188357.html",
-   "origine": "import"
-  },
-  {
-   "id": "OFFER_0003",
-   "titre": "Chef de Service Facturation/PEC Oncologie",
-   "entreprise": "AKDITAL",
-   "ville": "Larache",
-   "province": "Larache",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/fr/offre-emploi-chef-de-service-facturationpec-oncologie-recrutement-akdital-larache-188494.html",
-   "origine": "import"
-  },
-  {
-   "id": "OFFER_0001",
-   "titre": "Gestionnaire des habilitations",
-   "entreprise": "Akkodis Maroc",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/fr/offre-emploi-gestionnaire-des-habilitiations-recrutement-akkodis-maroc-tanger-188453.html",
-   "origine": "import"
+   "date_publication": "17/11/2026",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "OFFER_0102",
@@ -639,7 +397,52 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
+  },
+  {
+   "id": "OFFER_0101",
+   "titre": "Technicien Régleur en Extrusion Plastique",
+   "entreprise": "",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "Emploi.ma",
+   "url": "https://www.emploi.ma/offre-emploi-maroc/technicien-regleur-extrusion-tanger-9621745",
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
+  },
+  {
+   "id": "OFFER_0100",
+   "titre": "Technicien Fabrication Mécanique",
+   "entreprise": "",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "Emploi.ma",
+   "url": "https://www.emploi.ma/offre-emploi-maroc/technicien-fabrication-mecanique-tanger-9621374",
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
+  },
+  {
+   "id": "OFFER_0099",
+   "titre": "Maintenance Technician",
+   "entreprise": "",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "Emploi.ma",
+   "url": "https://www.emploi.ma/offre-emploi-maroc/maintenance-technician-tanger-9657788",
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0098",
@@ -650,7 +453,24 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/graphiste-designer-concepteur-visuel-hf-mohammedia-9613994",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
+  },
+  {
+   "id": "OFFER_0097",
+   "titre": "Technicien Fabrication Mécanique ou Mécanique Auto",
+   "entreprise": "",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "Emploi.ma",
+   "url": "https://www.emploi.ma/offre-emploi-maroc/technicien-fabrication-mecanique-mecanique-auto-tanger-9685074",
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0096",
@@ -661,7 +481,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/technicien-extrusion-tube-plasturgie-meknes-9633859",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0095",
@@ -672,7 +495,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/commercial-senior-solutions-numeriques-rabat-9659820",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0094",
@@ -683,7 +509,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/business-development-manager-casablanca-9679467",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0093",
@@ -694,7 +523,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/react-developer-mf-8251954",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0092",
@@ -705,7 +537,38 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/commercial-terrain-tout-maroc-9654429",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
+  },
+  {
+   "id": "OFFER_0091",
+   "titre": "Contrôleur de Gestion",
+   "entreprise": "",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "Emploi.ma",
+   "url": "https://www.emploi.ma/offre-emploi-maroc/controleur-gestion-tanger-8395599",
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
+  },
+  {
+   "id": "OFFER_0090",
+   "titre": "HR Generalist / Administration RH",
+   "entreprise": "",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "Emploi.ma",
+   "url": "https://www.emploi.ma/offre-emploi-maroc/personnel-administratif-tanger-9637430",
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0089",
@@ -716,7 +579,24 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/operateurtrice-machines-meknes-9676580",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
+  },
+  {
+   "id": "OFFER_0088",
+   "titre": "Technicien de Maintenance",
+   "entreprise": "",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "Emploi.ma",
+   "url": "https://www.emploi.ma/offre-emploi-maroc/technicien-maintenance-tanger-8603130",
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0087",
@@ -727,7 +607,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/consultant-sap-abap-hf-8338269",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0086",
@@ -738,7 +621,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/cloud-system-administrator-mf-8251967",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0085",
@@ -749,7 +635,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/responsable-methodes-hf-mohammedia-9685478",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0084",
@@ -760,7 +649,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/junior-growth-customer-success-frnl-teletravail-9667532",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0083",
@@ -771,7 +663,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/gestionnaire-paie-mohammedia-9668068",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0082",
@@ -782,7 +677,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/responsable-hse-meknes-9676563",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0081",
@@ -793,7 +691,24 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/responsable-administration-personnel-hf-mohammedia-9670227",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
+  },
+  {
+   "id": "OFFER_0080",
+   "titre": "Technicien Maintenance Électrique",
+   "entreprise": "",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "Emploi.ma",
+   "url": "https://www.emploi.ma/offre-emploi-maroc/technicien-maintenance-electrique-tanger-9621386",
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0079",
@@ -804,7 +719,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/quality-technician-sala-al-jadida-parc-technopolis-rabat-9490213",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0078",
@@ -815,7 +733,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/assistante-achat-charge-achat-meknes-9647915",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0077",
@@ -826,7 +747,24 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/inventoriste-hf-mohammedia-9669525",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
+  },
+  {
+   "id": "OFFER_0076",
+   "titre": "Superviseur Contrôle Sécurité",
+   "entreprise": "",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "Emploi.ma",
+   "url": "https://www.emploi.ma/offre-emploi-maroc/superviseur-controle-securite-tanger-9662214",
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0075",
@@ -837,7 +775,24 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/representant-commercial-terrain-import-export-materiel-peche-casablanca-9633712",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
+  },
+  {
+   "id": "OFFER_0074",
+   "titre": "Superviseur RH",
+   "entreprise": "",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "Emploi.ma",
+   "url": "https://www.emploi.ma/offre-emploi-maroc/superviseur-rh-tanger-9596289",
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0073",
@@ -848,7 +803,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/ios-developer-mf-8251943",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0072",
@@ -859,7 +817,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/comptable-immobilisation-mohammedia-9669344",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0071",
@@ -870,7 +831,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/ingenieur-support-exploitation-it-rabat-9659838",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0070",
@@ -881,7 +845,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/cloud-architect-mf-8251963",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0069",
@@ -892,7 +859,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/sales-representative-kinshasa-rdc-9667479",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0068",
@@ -903,7 +873,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/cyber-security-engineer-mf-8251969",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0067",
@@ -914,7 +887,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/technicien-tpm-mohammedia-9620250",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0066",
@@ -925,7 +901,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/network-architect-mf-8251973",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0065",
@@ -936,7 +915,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/responsable-moyens-generaux-hf-mohammedia-9640190",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0064",
@@ -947,7 +929,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/php-developer-mf-8251951",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0063",
@@ -958,7 +943,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/dba-imsdb2-zoshf-8251974",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0062",
@@ -969,7 +957,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/objective-c-developer-mf-8251950",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0061",
@@ -980,7 +971,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/responsable-injection-plastique-meknes-9676491",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0060",
@@ -991,7 +985,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/ingenieur-systeme-zos-middleware-hf-8251976",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0059",
@@ -1002,7 +999,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/responsable-maintenance-tpm-mohammedia-9671783",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0058",
@@ -1013,7 +1013,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/charge-administration-ventes-adv-secteur-btp-mohammedia-9618648",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0057",
@@ -1024,7 +1027,24 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/technicien-charge-archivage-marches-nador-9623738",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
+  },
+  {
+   "id": "OFFER_0056",
+   "titre": "Technicien de Chantier",
+   "entreprise": "",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "Emploi.ma",
+   "url": "https://www.emploi.ma/offre-emploi-maroc/technicien-chantier-tanger-9574258",
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0055",
@@ -1035,7 +1055,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/charge-approvisionnement-hf-mohammedia-9670255",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0054",
@@ -1046,7 +1069,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/kotlin-developer-mf-8251947",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0053",
@@ -1057,7 +1083,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/architecte-solutions-securite-hf-rabat-9659821",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0052",
@@ -1068,7 +1097,24 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/chef-zone-four-mohammedia-9652193",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
+  },
+  {
+   "id": "OFFER_0051",
+   "titre": "Chargé(e) de Clientèle",
+   "entreprise": "",
+   "ville": "Tétouan",
+   "province": "Tétouan",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "Emploi.ma",
+   "url": "https://www.emploi.ma/offre-emploi-maroc/chargee-clientele-tetouan-9607588",
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0050",
@@ -1079,7 +1125,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/ingenieur-projeteur-mecanique-casablanca-9661239",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0049",
@@ -1090,7 +1139,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/java-jee-developer-mf-8251945",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0048",
@@ -1101,7 +1153,24 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/aws-solutions-architect-mf-8251961",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
+  },
+  {
+   "id": "OFFER_0047",
+   "titre": "Chauffeur Manitou",
+   "entreprise": "",
+   "ville": "Larache",
+   "province": "Larache",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "Emploi.ma",
+   "url": "https://www.emploi.ma/offre-emploi-maroc/chauffeur-manitou-laarache-9618059",
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0046",
@@ -1112,7 +1181,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/java-developer-mf-8251944",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0045",
@@ -1123,7 +1195,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/superviseur-centre-hf-essaouira-marrakech-el-jadida-agadir-9634462",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0044",
@@ -1134,7 +1209,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/assistant-marketing-designer-meknes-9676531",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0043",
@@ -1145,7 +1223,24 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/dotnet-developer-mf-8251942",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
+  },
+  {
+   "id": "OFFER_0042",
+   "titre": "Community Manager",
+   "entreprise": "",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "Emploi.ma",
+   "url": "https://www.emploi.ma/offre-emploi-maroc/community-manager-tanger-9649508",
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0041",
@@ -1156,7 +1251,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/responsable-injection-plastique-meknes-9633842",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0040",
@@ -1167,7 +1265,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/python-developer-mf-8251952",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0039",
@@ -1178,7 +1279,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/assistante-direction-casablanca-9604271",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0038",
@@ -1189,7 +1293,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/soudeur-polyvalent-industrie-meknes-9647938",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0037",
@@ -1200,7 +1307,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/technical-superintendent-fleet-dakar-senegal-9631298",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0036",
@@ -1211,7 +1321,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/superviseur-reseau-tout-maroc-9490879",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0035",
@@ -1222,7 +1335,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/superviseur-production-meknes-9665193",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0034",
@@ -1233,7 +1349,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/genesys-architect-mf-8251972",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0033",
@@ -1244,7 +1363,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/technicien-maintenance-industrielle-meknes-9676593",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0032",
@@ -1255,7 +1377,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/controleur-qualite-hf-meknes-9676506",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0031",
@@ -1266,7 +1391,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/cloud-system-integrator-mf-8251968",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0030",
@@ -1277,7 +1405,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/test-automation-engineer-mf-8251958",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0029",
@@ -1288,7 +1419,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/assistante-achat-charge-achat-meknes-9676553",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0028",
@@ -1299,7 +1433,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/juriste-confirme-hf-mohammedia-9651326",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0027",
@@ -1310,7 +1447,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/technicien-methodes-maintenance-meknes-9683003",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0026",
@@ -1321,7 +1461,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/datastage-architect-mf-8251971",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0025",
@@ -1332,7 +1475,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/cloud-microservices-architect-mf-8251966",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0024",
@@ -1343,7 +1489,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/technicien-extrusion-tube-plasturgie-meknes-9665179",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0023",
@@ -1354,7 +1503,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/superviseur-production-meknes-9633865",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0022",
@@ -1365,7 +1517,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/devops-engineer-mf-8251941",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0021",
@@ -1376,7 +1531,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/ruby-on-rails-developer-mf-8251955",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0020",
@@ -1387,7 +1545,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/laravel-developer-mf-8251948",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0019",
@@ -1398,7 +1559,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/consultant-sap-mmsdewmppqmcar-hf-8338273",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0018",
@@ -1409,7 +1573,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/technicien-regleur-injection-meknes-9647931",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0017",
@@ -1420,7 +1587,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/angular-developer-mf-8251940",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0016",
@@ -1431,7 +1601,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/chargee-marketing-digital-hf-b2b-mohammedia-9613989",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0015",
@@ -1442,7 +1615,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/swift-developer-mf-8251956",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0014",
@@ -1453,7 +1629,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/chef-equipe-extrudeur-meknes-9670591",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0013",
@@ -1464,7 +1643,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/ingenieur-charge-affaires-junior-casablanca-9662743",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0012",
@@ -1475,7 +1657,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/chef-equipe-injection-plastique-meknes-9676539",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0011",
@@ -1486,7 +1671,10 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/directeur-juridique-hf-mohammedia-9658112",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   },
   {
    "id": "OFFER_0010",
@@ -1497,7 +1685,94 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "Emploi.ma",
    "url": "https://www.emploi.ma/offre-emploi-maroc/technicien-maintenance-tout-maroc-9632270",
-   "origine": "import"
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
+  },
+  {
+   "id": "OFFER_0009",
+   "titre": "Responsable Admissions & Réception (H/F)",
+   "entreprise": "AKDITAL",
+   "ville": "Larache",
+   "province": "Larache",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/fr/offre-emploi-responsable-admissions-reception-hf-recrutement-akdital-larache-188492.html",
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
+  },
+  {
+   "id": "OFFER_0008",
+   "titre": "Superviseur RH",
+   "entreprise": "Groupe Label'Vie - Carrefour",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/fr/offre-emploi-superviseur-rh---tanger-recrutement-groupe-labelvie---carrefour-tanger-188483.html",
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
+  },
+  {
+   "id": "OFFER_0007",
+   "titre": "Administrateur Azure DevOps / AKS",
+   "entreprise": "Akkodis Maroc",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/fr/offre-emploi-administrateur-azure-devops-aks-recrutement-akkodis-maroc-tanger-188451.html",
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
+  },
+  {
+   "id": "OFFER_0004",
+   "titre": "Conseiller Commercial VUL Mercedes-Benz (H/F)",
+   "entreprise": "Auto Nejma Maroc S.A.",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/fr/offre-emploi-conseiller-commercial-vul-mercedes-benz-hf-recrutement-auto-nejma-maroc-s.a.-tanger-188357.html",
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
+  },
+  {
+   "id": "OFFER_0003",
+   "titre": "Chef de Service Facturation/PEC Oncologie",
+   "entreprise": "AKDITAL",
+   "ville": "Larache",
+   "province": "Larache",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/fr/offre-emploi-chef-de-service-facturationpec-oncologie-recrutement-akdital-larache-188494.html",
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
+  },
+  {
+   "id": "OFFER_0001",
+   "titre": "Gestionnaire des habilitations",
+   "entreprise": "Akkodis Maroc",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/fr/offre-emploi-gestionnaire-des-habilitiations-recrutement-akkodis-maroc-tanger-188453.html",
+   "origine": "import",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "date_absente"
   }
  ]
 }
