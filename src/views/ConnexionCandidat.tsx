@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { api, ErreurApi, type DefiMfa, type Role } from "../api";
 import { useSession } from "../session";
-import { Icon } from "../components/Icons";
 import { SelecteurGeographique } from "../components/SelecteurGeographique";
 import { Localiser } from "../i18n";
 import EtapeMfa from "../components/EtapeMfa";
@@ -93,30 +92,13 @@ export default function ConnexionCandidat({
     <div className="view">
       <div className="connexion">
         <div className="connexion-visuel">
-          <span className="hero-kicker">Espace candidat</span>
-          <h2>
-            Votre expérience
-            <br />
-            mérite d'être vue.
-          </h2>
-          <p>
-            Un profil simple, sans diplôme obligatoire, et des entreprises vérifiées de
-            Tanger-Tétouan-Al Hoceïma.
-          </p>
-          <ul>
-            <li>
-              <Icon name="check" size={16} />
-              Aucun diplôme exigé : l'expérience compte.
-            </li>
-            <li>
-              <Icon name="check" size={16} />
-              Profil invisible par défaut, partage révocable.
-            </li>
-            <li>
-              <Icon name="check" size={16} />
-              Vous ne partagez vos coordonnées qu'avec votre accord.
-            </li>
-          </ul>
+          <img
+            className="connexion-visuel-image"
+            src="/images/candidat-travail.webp"
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+          />
         </div>
 
         <div className="connexion-carte">

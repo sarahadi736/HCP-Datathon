@@ -1718,18 +1718,13 @@ html[dir="rtl"] .empty { text-align: right; }
 .connexion { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; align-items: stretch; }
 .connexion-visuel {
   position: relative; border-radius: 22px 0 0 22px; overflow: hidden;
-  background-image:
-    linear-gradient(160deg, rgba(6, 20, 40, 0.78), rgba(8, 40, 70, 0.42)),
-    url("/images/hero-travailleur.jpg");
-  background-size: cover; background-position: center 30%;
-  color: #fff; padding: 34px; min-height: 560px;
-  display: flex; flex-direction: column; justify-content: flex-end; gap: 10px;
+  background-color: #b9e3fa;
+  min-height: 560px;
 }
-.connexion-visuel h2 { font-size: 28px; font-weight: 800; margin: 0; letter-spacing: -0.025em; line-height: 1.15; }
-.connexion-visuel p { margin: 0; color: #cfe0f0; font-size: 13.5px; max-width: 380px; }
-.connexion-visuel ul { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
-.connexion-visuel li { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: #e3eef8; }
-.connexion-visuel li svg { flex: none; color: #7ee0cf; margin-top: 2px; }
+.connexion-visuel-image {
+  position: absolute; z-index: 0; inset: 0;
+  width: 100%; height: 100%; object-fit: cover; object-position: 82% center;
+}
 .connexion-carte {
   background: #fff; border: 1px solid var(--line); border-radius: 0 22px 22px 0;
   box-shadow: var(--shadow); padding: 32px; display: flex; flex-direction: column; gap: 14px;
@@ -1740,9 +1735,8 @@ html[dir="rtl"] .empty { text-align: right; }
 .connexion-carte .card-sub { font-size: 13px; }
 @media (max-width: 980px) {
   .connexion { grid-template-columns: minmax(0, 1fr); }
-  .connexion-visuel { border-radius: 22px 22px 0 0; min-height: 240px; padding: 24px; }
-  .connexion-visuel h2 { font-size: 22px; }
-  .connexion-visuel ul { display: none; }
+  .connexion-visuel { border-radius: 22px 22px 0 0; min-height: 360px; }
+  .connexion-visuel-image { object-position: center 35%; }
   .connexion-carte { border-radius: 0 0 22px 22px; padding: 22px; }
 }
 
