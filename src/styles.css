@@ -633,7 +633,7 @@ button.stat-card { border: 1px solid var(--line); }
 }
 .hero-photo-blend {
   position: absolute; inset: 0; display: none; opacity: .32; mix-blend-mode: soft-light;
-  background: url("/images/tanger-hero.jpg") center 48% / cover no-repeat;
+  background: url("/images/tanger-hero.png") center 48% / cover no-repeat;
 }
 .hero-aurora-orb {
   position: absolute; z-index: 1; display: block; width: clamp(150px, 22vw, 320px);
