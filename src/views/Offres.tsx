@@ -13,6 +13,7 @@ import { useSession } from "../session";
 import { Badge, Card, Empty } from "../components/ui";
 import { SelecteurGeographique } from "../components/SelecteurGeographique";
 import { localeCourante, Localiser, traduire } from "../i18n";
+import { normaliserNomGeographique, resoudreLocalisation } from "../../shared/geographie";
 
 const TYPES_CONTRAT = ["CDI", "CDD", "Stage", "Alternance", "Freelance"];
 const MAX_AFFICHEES = 200;
@@ -97,11 +98,26 @@ function Marche({ data, offresMarche }: { data: Dataset; offresMarche: OffresMar
   const urlSelection = selection ? urlExterneSecurisee(selection.url) : null;
 
   const villes = useMemo(() => {
-    const compte = new Map<string, number>();
-    for (const offre of offres) compte.set(offre.ville, (compte.get(offre.ville) ?? 0) + 1);
-    return [...compte.entries()]
-      .filter(([ville]) => ville)
-      .map(([libelle, nb]) => ({ libelle, nb }))
+    const compte = new Map<string, { cle: string; libelle: string; nb: number }>();
+    for (const offre of offres) {
+      const villeBrute = offre.ville.trim();
+      if (!villeBrute) continue;
+
+      const villeCanonique = resoudreLocalisation(offre.province, villeBrute)?.ville;
+      const libelle = villeCanonique ?? villeBrute;
+      const cle = normaliserNomGeographique(libelle);
+      if (!cle) continue;
+
+      const groupe = compte.get(cle);
+      if (groupe) {
+        groupe.nb += 1;
+        if (villeCanonique) groupe.libelle = villeCanonique;
+      } else {
+        compte.set(cle, { cle, libelle, nb: 1 });
+      }
+    }
+
+    return [...compte.values()]
       .sort((a, b) => b.nb - a.nb || a.libelle.localeCompare(b.libelle, "fr"));
   }, [offres]);
   const sources = useMemo(() => {
@@ -115,7 +131,7 @@ function Marche({ data, offresMarche }: { data: Dataset; offresMarche: OffresMar
   const filtrees = useMemo(() => {
     const terme = q.trim().toLowerCase();
     return offres.filter((o) => {
-      if (ville && o.ville !== ville) return false;
+      if (ville && normaliserNomGeographique(o.ville) !== ville) return false;
       if (source && o.source !== source) return false;
       if (!terme) return true;
       return (
@@ -200,7 +216,7 @@ function Marche({ data, offresMarche }: { data: Dataset; offresMarche: OffresMar
           <select className="select" value={ville} onChange={(e) => setVille(e.target.value)}>
             <option value="">Toutes</option>
             {villes.map((v) => (
-              <option key={v.libelle} value={v.libelle}>
+              <option key={v.cle} value={v.cle}>
                 {v.libelle} ({v.nb})
               </option>
             ))}

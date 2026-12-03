@@ -50,15 +50,15 @@ type FenetreVocale = Window & {
 const MESSAGE_INITIAL: Record<PersonaAssistant, MessageAffiche> = {
   candidat: {
     role: "assistant",
-    content: "Bonjour ! Je suis votre assistant candidat. Je peux vous aider avec votre profil, vos compétences, les formations et les offres d'emploi.",
+    content: "Bonjour, je m'appelle Atlas, votre assistant. Je peux vous aider avec votre profil, vos compétences, les formations et les offres d'emploi.",
   },
   recruteur: {
     role: "assistant",
-    content: "Bonjour ! Je suis votre assistant recruteur. Je peux vous aider à définir vos besoins, trouver des compétences et utiliser vos offres publiées.",
+    content: "Bonjour, je m'appelle Atlas, votre assistant. Je peux vous aider à définir vos besoins, trouver des compétences et utiliser vos offres publiées.",
   },
   investisseur: {
     role: "assistant",
-    content: "Bonjour ! Je suis votre assistant investisseur. Je peux vous aider à explorer les données HCP, les secteurs régionaux et les compétences disponibles.",
+    content: "Bonjour, je m'appelle Atlas, votre assistant. Je peux vous aider à explorer les données HCP, les secteurs régionaux et les compétences disponibles.",
   },
 };
 

@@ -636,7 +636,7 @@ export const GEOGRAPHIE_TTA = [
 
 export type ProvinceTTA = (typeof GEOGRAPHIE_TTA)[number]["province"];
 
-function normaliserNomGeographique(value: string): string {
+export function normaliserNomGeographique(value: string): string {
   return value
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")
