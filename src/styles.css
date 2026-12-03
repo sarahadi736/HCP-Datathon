@@ -2399,16 +2399,17 @@ textarea.input { resize: vertical; line-height: 1.55; }
 .hero-landing .hero-title {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  max-width: 850px;
-  line-height: 1.12;
-  color: #10374e;
-  letter-spacing: -1.6px;
+  gap: 10px;
+  max-width: 900px;
+  line-height: 1.08;
+  color: #092f52;
+  letter-spacing: -1.4px;
 }
 
 .hero-landing .hero-title-main {
   display: block;
-  font-size: clamp(32px, 4vw, 58px);
+  color: #092f52;
+  font-size: clamp(36px, 4.5vw, 64px);
   font-weight: 800;
   white-space: normal;
   text-wrap: balance;
@@ -2416,16 +2417,17 @@ textarea.input { resize: vertical; line-height: 1.55; }
 
 .hero-landing .hero-title-secondary {
   display: block;
-  color: #087c72;
-  background: linear-gradient(100deg, #155eaa 0%, #087c72 100%);
+  color: #075a75;
+  background: linear-gradient(100deg, #1459b8 0%, #087468 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  font-size: clamp(23px, 2.8vw, 38px);
+  -webkit-text-stroke: 0.25px rgba(255, 255, 255, 0.25);
+  font-size: clamp(25px, 3.2vw, 42px);
   font-weight: 800;
-  line-height: 1.18;
+  line-height: 1.2;
   white-space: normal;
-  letter-spacing: -1px;
+  letter-spacing: -0.8px;
   text-wrap: pretty;
 }
 
