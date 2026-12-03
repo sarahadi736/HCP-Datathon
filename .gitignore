@@ -1,18 +1,55 @@
+
+# Dependances
 node_modules
+
+# Fichiers de compilation
 dist
+worker/dist
+/freebuff-sites-build/
+
+# Fichiers systeme
 .DS_Store
+Thumbs.db
+
+# Logs et fichiers temporaires
 *.log
-__pycache__
-.venv
 .dev-server.log
 .dev-server.pid
 .api-server.log
 .api-server.pid
-worker/.wrangler
-worker/dist
-worker/.dev.vars
-pipeline/.cache
-/freebuff-sites-build/
+
+# Environnement Python
+__pycache__/
+.venv/
+*.pyc
+pipeline/.cache/
+
+# Environnement Cloudflare
+.wrangler/
+worker/.wrangler/
+
+# Variables d'environnement et secrets
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+!.env.example
+!.dev.vars.example
+
+# Fichiers temporaires d'authentification
+.auth-test-*.tmp
+.auth-test-persist/
+
+# Bases de donnees locales
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Donnees confidentielles
 atnm-base.sql
 comptes.sql
 comptes.csv
+
+# Cles privees
+*.pem
+*.key
