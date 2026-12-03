@@ -85,10 +85,10 @@ export default function Accueil({
             </span>
             <h1 className="hero-title">
               <span className="hero-title-main">
-                Le Nord a du talent.
+                L'intelligence territoriale
               </span>
               <span className="hero-title-secondary">
-                Donnons-lui de l’avenir.
+                au service des talents, des entreprises et de l'entrepreneuriat.
               </span>
             </h1>
             <div className="hero-title-line" />
@@ -138,45 +138,35 @@ export default function Accueil({
           </header>
           
 <div className="audience-grid">
-  <article className="audience-card audience-card--candidate">
-    <div className="audience-photo-frame audience-photo-frame--candidate">
-      <img
-        className="audience-photo"
-        src="/images/espace-candidat.png"
-        alt="Talents et compétences du Nord"
-        loading="lazy"
-      />
-    </div>
+  <button
+    type="button"
+    className="audience-card audience-card--candidate"
+    onClick={() => onEspace("candidat")}
+    aria-label="Créer un compte Talent"
+  >
+    <img
+      className="audience-photo"
+      src="/images/espace-candidat.png"
+      alt=""
+      loading="lazy"
+    />
+    <span className="audience-card-cta" aria-hidden="true">Créer un compte</span>
+  </button>
 
-    <div className="audience-content">
-      <h3>Je cherche un emploi</h3>
-      <p>Des opportunités à la hauteur de vos compétences.</p>
-
-      <button className="btn primary" onClick={() => onEspace("candidat")}>
-        Créer mon profil <Icon name="arrow" size={16} />
-      </button>
-    </div>
-  </article>
-
-  <article className="audience-card audience-card--company">
-    <div className="audience-photo-frame audience-photo-frame--company">
-      <img
-        className="audience-photo"
-        src="/images/espace-entreprise.png"
-        alt="Entreprises et investisseurs du Nord"
-        loading="lazy"
-      />
-    </div>
-
-    <div className="audience-content">
-      <h3>Je suis une entreprise</h3>
-      <p>Les bons talents pour vos ambitions.</p>
-
-      <button className="btn primary" onClick={() => onEspace("recruteur")}>
-        Inscrire mon entreprise <Icon name="arrow" size={16} />
-      </button>
-    </div>
-  </article>
+  <button
+    type="button"
+    className="audience-card audience-card--company"
+    onClick={() => onEspace("recruteur")}
+    aria-label="Créer un compte Entreprise"
+  >
+    <img
+      className="audience-photo"
+      src="/images/espace-entreprise.png"
+      alt=""
+      loading="lazy"
+    />
+    <span className="audience-card-cta" aria-hidden="true">Créer un compte</span>
+  </button>
 </div>
 
         </div>

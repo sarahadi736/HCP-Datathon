@@ -9,24 +9,27 @@ export default function Background3D() {
       >
         <defs>
           <linearGradient id="background-wave-far" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#8ac4e5" stopOpacity=".06" />
-            <stop offset="35%" stopColor="#397fb2" stopOpacity=".12" />
-            <stop offset="100%" stopColor="#0e2a4d" stopOpacity=".18" />
+            <stop offset="0%" stopColor="#bae6fd" stopOpacity="0" />
+            <stop offset="18%" stopColor="#bae6fd" stopOpacity=".04" />
+            <stop offset="42%" stopColor="#38bdf8" stopOpacity=".1" />
+            <stop offset="100%" stopColor="#0ea5e9" stopOpacity=".18" />
           </linearGradient>
           <linearGradient id="background-wave-mid" x1="0" y1="0" x2=".2" y2="1">
-            <stop offset="0%" stopColor="#5cc6d0" stopOpacity=".19" />
-            <stop offset="42%" stopColor="#287caf" stopOpacity=".17" />
-            <stop offset="100%" stopColor="#0b3158" stopOpacity=".22" />
+            <stop offset="0%" stopColor="#7dd3fc" stopOpacity="0" />
+            <stop offset="18%" stopColor="#7dd3fc" stopOpacity=".04" />
+            <stop offset="48%" stopColor="#38bdf8" stopOpacity=".12" />
+            <stop offset="100%" stopColor="#0284c7" stopOpacity=".2" />
           </linearGradient>
           <linearGradient id="background-wave-front" x1="0" y1="0" x2=".1" y2="1">
-            <stop offset="0%" stopColor="#42b6c1" stopOpacity=".21" />
-            <stop offset="28%" stopColor="#2478a8" stopOpacity=".19" />
-            <stop offset="100%" stopColor="#0e2a4d" stopOpacity=".25" />
+            <stop offset="0%" stopColor="#7dd3fc" stopOpacity="0" />
+            <stop offset="18%" stopColor="#7dd3fc" stopOpacity=".05" />
+            <stop offset="45%" stopColor="#38bdf8" stopOpacity=".13" />
+            <stop offset="100%" stopColor="#0ea5e9" stopOpacity=".22" />
           </linearGradient>
           <linearGradient id="background-wave-highlight" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#8ce5e1" stopOpacity="0" />
-            <stop offset="48%" stopColor="#8ce5e1" stopOpacity=".36" />
-            <stop offset="100%" stopColor="#8ce5e1" stopOpacity="0" />
+            <stop offset="0%" stopColor="#a5f3fc" stopOpacity="0" />
+            <stop offset="48%" stopColor="#bae6fd" stopOpacity=".48" />
+            <stop offset="100%" stopColor="#a5f3fc" stopOpacity="0" />
           </linearGradient>
         </defs>
         <g className="background-3d__wave background-3d__wave--far">
