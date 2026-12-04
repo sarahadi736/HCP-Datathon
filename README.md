@@ -286,7 +286,7 @@ Le paquet ne doit contenir ni base de comptes réelle, ni CV, ni secrets. Les of
 
 | Membre | Rôle |
 |---|---|
-| Nouhaila Ghoulam | Membre de l’équipe |
+| Nouhaila Ghoulam | Cheffe d'équipe |
 | Sara Hadi | Membre de l’équipe |
 | Insaf Fergani | Membre de l’équipe |
 | Dr. Otman AGHZOUT | Encadrant académique |
