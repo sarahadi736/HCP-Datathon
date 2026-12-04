@@ -293,6 +293,13 @@ Le paquet ne doit contenir ni base de comptes réelle, ni CV, ni secrets. Les of
 
 Projet présenté dans le cadre du **Datathon Data-Territoires — édition 2026**, « Innover par la donnée au service des territoires ». Le concours demande un jeu de données, un dépôt de code documenté, un rapport méthodologique de 5 à 10 pages et un support de présentation. Ce README documente le dépôt et ne remplace pas le rapport d’analyse.
 
-**Dépôt :** https://github.com/sarahadi736/HCP-Datathon
 
-**Sources institutionnelles :** [HCP](https://www.hcp.ma/), [Portail Open Data Maroc](https://data.gov.ma/), [geoBoundaries](https://www.geoboundaries.org/).
+**Sources de données :**
+
+- **Données statistiques officielles :** [Haut-Commissariat au Plan (HCP)](https://www.hcp.ma/) et [Portail Open Data Maroc](https://data.gov.ma/).
+- **Données géographiques :** [geoBoundaries](https://www.geoboundaries.org/).
+- **Offres d'emploi :** [ReKrute](https://www.rekrute.com/) et [Emploi.ma](https://www.emploi.ma/).
+
+Les données statistiques historiques proviennent de sources officielles. Les annonces d'emploi sont collectées auprès des plateformes sources avec conservation de leurs liens d'origine. Les projections sont calculées à partir des observations historiques et ne constituent pas des statistiques officielles.
+
+La traçabilité détaillée des sources est disponible dans le [registre des sources](data_raw/sources.json) et la [documentation des données](atnm-donnees/README-DONNEES.md).
