@@ -1,21 +1,19 @@
--- ATNM — schéma de la plateforme de mise en relation
--- Snapshot autonome Cloudflare D1 (SQLite), aligné sur les rôles actuels.
--- Pour la base de l'application, utiliser worker/migrations/ depuis la racine du dépôt.
--- Aucune donnée personnelle n'est dupliquée hors de ces tables ; le CV vit dans R2.
+-- ATNM : schema final D1/SQLite
+-- Structure uniquement, sans donnees.
+-- Genere depuis les migrations du projet.
+-- Ne pas appliquer sur une base existante.
+
+PRAGMA foreign_keys = OFF;
 
 CREATE TABLE utilisateurs (
   id TEXT PRIMARY KEY,
   email TEXT NOT NULL UNIQUE,
   role TEXT NOT NULL CHECK (role IN ('candidat', 'recruteur', 'admin')),
   mot_de_passe TEXT NOT NULL,
-  photo_cle TEXT,
-  photo_nom TEXT,
-  photo_type TEXT,
-  photo_taille INTEGER,
   cree_le TEXT NOT NULL,
   derniere_connexion TEXT,
   actif INTEGER NOT NULL DEFAULT 1
-);
+, photo_cle TEXT, photo_nom TEXT, photo_type TEXT, photo_taille INTEGER, email_verifie_le TEXT, mfa_secret TEXT, mfa_secret_attente TEXT, mfa_active INTEGER NOT NULL DEFAULT 0, mfa_dernier_compteur INTEGER NOT NULL DEFAULT 0);
 
 CREATE TABLE sessions (
   jeton TEXT PRIMARY KEY,              -- SHA-256 du jeton remis au navigateur
@@ -23,11 +21,8 @@ CREATE TABLE sessions (
   cree_le TEXT NOT NULL,
   expire_le TEXT NOT NULL,
   agent TEXT NOT NULL DEFAULT ''
-);
-CREATE INDEX idx_sessions_utilisateur ON sessions(utilisateur_id);
-CREATE INDEX idx_sessions_expiration ON sessions(expire_le);
+, id TEXT);
 
--- Profil candidat : une ligne par compte candidat.
 CREATE TABLE candidats (
   id TEXT PRIMARY KEY REFERENCES utilisateurs(id) ON DELETE CASCADE,
   prenom TEXT NOT NULL DEFAULT '',
@@ -35,7 +30,6 @@ CREATE TABLE candidats (
   telephone TEXT NOT NULL DEFAULT '',
   ville TEXT NOT NULL DEFAULT '',
   province TEXT NOT NULL DEFAULT '',
-  situation_professionnelle TEXT NOT NULL DEFAULT '',
   categorie TEXT NOT NULL DEFAULT '',
   niveau_etudes TEXT NOT NULL DEFAULT '',
   diplome TEXT NOT NULL DEFAULT '',
@@ -46,27 +40,18 @@ CREATE TABLE candidats (
   langues TEXT NOT NULL DEFAULT '[]',       -- JSON [{langue, niveau}]
   types_emploi TEXT NOT NULL DEFAULT '[]',  -- JSON [CDI, CDD, stage, alternance, freelance]
   secteurs TEXT NOT NULL DEFAULT '[]',      -- JSON [code secteur, ...]
-  preferences_professionnelles TEXT NOT NULL DEFAULT '',
   disponibilite TEXT NOT NULL DEFAULT '',
-  cv_cle TEXT,                              -- clé R2, jamais exposée au client
+  cv_cle TEXT,                         -- clé R2, jamais exposée au client
   cv_nom TEXT,
   cv_type TEXT,
   cv_taille INTEGER,
-  photo_cle TEXT,
-  photo_nom TEXT,
-  photo_type TEXT,
-  photo_taille INTEGER,
   partage_profil INTEGER NOT NULL DEFAULT 0,     -- CVthèque : opt-in explicite, jamais par défaut
   partage_email INTEGER NOT NULL DEFAULT 0,
   partage_telephone INTEGER NOT NULL DEFAULT 0,
-  partage_photo INTEGER NOT NULL DEFAULT 0,
   consentement_le TEXT,
   cree_le TEXT NOT NULL,
   maj_le TEXT NOT NULL
-);
-CREATE INDEX idx_candidats_province ON candidats(province);
-CREATE INDEX idx_candidats_categorie ON candidats(categorie);
-CREATE INDEX idx_candidats_partage ON candidats(partage_profil);
+, photo_cle TEXT, photo_nom TEXT, photo_type TEXT, photo_taille INTEGER, partage_photo INTEGER NOT NULL DEFAULT 0, situation_professionnelle TEXT NOT NULL DEFAULT '', preferences_professionnelles TEXT NOT NULL DEFAULT '');
 
 CREATE TABLE entreprises (
   id TEXT PRIMARY KEY REFERENCES utilisateurs(id) ON DELETE CASCADE,
@@ -85,7 +70,7 @@ CREATE TABLE entreprises (
   verifie_le TEXT,
   cree_le TEXT NOT NULL,
   maj_le TEXT NOT NULL
-);
+, province TEXT NOT NULL DEFAULT '');
 
 CREATE TABLE offres (
   id TEXT PRIMARY KEY,
@@ -106,8 +91,6 @@ CREATE TABLE offres (
   cree_le TEXT NOT NULL,
   expire_le TEXT
 );
-CREATE INDEX idx_offres_statut ON offres(statut);
-CREATE INDEX idx_offres_entreprise ON offres(entreprise_id);
 
 CREATE TABLE candidatures (
   id TEXT PRIMARY KEY,
@@ -120,8 +103,6 @@ CREATE TABLE candidatures (
   maj_le TEXT NOT NULL,
   UNIQUE (offre_id, candidat_id)
 );
-CREATE INDEX idx_candidatures_candidat ON candidatures(candidat_id);
-CREATE INDEX idx_candidatures_offre ON candidatures(offre_id);
 
 CREATE TABLE contacts (
   id TEXT PRIMARY KEY,
@@ -132,7 +113,6 @@ CREATE TABLE contacts (
   cree_le TEXT NOT NULL
 );
 
--- Journal d'audit sans données personnelles : acteur pseudonymisé, action, cible technique.
 CREATE TABLE journal (
   id TEXT PRIMARY KEY,
   acteur_id TEXT NOT NULL,
@@ -142,4 +122,72 @@ CREATE TABLE journal (
   meta TEXT NOT NULL DEFAULT '{}',
   cree_le TEXT NOT NULL
 );
+
+CREATE TABLE notifications (
+  id TEXT PRIMARY KEY,
+  utilisateur_id TEXT NOT NULL REFERENCES utilisateurs(id) ON DELETE CASCADE,
+  type TEXT NOT NULL,
+  titre TEXT NOT NULL,
+  message TEXT NOT NULL DEFAULT '',
+  section TEXT NOT NULL DEFAULT '',
+  url TEXT NOT NULL DEFAULT '',
+  cle_unique TEXT NOT NULL,
+  cree_le TEXT NOT NULL,
+  lue_le TEXT,
+  UNIQUE (utilisateur_id, cle_unique)
+);
+
+CREATE TABLE notification_config (
+  cle TEXT PRIMARY KEY,
+  valeur TEXT NOT NULL
+);
+
+CREATE TABLE jetons_auth (
+  empreinte TEXT PRIMARY KEY,
+  utilisateur_id TEXT NOT NULL REFERENCES utilisateurs(id) ON DELETE CASCADE,
+  type TEXT NOT NULL CHECK (type IN ('verification_email', 'reinitialisation', 'mfa_connexion', 'mfa_activation')),
+  cree_le TEXT NOT NULL,
+  expire_le TEXT NOT NULL,
+  utilise_le TEXT
+);
+
+CREATE TABLE codes_recuperation_mfa (
+  utilisateur_id TEXT NOT NULL REFERENCES utilisateurs(id) ON DELETE CASCADE,
+  empreinte TEXT NOT NULL,
+  utilise_le TEXT,
+  PRIMARY KEY (utilisateur_id, empreinte)
+);
+
+CREATE INDEX idx_sessions_utilisateur ON sessions(utilisateur_id);
+
+CREATE INDEX idx_sessions_expiration ON sessions(expire_le);
+
+CREATE INDEX idx_candidats_province ON candidats(province);
+
+CREATE INDEX idx_candidats_categorie ON candidats(categorie);
+
+CREATE INDEX idx_candidats_partage ON candidats(partage_profil);
+
+CREATE INDEX idx_offres_statut ON offres(statut);
+
+CREATE INDEX idx_offres_entreprise ON offres(entreprise_id);
+
+CREATE INDEX idx_candidatures_candidat ON candidatures(candidat_id);
+
+CREATE INDEX idx_candidatures_offre ON candidatures(offre_id);
+
 CREATE INDEX idx_journal_cree ON journal(cree_le);
+
+CREATE INDEX idx_notifications_utilisateur_date
+  ON notifications(utilisateur_id, cree_le DESC);
+
+CREATE INDEX idx_notifications_non_lues
+  ON notifications(utilisateur_id, lue_le);
+
+CREATE UNIQUE INDEX idx_sessions_id ON sessions(id);
+
+CREATE INDEX idx_jetons_auth_user_type ON jetons_auth(utilisateur_id, type);
+
+CREATE INDEX idx_entreprises_province ON entreprises(province);
+
+PRAGMA foreign_keys = ON;

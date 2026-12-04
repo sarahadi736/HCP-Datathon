@@ -110,7 +110,7 @@ Encodage UTF-8, séparateur virgule, première ligne = en-têtes.
 | `metiers.csv` | 37 | code, nom, secteur, famille, niveau, description, competences (codes séparés par `;`) |
 | `competences.csv` | 129 | code, nom, metiers |
 | `secteurs.csv` | 8 | code, nom, couleur, description, nb_metiers, metiers |
-| `formations.csv` | 17 | code, organisme, type, province, … |
+| `formations.csv` | 7 | code, organisme, type, province, … |
 | `indicateurs_cles.csv` | 5 | dimension, objectif, mesure, valeur, unite |
 | `sources.csv` | 5 | id, nom, url, institution, licence, millesime, sha256 |
 | `donnees_indisponibles.csv` | 2 | id, nom, institution, statut, constat, consequence |
@@ -124,17 +124,24 @@ Indicateurs utilisés dans `series_*.csv` : `chomage`, `activite`, `emploi`,
 
 ## 5. Schéma de base (`schema/0001_init.sql`)
 
-Schéma Cloudflare D1 (SQLite) de la plateforme de mise en relation : `utilisateurs`,
-`sessions`, `candidats`, `entreprises`, `offres`, `candidatures`, `contacts`, `journal`.
-Ce snapshot correspond aux rôles actuellement acceptés par l'application. Pour créer ou
-mettre à jour la base de l'application, utiliser exclusivement les migrations de
-`worker/migrations/` depuis la racine du projet; ne pas appliquer ce snapshot par-dessus une
-base existante.
+Le schéma D1/SQLite correspond à la version finale de la plateforme ATNM. Il est reconstruit à partir des 11 migrations du projet.
 
-Règles portées par le schéma : consentement opt-in (`partage_profil`, `partage_email`,
-`partage_telephone` à 0 par défaut), entreprise `en_attente` avant vérification,
-CV stocké hors base (clé R2), journal d'audit pseudonymisé. **Aucun compte, aucune offre
-et aucune candidature réelle n'est inclus** : ces tables se remplissent à l'usage.
+Il contient 12 tables :
+
+- `utilisateurs`, `sessions` : comptes et sessions.
+- `candidats`, `entreprises` : profils des utilisateurs.
+- `offres`, `candidatures`, `contacts` : gestion du recrutement.
+- `journal` : journal d'audit.
+- `notifications`, `notification_config` : gestion des notifications.
+- `jetons_auth`, `codes_recuperation_mfa` : sécurité et authentification.
+
+**Validation :** les 11 migrations, la conformité du schéma exporté et son intégrité SQL ont été vérifiées.
+
+Le fichier contient uniquement la structure de la base, sans données personnelles, comptes de démonstration ni données simulées.
+
+Pour installer la plateforme, utiliser les migrations du dossier `worker/migrations/`. Ne pas appliquer ce schéma sur une base existante.
+
+---
 
 ---
 
@@ -168,3 +175,31 @@ for f in m['fichiers']:
     print('OK ' if h==f['sha256'] else 'ECART ', f['chemin'])
 EOF
 ```
+
+## 8. Données dynamiques du marché de l'emploi
+
+Le projet dispose d'un pipeline automatisé de collecte et d'actualisation des annonces d'emploi provenant de ReKrute et Emploi.ma.
+
+### Collecte initiale
+
+Le fichier CSV initial contient 102 annonces collectées :
+
+- Emploi.ma : 93 annonces.
+- ReKrute : 9 annonces.
+
+Le dossier `offres/` contient les statistiques agrégées de cette collecte initiale :
+
+- `statistiques_sources.csv` : répartition par source.
+- `statistiques_provinces.csv` : répartition territoriale.
+
+### Actualisation dynamique
+
+Le pipeline de collecte est programmé toutes les six heures via GitHub Actions.
+
+Le nombre d'offres actives, d'annonces archivées, d'entreprises citées, de villes couvertes et de sources actives évolue selon les résultats de la collecte et le statut des annonces.
+
+Les statistiques du package constituent donc un instantané de la collecte initiale et non un état permanent du marché de l'emploi.
+
+Aucune annonce fictive n'est ajoutée pour compléter les données manquantes. Les statistiques ne constituent pas un recensement exhaustif du marché régional.
+
+Les annonces individuelles ne sont pas redistribuées dans ce package en l'absence de confirmation des droits de redistribution.

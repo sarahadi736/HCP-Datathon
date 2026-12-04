@@ -1,383 +1,298 @@
 # ATNM — Atlas des Talents du Nord du Maroc
 
-**De la donnée statistique à la puissance des territoires.**
-Plateforme d'intelligence territoriale du marché du travail pour la région
-Tanger-Tétouan-Al Hoceïma (8 provinces).
+**L’intelligence territoriale au service des talents, des entreprises et de l’entrepreneuriat.**
 
-> Projet académique réalisé par **FERGANI Insaf**, **HADI Sara** et **GHOULAM Nouhaila**,
-> encadré par **Pr. Dr. Otman AGHZOUT**.
+> Datathon Data-Territoires 2026 — « Innover par la donnée au service des territoires »  
+> Équipe **TRYNOVA** · Encadrement : **Dr. Otman AGHZOUT**
 
----
+![Accueil ATNM](docs/images/accueil.png)
 
-## 1. Données
+## 1. Contexte et ambition
 
-Les indicateurs territoriaux et les offres du marché ne contiennent **aucune donnée simulée**.
-La plateforme de mise en relation dispose d'un jeu de démonstration fictif, décrit au § 3.
+ATNM est une plateforme d’intelligence territoriale consacrée au marché du travail de Tanger–Tétouan–Al Hoceïma. Elle rapproche les statistiques publiques, les référentiels de métiers et de compétences, les formations et les annonces d’emploi afin de faciliter l’orientation professionnelle, le recrutement et l’aide à la décision territoriale.
 
-### 1.1 Indicateurs territoriaux : sources officielles
+Le projet répond aux objectifs du Datathon Data-Territoires : valorisation des données ouvertes, analyse à une échelle infrarégionale, visualisation exploitable et reproductibilité. Son originalité réside dans l’association d’un observatoire statistique et d’un service opérationnel de mise en relation, complétés par un assistant intelligent.
 
-Cinq fichiers publics, téléchargés, empreints (SHA-256) et versionnés dans
-`data_raw/sources.json` :
+![Vision générale](docs/images/presentation-atnm.png)
 
-| Source | Contenu | Licence | Millésime |
-| --- | --- | --- | --- |
-| HCP — RGPH 2024 | Population légale et ménages par province | Usage public avec citation | 2024 |
-| HCP — data.gov.ma | Taux de chômage par province et milieu | ODbL 1.0 | 2017-2025 |
-| HCP — data.gov.ma | Taux d'activité par province et milieu | ODbL 1.0 | 2017-2025 |
-| HCP — data.gov.ma | Taux d'emploi par province et milieu | ODbL 1.0 | 2017-2025 |
-| geoBoundaries / OSM | Limites administratives ADM2 | ODbL 1.0 | 2023 |
+*Illustration conceptuelle : les sources d’annonces effectivement intégrées sont ReKrute et Emploi.ma, sans Jobrapido. Les espaces opérationnels sont candidat, recruteur et administration ; les décideurs utilisent l’observatoire. Les projections portent sur les taux d’emploi et de chômage, non sur des volumes futurs de formations ou de compétences. Les captures et les données décrites ci-dessous font référence pour les fonctionnalités réalisées.*
 
-### 1.2 Offres d'emploi du marché : collecte d'annonces publiques
+## 2. Périmètre et chiffres clés
 
-Les offres affichées dans l'onglet « Marché du travail » de la page Offres proviennent d'une
-collecte d'annonces publiques sur **ReKrute.com** et **Emploi.ma**
-(`public/data/offres_marche.json`).
+| Indicateur | Valeur |
+|---|---:|
+| Provinces et préfectures | 8 |
+| Population légale RGPH 2024 | 4 030 222 |
+| Période historique | 2017–2025 |
+| Horizon prospectif | 2026–2028 |
+| Chômage régional estimé en 2025 | 9,64 % |
+| Activité régionale estimée en 2025 | 46,95 % |
+| Emploi régional estimé en 2025 | 42,49 % |
+| Complétude des trois séries provinciales principales | 207/216 (95,83 %) |
+| Secteurs / métiers / compétences | 8 / 37 / 129 |
+| Entrées du référentiel de formation | 7 |
+| Séries projetées | 15 |
 
-- La page affiche le total recensé, la date de collecte, les offres détectées lors de la dernière
-  collecte réussie et la date de publication fournie par la source. Une offre marquée « Nouvelle »
-  a été repérée pendant cette collecte.
-- Le total actif comprend les annonces datées de 30 jours maximum, vues dans la dernière collecte
-  d'une source accessible. Les annonces sans date ou non vérifiées restent consultables en archive
-  et ne sont pas comptées; les annonces datées de plus de 30 jours sont supprimées du jeu de données.
-- Périmètre : annonces localisées dans la région, et annonces nationales déjà importées.
-- La description intégrale n'est pas reprise : l'application renvoie vers l'annonce d'origine.
-- La présence dans les résultats de la dernière collecte ne garantit pas que l'annonce soit encore
-  ouverte : vérifiez toujours son statut sur le site d'origine.
-- La collecte automatique d'Emploi.ma est bloquée (HTTP 403) : ses offres viennent d'un import
-  antérieur, conservé en archive mais exclu du total actif tant que la source reste inaccessible.
-  ReKrute est collecté automatiquement.
+Les huit territoires sont Tanger-Assilah, M’diq-Fnideq, Tétouan, Fahs-Anjra, Larache, Chefchaouen, Al Hoceïma et Ouezzane. Les taux régionaux sont des agrégats calculés par ATNM, non des taux régionaux directement publiés par le HCP.
 
-### 1.3 Ce qui n'existe pas en open data et n'est donc pas représenté
+## 3. Fonctionnalités
 
-- les **offres officielles de l'ANAPEC** (aucune API ni fichier ouvert ; convention nécessaire) ;
-- les **capacités de formation OFPPT** par filière et par province (communiqués agrégés
-  seulement).
+### 3.1 Territoires & Analyses
 
-Ces deux manques sont consignés dans `data_raw/sources.json` (`indisponibles`), avec leur constat
-et leur conséquence. Aucune valeur n'a été inventée pour les combler : c'est un choix
-méthodologique, pas un oubli. Les offres ReKrute/Emploi.ma **ne remplacent pas** l'ANAPEC : elles
-ne sont ni exhaustives ni représentatives du marché.
+Carte interactive des provinces, sélection de l’année et de l’indicateur, comparaison territoriale, séries historiques et distinction urbain/rural lorsque les données existent. Les onglets compétences et réseau de formation permettent d’explorer les référentiels sectoriels.
 
-## 2. Chiffres clés (issus des fichiers officiels)
+![Cartographie et statistiques](docs/images/territoires-analyses.png)
 
-- Population régionale : **4 030 222** habitants (RGPH 2024) ; la somme des huit provinces
-  égale exactement le total régional publié (contrôle automatique).
-- Taux de chômage régional 2025 : **9,64 %** (moyenne pondérée par la population), contre
-  8,45 % en 2017. Activité 2025 : 46,95 % ; emploi 2025 : 42,49 %.
-- **207 / 216** cellules renseignées (95,8 %) : les cases publiées « - » par le HCP restent vides.
-- **15** séries projetées 2026-2028, **MAPE moyen 16 %** au backtest 2024-2025.
-- Référentiel : 37 métiers, 129 compétences, 8 secteurs.
+### 3.2 Observation prospective
 
-## 3. Démarrage
+Projections 2026–2028 des taux de chômage et d’emploi, avec historique, intervalle de prédiction approximatif et mesures d’erreur du backtest. Les performances négatives face au modèle naïf restent visibles.
 
-Prérequis : **Node.js 20 ou plus**. Python 3 n'est nécessaire que pour régénérer les données.
+![Prospectives](docs/images/prospectives.png)
 
-Les fichiers `public/data/dataset.json`, `provinces.geojson` et `offres_marche.json` sont déjà
-fournis : on peut lancer l'application sans exécuter le pipeline.
+### 3.3 Marché du travail
 
-Pour un déploiement Cloudflare distant, remplacer le `database_id` de démonstration dans
-`worker/wrangler.jsonc` par l'identifiant D1 du projet et créer le bucket R2 `atnm-cv`.
-Appliquer aussi les migrations avant de déployer le Worker :
-`npx wrangler d1 migrations apply atnm --remote --config worker/wrangler.jsonc`.
-Le `--dry-run` valide uniquement la compilation; il ne vérifie pas ces ressources distantes.
+Deux flux distincts : annonces publiques collectées avec lien d’origine, et offres publiées par les entreprises vérifiées sur ATNM. Recherche et filtres par ville et source ; les compteurs évoluent avec les collectes et les statuts des annonces.
 
-### Sécurité des comptes
+![Offres d’emploi](docs/images/offres-emploi.png)
 
-La migration `0010_account_security.sql` ajoute la confirmation d'adresse e-mail, la récupération
-du mot de passe, les sessions révocables et la MFA TOTP. Les nouvelles inscriptions ne donnent
-accès au compte qu'après confirmation de l'adresse. Les comptes publics déjà présents devront
-demander un nouveau lien de vérification; les comptes administrateurs existants sont considérés
-comme vérifiés, mais doivent configurer la MFA à leur prochaine connexion.
+*Capture du 3 décembre 2026 : les neuf offres actives visibles ne constituent pas un total permanent.*
 
-Configurer les variables secrètes du Worker avant d'activer les flux e-mail et la MFA :
+### 3.4 Assistant ATLAS
 
-```bash
-npx wrangler secret put RESEND_API_KEY --config worker/wrangler.jsonc
-npx wrangler secret put EMAIL_FROM --config worker/wrangler.jsonc
-npx wrangler secret put MFA_ENCRYPTION_KEY --config worker/wrangler.jsonc
+Assistant conversationnel d’orientation : exploration des métiers et formations, recherche d’offres, diagnostic de profil, recommandations et fonctions vocales. L’API du Worker appelle Gemini avec un contexte pertinent issu des données ATNM. Il ne s’agit ni d’un modèle entraîné par l’équipe ni d’un moteur de recherche vectoriel. La confirmation du candidat est requise avant l’enregistrement du diagnostic.
+
+![Assistant ATLAS](docs/images/assistant-atlas.png)
+
+### 3.5 Espaces utilisateurs
+
+| Espace | Fonctions principales |
+|---|---|
+| Candidat | Profil, CV facultatif, consentements, candidatures, recommandations, notifications |
+| Recruteur | Profil entreprise, publication après vérification, CVthèque consentie, contacts, suivi des candidatures et tableau de bord |
+| Administration | Validation des entreprises, gestion des comptes et des offres, statistiques, journal d’audit |
+| Visiteur / décideur | Consultation des indicateurs, cartes, référentiels et projections sans compte |
+
+L’interface propose le français, l’anglais, l’arabe et l’espagnol ; la couverture des traductions et la disponibilité des fonctions vocales peuvent varier.
+
+## 4. Architecture technique et pipeline
+
+![Pipeline ATNM](docs/images/pipeline-atnm.png)
+
+*Schéma de synthèse. Le flux statistique et le flux des annonces sont indépendants. Cloudflare constitue le backend de l’application ; GitHub Actions automatise la collecte des annonces, sans constituer à lui seul une preuve de déploiement automatique de toute la plateforme.*
+
+```mermaid
+flowchart TD
+ A[HCP / data.gov.ma / geoBoundaries] --> B[fetch_sources.py]
+ B --> C[data_raw : XLSX, GeoJSON, sources.json]
+ C --> D[build_dataset.py + taxonomy.py]
+ D --> E[dataset.json + provinces.geojson]
+ F[ReKrute / Emploi.ma] --> G[collecte_offres.py]
+ H[CSV initial] --> I[build_offres.py]
+ G --> J[offres_marche.json]
+ I --> J
+ K[GitHub Actions : collecte planifiée] --> G
+ E --> L[React / TypeScript / Vite]
+ J --> L
+ L <--> M[API Cloudflare Workers]
+ M <--> N[D1 : données relationnelles]
+ M <--> O[R2 : fichiers et CV]
+ M <--> P[Service IA : ATLAS]
+ L --> Q[Dashboard et espaces utilisateurs]
 ```
 
-`EMAIL_FROM` doit être une adresse expéditrice vérifiée dans Resend. `MFA_ENCRYPTION_KEY` est
-une clé aléatoire Base64 représentant exactement 32 octets; générer-la localement avec
-`node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"`.
-Conserver cette clé dans un gestionnaire de secrets et en sauvegarder une copie sécurisée :
-les secrets TOTP stockés dans D1 sont chiffrés avec elle, et sa perte empêchera leur déchiffrement.
-Pour l'environnement local, définir les mêmes noms dans `worker/.dev.vars` sans les versionner.
+| Couche | Technologie / rôle |
+|---|---|
+| Acquisition et analyse | Python, pandas, NumPy, openpyxl |
+| Interface | React, TypeScript, Vite, CSS |
+| Cartographie | Leaflet, GeoJSON |
+| Backend | Cloudflare Workers, API HTTP |
+| Base et fichiers | Cloudflare D1 (SQLite), R2 |
+| Assistant | Gemini via le Worker |
+| Automatisation | Git, GitHub Actions, Wrangler |
 
-La limite d'authentification est configurée dans `worker/wrangler.jsonc`. Les mots de passe
-doivent faire 12 à 128 caractères et sont vérifiés via l'API k-anonymity de Have I Been Pwned :
-seul le préfixe de leur empreinte SHA-1 est envoyé, jamais le mot de passe ni son empreinte
-complète. Une indisponibilité de ce service empêche la création ou le changement de mot de passe
-plutôt que de désactiver silencieusement le contrôle.
+## 5. Sources et traçabilité
 
-### Lancer l'application
+| Source | Contenu | Période |
+|---|---|---|
+| HCP — RGPH | Population légale et ménages | 2024 |
+| HCP via data.gov.ma | Taux de chômage | 2017–2025 |
+| HCP via data.gov.ma | Taux d’activité | 2017–2025 |
+| HCP via data.gov.ma | Taux d’emploi | 2017–2025 |
+| geoBoundaries | Limites administratives ADM2 | 2023 |
+| ReKrute / Emploi.ma | Annonces publiques | Instantanés évolutifs |
 
-```bash
-npm install                 # dépendances (interface, wrangler, esbuild)
-npm run build               # typecheck + build : crée dist/, requis par l'API
-npm run db:local            # crée la base D1 locale (une seule fois)
+Les URL, millésimes, licences déclarées et empreintes SHA-256 des cinq fichiers statistiques et géographiques sont consignés dans `data_raw/sources.json` et dans le paquet de données. Consulter les conditions des producteurs avant redistribution ; les licences déclarées n’ont pas fait l’objet d’une validation juridique indépendante.
 
-# terminal 1 — API (Worker Cloudflare, D1, R2) sur http://127.0.0.1:8787
-npm run dev:api
+Les observations historiques ne sont pas simulées. Les valeurs manquantes restent `null`. Les référentiels métiers et compétences sont construits par l’équipe ; les projections et agrégats sont calculés. Les comptes fictifs de démonstration constituent un jeu séparé, exclusivement local.
 
-# terminal 2 — interface sur http://localhost:3000, /api proxifié vers l'API
-npm run dev
-```
+## 6. Méthodologie Data Science
 
-Sans `npm run dev:api`, l'observatoire fonctionne (il lit des fichiers statiques), mais les
-comptes, offres de la plateforme et candidatures sont indisponibles : la connexion renvoie une
-erreur 500. Sans `npm run build`, `npm run dev:api` s'arrête avec une erreur sur le dossier
-`dist`.
+1. **Acquisition** : `fetch_sources.py` télécharge les fichiers publics, conserve les sources et calcule leurs empreintes.
+2. **Préparation** : lecture des classeurs, normalisation des noms de provinces, conversion numérique, traitement explicite des valeurs manquantes et harmonisation des années.
+3. **Agrégation** : moyenne des taux provinciaux pondérée par la population légale 2024, avec renormalisation sur les provinces renseignées. Formule : `R = somme(population_i × taux_i) / somme(population_i)` sur les valeurs disponibles.
+4. **Analyse** : évolutions 2017–2025, classements, comparaisons et écarts urbain/rural lorsque disponibles.
+5. **Projection** : ajustement linéaire par moindres carrés `y = a + b × année`, sur les observations disponibles (au moins six), puis extrapolation 2026–2028. L’intervalle de prédiction utilise une approximation de Student avec coefficient fixe 2,36 ; sa couverture nominale de 95 % n’est pas garantie.
+6. **Validation et restitution** : contrôle de population, complétude, backtest chronologique, génération des JSON et des géométries.
 
-### Données de démonstration pour le hackathon
+### Évaluation du modèle
 
-Après `npm run db:local`, charger les exemples **dans la base locale uniquement** :
+Le backtest retire les deux dernières observations disponibles (2024–2025 pour les séries complètes), ajuste le modèle sur les précédentes et compare les prédictions aux observations et à la dernière valeur connue.
 
-```bash
-npm run db:seed:local
-```
+| Mesure | Interprétation |
+|---|---|
+| MAE | Moyenne des erreurs absolues, en points de taux |
+| RMSE | Racine de la moyenne des erreurs quadratiques |
+| MAPE | Erreur relative absolue moyenne, avec dénominateur plancher à 1 dans le code |
+| Gain vs naïf | 100 × (1 − MAE modèle / MAE naïf), lorsque défini |
 
-Le seed relançable crée cinq profils candidats fictifs partageables dans la CVthèque, trois
-entreprises fictives vérifiées, quatre offres et quatre candidatures. Les ICE et adresses sont
-des placeholders ; aucun CV ni coordonnées personnelles réelles ne sont fournis. Le jeu sert à
-présenter la recherche de candidats, les offres, les candidatures et les tableaux de bord.
-**Ne pas charger ce seed sur la base distante ou en production.**
+MAPE moyen observé : **16 %** sur les 15 séries. Ce chiffre n’est pas une garantie de précision future. Le modèle linéaire peut être moins performant que la persistance ; la capture de Tanger-Assilah illustre ce cas. Les étiquettes de fiabilité reposent sur des seuils heuristiques de MAPE.
 
-Pour la démonstration, tous les comptes du seed utilisent le mot de passe
-`ATNM-demo-2026!` :
+## 7. Collecte dynamique des annonces
 
-| Espace | Email |
-| --- | --- |
-| Candidat | `amina.demo@example.com` |
-| Recruteur (CVthèque et entreprises) | `recruteur.rif.demo@example.com` |
+`build_offres.py` construit un instantané depuis le CSV initial ; `collecte_offres.py` collecte, filtre, dédoublonne et fusionne les annonces avec le store historique. Les dates de première et dernière observation permettent de distinguer les nouveautés des annonces déjà connues.
 
-Les autres comptes candidats sont `youssef.demo@example.com`, `salma.demo@example.com`,
-`omar.demo@example.com` et `nour.demo@example.com`. Les deux autres comptes entreprise sont
-`recruteur.energie.demo@example.com` et `recruteur.logistique.demo@example.com`.
+Le workflow `.github/workflows/collecte-offres.yml` prévoit une exécution toutes les six heures et un déclenchement manuel. Il versionne les résultats modifiés lorsque les permissions GitHub le permettent. La disponibilité des sources reste variable : ReKrute est collecté automatiquement ; Emploi.ma a présenté un blocage HTTP 403 et ses imports non vérifiés sont archivés. Les annonces actives doivent être datées de 30 jours au maximum et observées lors de la dernière collecte réussie d’une source accessible. Les annonces anciennes datées sont retirées, celles non vérifiées ou sans date restent en archive. Le statut réel doit toujours être vérifié sur le site d’origine.
 
-### Créer le compte administrateur
+## 8. Base de données et sécurité
 
-```bash
-ATNM_ADMIN_PASSWORD='choisir-un-mot-de-passe-solide' npm run admin:create -- admin@exemple.ma
-```
+Les 11 migrations D1 construisent 12 tables applicatives : `utilisateurs`, `sessions`, `candidats`, `entreprises`, `offres`, `candidatures`, `contacts`, `journal`, `notifications`, `notification_config`, `jetons_auth`, `codes_recuperation_mfa`. R2 stocke les fichiers, notamment les CV.
 
-Sous **Windows PowerShell** :
+Mesures implémentées : PBKDF2-SHA256 (210 000 itérations et sel), sessions opaques hachées et révocables, cookies HttpOnly/SameSite, contrôle d’origine, requêtes SQL paramétrées, autorisations par rôle côté serveur, validation des fichiers PDF/DOCX, confirmation e-mail, récupération de mot de passe et MFA TOTP. La CVthèque repose sur le consentement ; l’accès aux CV est contrôlé et journalisé. La validation des entreprises est humaine, sans contrôle automatique de l’ICE contre un registre officiel.
 
-```powershell
-$env:ATNM_ADMIN_PASSWORD = "choisir-un-mot-de-passe-solide"
-npm run admin:create -- admin@exemple.ma
-```
+Les secrets sont exclus de Git. L’assistant transmet les messages et le contexte utile à un service IA externe ; ATNM ne conserve pas l’historique conversationnel. Les recommandations doivent être vérifiées. Ces mesures décrivent l’implémentation, non une certification de sécurité.
 
-### Notes pour Windows
-
-- Si PowerShell affiche « l'exécution de scripts est désactivée », exécuter une fois :
-  `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`
-  (ou utiliser `npm.cmd` / l'Invite de commandes).
-- Sous Windows, `npx` est un script `.cmd` : le script `scripts/creer-admin.mjs` doit appeler
-  `execFileSync` avec l'option `shell: process.platform === "win32"`.
-- Dans les commandes Python, remplacer `.venv/bin/python` par `.venv\Scripts\python`.
-
-### Régénérer les données (facultatif)
-
-```bash
-python3 -m venv .venv
-.venv/bin/pip install -r pipeline/requirements.txt
-
-.venv/bin/python pipeline/fetch_sources.py     # télécharge les fichiers officiels HCP + géométries
-.venv/bin/python pipeline/build_dataset.py     # produit dataset.json et provinces.geojson
-
-.venv/bin/python pipeline/build_offres.py      # depuis data_raw/offres_TTA_finales_extrait.csv
-.venv/bin/python pipeline/collecte_offres.py   # collecte ReKrute + fusion (à planifier, ex. cron)
-```
-
-`npm run data:offres` reconstruit un instantané à partir du CSV. Pour rafraîchir le flux fusionné,
-utiliser `npm run data:collecte`. Les annonces datées de plus de 30 jours sont supprimées du store;
-celles sans date ou non vérifiées sont gardées dans `offres_archivees` et exclues du total actif.
-
-`npm run data` enchaîne `fetch_sources.py` et `build_dataset.py` ; `npm run data:offres` et
-`npm run data:collecte` lancent les deux scripts d'offres. Sous Windows, ces scripts npm
-requièrent une commande `python3` disponible dans le `PATH`; sinon, lancer les scripts avec
-`.venv\Scripts\python` comme indiqué ci-dessus.
-
-## 4. Ce que fait l'application
-
-### Observatoire (lecture seule, fichiers statiques)
-
-| Écran | Contenu |
-| --- | --- |
-| Accueil | Présentation, chiffres clés, accès aux trois espaces |
-| Territoires & Analyses | Quatre onglets : carte & statistiques (indicateurs régionaux, carte, comparaisons et séries 2017-2025), compétences, réseau & formation régionale, prospectives |
-| Offres d'emploi | Deux onglets : offres du marché (collecte ReKrute / Emploi.ma) et offres publiées sur la plateforme par des entreprises vérifiées, avec filtres et dépôt de candidature |
-| Assistant ATNM | Chat flottant et page de conversation Gemini, recommandations issues des référentiels ATNM et diagnostic candidat avec confirmation avant enregistrement |
-
-### Plateforme de mise en relation
-
-Trois espaces reliés au même backend (Worker Cloudflare, base D1, stockage R2).
-
-| Espace | Accès | Fonctions |
-| --- | --- | --- |
-| Candidat | inscription libre, **sans condition de diplôme** | profil complet, CV PDF/DOCX facultatif, consentements, candidatures, sollicitations, métiers recommandés, suppression du compte |
-| Recruteur | après **vérification de l'entreprise** | publication d'offres et de stages, CVthèque consentie, demandes de contact, suivi des candidatures, tableau de bord |
-| Administration | compte provisionné côté serveur | vérification des entreprises, statistiques et gestion des rôles candidat/recruteur |
-
-La connexion administrative est indépendante (`/admin/login`) et le tableau de bord est servi
-sur `/admin/dashboard`. Les comptes candidat (`candidat` dans la base), entreprise (`recruteur`)
-et administrateur (`admin`) conservent les rôles déjà utilisés par le projet. Un compte admin ne
-peut être créé ni modifié depuis l'interface : utilisez `npm run admin:create`.
-
-L'ancien espace « investisseur » a été supprimé : la migration `0002` convertit ses comptes
-éventuels en comptes candidats, sans consentement implicite.
-
-### Assistant ATNM — Gemini
-
-L'assistant appelle Gemini uniquement depuis le Worker. Avant chaque conversation, l'utilisateur
-doit cocher son accord : les messages, le jeu de données territorial public complet et les
-informations de diagnostic sont envoyés à Gemini. Pour un recruteur connecté, le Worker ajoute
-également la fiche synthétique de sa propre entreprise, ses offres publiées et le nombre agrégé de
-candidatures, sans coordonnées ni identifiants légaux. ATNM ne conserve pas l'historique de la
-conversation. Le diagnostic ne modifie le profil D1 qu'après confirmation explicite par un
-candidat connecté.
-
-Les réponses peuvent s'appuyer sur les séries HCP, provinces, projections, secteurs, compétences,
-métiers, formations, sources et limites du fichier territorial, ainsi que les offres vérifiées et
-non expirées de D1 et l'instantané ReKrute / Emploi.ma. L'assistant doit préciser les années,
-territoires et sources des indicateurs, distinguer les projections des observations et signaler
-les limites. Les annonces de marché peuvent être périmées; le site source reste la référence. Le
-Worker filtre les identifiants retournés par le modèle pour n'afficher que les éléments réellement
-transmis dans le contexte.
-
-Pour obtenir une clé Gemini, créer une clé API dans Google AI Studio. Pour le développement
-local, créer ou modifier `worker/.dev.vars` (ce fichier est ignoré par Git) :
+## 9. Organisation du dépôt
 
 ```text
-GEMINI_API_KEY=votre-cle-api
+atnm-donnees/    paquet autonome de données et documentation
+ data_raw/       fichiers sources, registre, CSV et store d’annonces
+ pipeline/       acquisition, préparation, projections, collecte et tests
+ public/data/    dataset.json, provinces.geojson, offres_marche.json
+ public/images/  ressources visuelles de l’application
+ src/            interface React, vues, composants, API et sessions
+ shared/         éléments partagés
+ worker/         API, migrations D1, seed local et configuration Wrangler
+ scripts/        provisionnement administrateur
+ .github/        automatisation de collecte
+ docs/images/    illustrations et captures de documentation
 ```
 
-Pour un déploiement Cloudflare, configurer la clé comme secret avec
-`npx wrangler secret put GEMINI_API_KEY --config worker/wrangler.jsonc`. Le modèle configuré
-est `gemini-3.5-flash-lite`; le Worker limite chaque adresse IP à 10 requêtes par minute. Une clé
-valide et un quota Gemini disponible sont nécessaires; le Worker signale les erreurs de clé,
-de quota et de disponibilité, sans simuler de réponse.
+## 10. Installation et lancement local
 
-La dictée utilise les fonctions du navigateur; le navigateur peut transmettre l'audio à son
-propre service de reconnaissance. La lecture en arabe et en darija appelle séparément le modèle
-`gemini-3.8-flash-tts` avec la voix `Kore`; ces lectures utilisent le quota Gemini. Les réponses
-françaises utilisent la synthèse vocale du navigateur. L'offre gratuite Gemini peut utiliser
-les contenus envoyés pour améliorer les produits Google; l'interface en informe l'utilisateur
-avant tout envoi.
+Prérequis : Node.js 20 ou supérieur, npm, Git ; Python 3 pour les pipelines. Les fichiers générés sont fournis : leur régénération n’est pas nécessaire pour lancer l’application.
 
-### Règles appliquées
-
-- **Consentement explicite** : un profil n'entre dans la CVthèque que si le candidat l'a
-  autorisé. Email et téléphone sont deux autorisations distinctes, révocables à tout moment.
-- **Vérification préalable** : une entreprise non vérifiée ne publie pas d'offre et ne consulte
-  pas de profil (refus 403 explicite, avec le statut renvoyé).
-- **CV** : consultable par le candidat, et par un recruteur uniquement après une candidature à
-  l'une de ses offres. Chaque consultation est journalisée.
-- **Sécurité** : PBKDF2-SHA256 (210 000 itérations, sel par compte), sessions opaques dont seul
-  le SHA-256 est stocké, cookie `HttpOnly`/`SameSite=Lax`, contrôle d'origine sur les mutations,
-  requêtes SQL paramétrées, refus des fichiers autres que PDF/DOCX (signature vérifiée).
-- **Droits** : retrait du consentement immédiat, suppression définitive du compte, du CV et des
-  candidatures sur simple demande.
-- **Administration** : toutes les routes admin vérifient l'authentification et le rôle côté
-  Worker. Les rôles administrateur ne sont pas modifiables depuis l'interface ; les changements
-  de rôle candidat/recruteur sont tracés dans la table `journal`.
-
-L'identifiant légal (ICE) déclaré à l'inscription n'est pas vérifié automatiquement : la
-validation est une décision humaine de l'administration.
-
-**Aucun rôle privilégié n'est attribué à l'inscription**, quel que soit l'email utilisé. Le
-premier compte administrateur est créé par provisionnement direct en base (voir § 3, option
-`--remote` pour viser la base distante). Seul le hachage PBKDF2 du mot de passe est inséré ;
-sans `ATNM_ADMIN_PASSWORD`, le script génère un mot de passe aléatoire et l'affiche une seule
-fois.
-
-### Consulter la base locale
-
-```bash
-npx wrangler d1 execute atnm --local --config worker/wrangler.jsonc --command "SELECT role, email, cree_le FROM utilisateurs"
+```powershell
+git clone https://github.com/sarahadi736/HCP-Datathon.git
+cd HCP-Datathon
+npm.cmd ci
+npm.cmd run build
+npm.cmd run db:local
 ```
 
-Les tables sont : `utilisateurs`, `sessions`, `candidats`, `entreprises`, `offres`,
-`candidatures`, `contacts`, `journal`. Sous Windows PowerShell, utiliser `npx.cmd`. La base
-locale est stockée dans `worker/.wrangler/state/` ; la supprimer puis relancer `npm run db:local`
-la remet à zéro.
+Configurer localement `worker/.dev.vars` sans le publier :
 
-## 5. Méthodes
-
-- **Lecture directe** des XLSX du HCP : les taux publiés ne sont ni lissés ni interpolés.
-- **Agrégat régional** = moyenne des taux pondérée par la population légale de chaque province.
-- **Projection** = régression linéaire sur les années observées, intervalle à 95 % (t de Student,
-  variance de prédiction complète).
-- **Backtest** strictement chronologique : apprentissage 2017-2023, test 2024-2025, comparaison
-  à une prévision naïve (dernière valeur connue). Le gain du modèle est affiché même lorsqu'il
-  est négatif : sur des taux d'enquête, la persistance bat souvent la tendance linéaire.
-- **Référentiel métiers** : nomenclature de travail, volontairement non quantifiée.
-- **Offres du marché** : collecte d'annonces publiques, dédoublonnage par identifiant, date de
-  première et de dernière vue conservées.
-
-## 6. Limites
-
-- Taux d'enquête : estimations avec intervalle de confiance ; les écarts de quelques dixièmes
-  de point ne sont pas significatifs.
-- Population : photographie au 1er septembre 2024, non une série annuelle.
-- Deux années de test seulement : la mesure d'erreur est grossière, et la colonne de fiabilité
-  des projections repose sur le MAPE seul alors que la plupart des séries font moins bien que la
-  prévision naïve.
-- Les offres ReKrute/Emploi.ma sont un échantillon d'annonces à une date donnée, non vérifié,
-  non exhaustif et non représentatif de l'ensemble du marché. La collecte Emploi.ma est bloquée.
-- Absence des offres ANAPEC et des capacités de formation OFPPT : le rapprochement offre/demande
-  du cahier des charges reste à construire avec ces organismes.
-- Fahs-Anjra ne figure pas dans le fichier de chômage du HCP : la province apparaît sans taux
-  plutôt qu'avec une valeur estimée.
-- Les candidats et recruteurs reçoivent des notifications persistantes dans leur espace pour les
-  changements de candidature, prises de contact, nouvelles offres correspondantes, nouvelles
-  candidatures et rappels d'expiration. Les emails transactionnels ne sont pas configurés ; les
-  notifications sont donc uniquement visibles dans l'application.
-- L'ICE n'est pas contrôlé contre un registre officiel, et les offres publiées sur la plateforme
-  ne font l'objet d'aucune modération automatique : la vérification de l'entreprise est une
-  décision humaine.
-- Le module de questionnaire de compétences (`src/survey.ts`) n'est plus relié à l'interface :
-  aucune couverture déclarée par compétence n'est affichée.
-
-## 7. Structure
-
-```
-data_raw/               fichiers officiels téléchargés + sources.json (URL, licence, SHA-256)
-                        + offres_store.json, offres_TTA_finales_extrait.csv (offres du marché)
-pipeline/
-  fetch_sources.py      acquisition et empreinte des fichiers officiels
-  build_dataset.py      lecture, contrôle, agrégation, projection → public/data/
-  build_offres.py       construction de offres_marche.json depuis l'extraction brute
-  collecte_offres.py    collecte ReKrute / Emploi.ma et fusion (planifiable)
-  taxonomy.py           provinces, secteurs, métiers, compétences, organismes
-scripts/
-  creer-admin.mjs       création du premier compte administrateur
-worker/
-  migrations/           schéma D1 (0001_init, 0002_suppression_espace_investisseur)
-  src/index.ts          API : authentification, espaces candidat/recruteur/admin, agrégats
-  src/auth.ts           PBKDF2, sessions hachées
-  src/http.ts           validation, cookies, contrôle d'origine
-  wrangler.jsonc        bindings D1/R2/assets pour le développement local
-  deploy.json           manifest de déploiement (bundle esbuild + assets Vite)
-src/
-  App.tsx               coque, navigation, bandeau de provenance, routage des espaces
-  api.ts                client typé de l'API
-  session.tsx           contexte de session (compte courant, profil, entreprise)
-  data.ts               types et accès aux données territoriales et aux offres du marché
-  survey.ts             module de questionnaire (non relié à l'interface)
-  components/           carte Leaflet, primitives d'interface
-  views/                Accueil, Territoires (carte, compétences, réseau, prospectives), Offres,
-                        ConnexionCandidat/Recruteur/Admin, EspaceCandidat, EspaceRecruteur,
-                        EspaceAdmin
-public/data/            dataset.json, provinces.geojson, offres_marche.json (générés)
+```dotenv
+GEMINI_API_KEY=VOTRE_CLE
+RESEND_API_KEY=VOTRE_CLE
+EMAIL_FROM=ADRESSE_EXPEDITRICE_VERIFIEE
+MFA_ENCRYPTION_KEY=VOTRE_CLE_BASE64
 ```
 
-## 8. Suite du projet
+La clé MFA doit représenter exactement 32 octets aléatoires encodés en Base64 ; la conserver en sécurité. Les services externes nécessitent des identifiants et quotas valides. Ne jamais remplacer une clé MFA existante sans procédure de migration.
 
-1. Convention d'accès aux offres ANAPEC (volume, intitulés, compétences) et aux capacités OFPPT.
-2. Autorisation ou API pour fiabiliser la collecte Emploi.ma (aujourd'hui bloquée en 403).
-3. Enrichissement du référentiel métiers par les nomenclatures officielles.
-4. Passage à l'échelle nationale sur les mêmes fichiers provinciaux.
-5. Module de mise en relation individuelle renforcé, sur base légale explicite (loi 09-08), avec
-   notifications par email.
+Ouvrir deux terminaux :
+
+```powershell
+# Terminal 1 — API locale, port 8787
+npm.cmd run dev:api
+```
+
+```powershell
+# Terminal 2 — interface, port 3000
+npm.cmd run dev
+```
+
+Accès : http://localhost:3000. Contrôle API : http://localhost:8787/api/sante. Sans API, les comptes et les fonctions de recrutement ne sont pas disponibles. Sous macOS/Linux, utiliser `npm` au lieu de `npm.cmd`.
+
+### Démonstration et administration
+
+`npm.cmd run db:seed:local` charge les exemples fictifs sur une base locale de démonstration uniquement. Ne jamais exécuter ce seed en production. Créer l’administrateur via `npm.cmd run admin:create -- admin@exemple.ma` avec un mot de passe robuste fourni par variable d’environnement `ATNM_ADMIN_PASSWORD` ou généré par le script. La connexion administrative se trouve à `/admin/login`.
+
+### Régénérer les données sous Windows
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r pipeline/requirements.txt
+.\.venv\Scripts\python.exe pipeline/fetch_sources.py
+.\.venv\Scripts\python.exe pipeline/build_dataset.py
+```
+
+Utiliser `--force` sur `fetch_sources.py` pour retélécharger les sources mises en cache. Pour les annonces :
+
+```powershell
+.\.venv\Scripts\python.exe pipeline/build_offres.py
+.\.venv\Scripts\python.exe pipeline/collecte_offres.py
+```
+
+La première commande reconstruit l’instantané CSV ; la seconde actualise le flux fusionné. Elles modifient les fichiers générés : utiliser une copie de travail pour les essais. Sous Linux/macOS, utiliser `python3 -m venv .venv` et `.venv/bin/python`.
+
+### Déploiement
+
+Le projet prévoit Cloudflare Workers, D1 et R2. Pour un environnement distant, configurer le véritable identifiant D1, le bucket R2 et les secrets via Wrangler, puis appliquer les migrations distantes après sauvegarde et validation. `npm.cmd run build:worker` est un dry-run, pas un déploiement. Aucun environnement distant n’est attesté par ce document.
+
+## 11. Vérifications réalisées
+
+| Contrôle | Résultat observé lors de la révision |
+|---|---|
+| Compilation TypeScript et Vite | Réussie ; avertissement de taille du bundle restant |
+| Compilation Worker (dry-run) | Réussie |
+| Audit npm après correction | 0 vulnérabilité signalée à la date du test |
+| Tests Python de collecte | 5 tests réussis |
+| Migrations D1 sur base temporaire | 11/11 réussies |
+| Clés étrangères D1 | Aucune violation signalée |
+| Reproduction des données statistiques | JSON et GeoJSON identiques sémantiquement, hors date de génération du dataset |
+| Schéma autonome du paquet | 12 tables vides, structure et intégrité SQLite vérifiées |
+| Archive de données finale | Intégrité ZIP et empreintes SHA-256 validées |
+| Interface locale | Navigation et principales fonctions vérifiées par l’équipe |
+
+Commandes de contrôle :
+
+```powershell
+npm.cmd run build
+npm.cmd run build:worker
+npm.cmd audit
+.\.venv\Scripts\python.exe -m unittest discover -s pipeline -p "test*.py" -v
+```
+
+Les résultats ne constituent pas une couverture exhaustive des parcours, des permissions ou de la production. Les anciens fichiers de test d’authentification ont été retirés du suivi Git ; leur présence historique nécessite une vérification des éventuels secrets exposés et une rotation si nécessaire. L’assistant dépend de la disponibilité du fournisseur externe.
+
+## 12. Jeu de données livré
+
+Archive de remise : `ATNM-Jeu-de-donnees-Final.zip` (livrée séparément du code). Le dossier `atnm-donnees/` regroupe les sources brutes (`brut/`), données consolidées (`consolide/`), exports tabulaires (`csv/`), instantané des offres (`offres/`), scripts (`pipeline/`), schéma SQL sans enregistrements (`schema/`), documentation et manifeste SHA-256. Voir [README-DONNEES.md](atnm-donnees/README-DONNEES.md).
+
+Le paquet ne doit contenir ni base de comptes réelle, ni CV, ni secrets. Les offres sont un instantané daté ; leur nombre actif évolue indépendamment du paquet livré.
+
+## 13. Limites et perspectives
+
+- Les agrégats pondérés par la population totale ne reproduisent pas exactement les taux officiels régionaux, dont les dénominateurs sont la population active ou en âge de travailler.
+- Les séries d’enquête comportent des incertitudes ; Fahs-Anjra ne dispose pas de taux de chômage dans le fichier utilisé. Aucune imputation artificielle n’est réalisée.
+- Le faible historique, deux observations de test et les ruptures économiques limitent la portée des extrapolations. Comparer à des modèles naïfs et enrichir le backtest avant tout usage décisionnel fort.
+- Les annonces collectées ne sont ni exhaustives ni représentatives. Les données ouvertes ANAPEC et les capacités OFPPT détaillées manquent dans les sources identifiées.
+- Enrichir les nomenclatures, obtenir des accès autorisés aux données d’emploi et de formation, améliorer la couverture des tests, les traductions, les performances du bundle et la validation en production.
+
+## 14. Équipe et concours
+
+**TRYNOVA**
+
+| Membre | Rôle |
+|---|---|
+| Nouhaila Ghoulam | Membre de l’équipe |
+| Sara Hadi | Membre de l’équipe |
+| Insaf Fergani | Membre de l’équipe |
+| Dr. Otman AGHZOUT | Encadrant académique |
+
+Projet présenté dans le cadre du **Datathon Data-Territoires — édition 2026**, « Innover par la donnée au service des territoires ». Le concours demande un jeu de données, un dépôt de code documenté, un rapport méthodologique de 5 à 10 pages et un support de présentation. Ce README documente le dépôt et ne remplace pas le rapport d’analyse.
+
+**Dépôt :** https://github.com/sarahadi736/HCP-Datathon
+
+**Sources institutionnelles :** [HCP](https://www.hcp.ma/), [Portail Open Data Maroc](https://data.gov.ma/), [geoBoundaries](https://www.geoboundaries.org/).
