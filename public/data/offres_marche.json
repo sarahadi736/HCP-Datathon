@@ -8,7 +8,7 @@
    }
   ],
   "nb_offres": 6,
-  "nb_archivees": 4,
+  "nb_archivees": 3,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
   "limites": "Les annonces datées de plus de 30 jours sont supprimées. Les annonces sans date ou non vérifiées sont archivées et exclues du total actif.",
@@ -16,7 +16,7 @@
    "ReKrute": "OK",
    "Emploi.ma": "collecte automatique bloquée (HTTP 403)"
   },
-  "nouvelles": 1
+  "nouvelles": 3
  },
  "agregats": {
   "par_source": [
@@ -28,67 +28,91 @@
   "par_ville": [
    {
     "libelle": "Tanger",
-    "nb": 3
+    "nb": 2
    },
    {
-    "libelle": "Ouezzane",
+    "libelle": "Al Hoceima",
     "nb": 1
    },
    {
-    "libelle": "TANGER",
+    "libelle": "Ouezzane",
     "nb": 1
    },
    {
     "libelle": "Tetouan",
-    "nb": 1
-   }
-  ],
-  "par_province": [
-   {
-    "libelle": "Tanger-Assilah",
-    "nb": 4
-   },
-   {
-    "libelle": "Ouezzane",
     "nb": 1
    },
    {
     "libelle": "Tétouan",
     "nb": 1
    }
+  ],
+  "par_province": [
+   {
+    "libelle": "Tanger-Assilah",
+    "nb": 2
+   },
+   {
+    "libelle": "Tétouan",
+    "nb": 2
+   },
+   {
+    "libelle": "Al Hoceïma",
+    "nb": 1
+   },
+   {
+    "libelle": "Ouezzane",
+    "nb": 1
+   }
   ]
  },
  "offres": [
   {
-   "id": "RK_189124",
-   "titre": "Conseiller clientèle (H/F) - Tanger",
-   "entreprise": "Attijariwafa Bank",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
+   "id": "RK_189301",
+   "titre": "Assistante RH",
+   "entreprise": "Akdital",
+   "ville": "Tétouan",
+   "province": "Tétouan",
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-conseiller-clientele-hf---tanger-recrutement-attijariwafa-bank-tanger-189124.html",
-   "date_publication": "30/11/2026",
-   "premiere_vue": "2026-12-01",
+   "url": "https://www.rekrute.com/offre-emploi-assistante-rh-recrutement-akdital-tetouan-189301.html",
+   "date_publication": "04/12/2026",
+   "premiere_vue": "2026-12-04",
    "derniere_vue": "2026-12-04",
    "origine": "collecte",
-   "nouvelle_collecte": false,
+   "nouvelle_collecte": true,
    "vue_derniere_collecte": true
   },
   {
-   "id": "OFFER_0002",
-   "titre": "Chargé(e) d’administration du personnel (RH)",
-   "entreprise": "Groupe VILAVI",
+   "id": "RK_189296",
+   "titre": "Techniciens Laboratoire (Analyses médicales)",
+   "entreprise": "Akdital",
+   "ville": "Al Hoceima",
+   "province": "Al Hoceïma",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-techniciens-laboratoire-analyses-medicales-recrutement-akdital-al-hoceima-189296.html",
+   "date_publication": "04/12/2026",
+   "premiere_vue": "2026-12-04",
+   "derniere_vue": "2026-12-04",
+   "origine": "collecte",
+   "nouvelle_collecte": true,
+   "vue_derniere_collecte": true
+  },
+  {
+   "id": "RK_189285",
+   "titre": "Infirmier de travail",
+   "entreprise": "Somagec",
    "ville": "Tanger",
    "province": "Tanger-Assilah",
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "ReKrute",
-   "url": "https://www.rekrute.com/fr/offre-emploi-chargee-dadministration-du-personnel-rh-recrutement-groupe-vilavi-tanger-187415.html",
-   "origine": "import",
+   "url": "https://www.rekrute.com/offre-emploi-infirmier-de-travail-recrutement-somagec-tanger-189285.html",
+   "date_publication": "04/12/2026",
+   "premiere_vue": "2026-12-04",
    "derniere_vue": "2026-12-04",
-   "premiere_vue": "2026-12-01",
-   "date_publication": "30/11/2026",
-   "nouvelle_collecte": false,
+   "origine": "collecte",
+   "nouvelle_collecte": true,
    "vue_derniere_collecte": true
   },
   {
@@ -104,7 +128,7 @@
    "premiere_vue": "2026-12-04",
    "derniere_vue": "2026-12-04",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -138,6 +162,42 @@
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
+  }
+ ],
+ "offres_archivees": [
+  {
+   "id": "RK_189124",
+   "titre": "Conseiller clientèle (H/F) - Tanger",
+   "entreprise": "Attijariwafa Bank",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-conseiller-clientele-hf---tanger-recrutement-attijariwafa-bank-tanger-189124.html",
+   "date_publication": "30/11/2026",
+   "premiere_vue": "2026-12-01",
+   "derniere_vue": "2026-12-04",
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
+  },
+  {
+   "id": "OFFER_0002",
+   "titre": "Chargé(e) d’administration du personnel (RH)",
+   "entreprise": "Groupe VILAVI",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/fr/offre-emploi-chargee-dadministration-du-personnel-rh-recrutement-groupe-vilavi-tanger-187415.html",
+   "origine": "import",
+   "derniere_vue": "2026-12-04",
+   "premiere_vue": "2026-12-01",
+   "date_publication": "30/11/2026",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_188725",
@@ -151,75 +211,6 @@
    "date_publication": "01/12/2026",
    "premiere_vue": "2026-12-02",
    "derniere_vue": "2026-12-04",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
-  }
- ],
- "offres_archivees": [
-  {
-   "id": "RK_189123",
-   "titre": "Conseiller clientèle (H/F) - Tétouan / Oued Laou",
-   "entreprise": "Attijariwafa Bank",
-   "ville": "Tétouan",
-   "province": "Tétouan",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-conseiller-clientele-hf---tetouan-oued-laou-recrutement-attijariwafa-bank-tetouan-189123.html",
-   "date_publication": "30/11/2026",
-   "premiere_vue": "2026-12-01",
-   "derniere_vue": "2026-12-03",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  },
-  {
-   "id": "RK_189122",
-   "titre": "Conseiller clientèle (H/F) - Tétouan / Al Houceima",
-   "entreprise": "Attijariwafa Bank",
-   "ville": "Tétouan",
-   "province": "Tétouan",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-conseiller-clientele-hf---tetouan-al-houceima-recrutement-attijariwafa-bank-tetouan-189122.html",
-   "date_publication": "30/11/2026",
-   "premiere_vue": "2026-12-01",
-   "derniere_vue": "2026-12-03",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  },
-  {
-   "id": "RK_189121",
-   "titre": "Gestionnaire Clientèle (H/F) - Tétouan / Al Houceima",
-   "entreprise": "Attijariwafa Bank",
-   "ville": "Tétouan",
-   "province": "Tétouan",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-gestionnaire-clientele-hf---tetouan-al-houceima-recrutement-attijariwafa-bank-tetouan-189121.html",
-   "date_publication": "30/11/2026",
-   "premiere_vue": "2026-12-01",
-   "derniere_vue": "2026-12-03",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  },
-  {
-   "id": "RK_189120",
-   "titre": "Gestionnaire Clientèle (H/F) - Tanger",
-   "entreprise": "Attijariwafa Bank",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-gestionnaire-clientele-hf---tanger-recrutement-attijariwafa-bank-tanger-189120.html",
-   "date_publication": "30/11/2026",
-   "premiere_vue": "2026-12-01",
-   "derniere_vue": "2026-12-03",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": false,
