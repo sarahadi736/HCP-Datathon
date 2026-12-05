@@ -1,6 +1,6 @@
 {
  "meta": {
-  "collecte_le": "2026-12-04",
+  "collecte_le": "2026-12-05",
   "sources": [
    {
     "libelle": "ReKrute",
@@ -8,7 +8,7 @@
    }
   ],
   "nb_offres": 6,
-  "nb_archivees": 3,
+  "nb_archivees": 0,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
   "limites": "Les annonces datées de plus de 30 jours sont supprimées. Les annonces sans date ou non vérifiées sont archivées et exclues du total actif.",
@@ -16,7 +16,7 @@
    "ReKrute": "OK",
    "Emploi.ma": "collecte automatique bloquée (HTTP 403)"
   },
-  "nouvelles": 3
+  "nouvelles": 0
  },
  "agregats": {
   "par_source": [
@@ -78,9 +78,9 @@
    "url": "https://www.rekrute.com/offre-emploi-assistante-rh-recrutement-akdital-tetouan-189301.html",
    "date_publication": "04/12/2026",
    "premiere_vue": "2026-12-04",
-   "derniere_vue": "2026-12-04",
+   "derniere_vue": "2026-12-05",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -94,9 +94,9 @@
    "url": "https://www.rekrute.com/offre-emploi-techniciens-laboratoire-analyses-medicales-recrutement-akdital-al-hoceima-189296.html",
    "date_publication": "04/12/2026",
    "premiere_vue": "2026-12-04",
-   "derniere_vue": "2026-12-04",
+   "derniere_vue": "2026-12-05",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -110,9 +110,9 @@
    "url": "https://www.rekrute.com/offre-emploi-infirmier-de-travail-recrutement-somagec-tanger-189285.html",
    "date_publication": "04/12/2026",
    "premiere_vue": "2026-12-04",
-   "derniere_vue": "2026-12-04",
+   "derniere_vue": "2026-12-05",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -126,7 +126,7 @@
    "url": "https://www.rekrute.com/offre-emploi-gestionnaire-clientele-hf---ouezzane-recrutement-attijariwafa-bank-ouezzane-189274.html",
    "date_publication": "03/12/2026",
    "premiere_vue": "2026-12-04",
-   "derniere_vue": "2026-12-04",
+   "derniere_vue": "2026-12-05",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -142,7 +142,7 @@
    "url": "https://www.rekrute.com/offre-emploi-chargees-daffaires-entreprises-recrutement-cih-bank-tanger-189169.html",
    "date_publication": "01/12/2026",
    "premiere_vue": "2026-12-02",
-   "derniere_vue": "2026-12-04",
+   "derniere_vue": "2026-12-05",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -158,63 +158,11 @@
    "url": "https://www.rekrute.com/offre-emploi-approvisionneur-confirme-recrutement-alten-maroc-tetouan-189161.html",
    "date_publication": "01/12/2026",
    "premiere_vue": "2026-12-02",
-   "derniere_vue": "2026-12-04",
+   "derniere_vue": "2026-12-05",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   }
  ],
- "offres_archivees": [
-  {
-   "id": "RK_189124",
-   "titre": "Conseiller clientèle (H/F) - Tanger",
-   "entreprise": "Attijariwafa Bank",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-conseiller-clientele-hf---tanger-recrutement-attijariwafa-bank-tanger-189124.html",
-   "date_publication": "30/11/2026",
-   "premiere_vue": "2026-12-01",
-   "derniere_vue": "2026-12-04",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  },
-  {
-   "id": "OFFER_0002",
-   "titre": "Chargé(e) d’administration du personnel (RH)",
-   "entreprise": "Groupe VILAVI",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/fr/offre-emploi-chargee-dadministration-du-personnel-rh-recrutement-groupe-vilavi-tanger-187415.html",
-   "origine": "import",
-   "derniere_vue": "2026-12-04",
-   "premiere_vue": "2026-12-01",
-   "date_publication": "30/11/2026",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  },
-  {
-   "id": "RK_188725",
-   "titre": "Responsable service formation en Assurance (H/F) Tanger",
-   "entreprise": "Groupe Vilavi",
-   "ville": "TANGER",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-responsable-service-formation-en-assurance-hf-tanger-recrutement-groupe-vilavi-tanger-188725.html",
-   "date_publication": "01/12/2026",
-   "premiere_vue": "2026-12-02",
-   "derniere_vue": "2026-12-04",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  }
- ]
+ "offres_archivees": []
 }
