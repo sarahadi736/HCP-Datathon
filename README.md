@@ -3,7 +3,7 @@
 **L’intelligence territoriale au service des talents, des entreprises et de l’entrepreneuriat.**
 
 > Datathon Data-Territoires 2026 — « Innover par la donnée au service des territoires »  
-> Équipe **TRYNOVA** · Encadrement : **Dr. Otman AGHZOUT**
+> Équipe **TRYNOVA** · Encadrement : **Pr.Dr. Otman AGHZOUT**
 
 ![Accueil ATNM](docs/images/accueil.png)
 
@@ -178,6 +178,399 @@ atnm-donnees/    paquet autonome de données et documentation
 ```
 
 ## 10. Installation et lancement local
+
+### Guide d'installation pour l'encadrant, le jury et les nouveaux utilisateurs
+
+Ce guide permet d'installer, de lancer et de tester la plateforme ATNM sur un nouvel ordinateur, sans modifier le code source ni régénérer les données.
+
+Le projet peut être exécuté localement depuis le dépôt GitHub ou depuis une archive ZIP fournie par l'équipe TRYNOVA.
+
+### 10.1. Prérequis logiciels
+
+| Logiciel | Utilité | Installation |
+|---|---|---|
+| Node.js (22 LTS ou 24 LTS recommandé) | Exécution de l'application | Obligatoire |
+| npm | Installation des dépendances | Inclus avec Node.js |
+| Git | Récupération du projet depuis GitHub | Obligatoire uniquement pour le clonage |
+| Visual Studio Code | Consultation du code et utilisation du terminal | Recommandé |
+| Python 3 | Régénération des données et exécution du pipeline | Facultatif |
+| Navigateur web | Consultation de la plateforme | Obligatoire |
+| Connexion Internet | Installation des dépendances et accès aux services externes | Nécessaire |
+
+Il n'est pas nécessaire d'installer manuellement React, TypeScript, Vite, Wrangler, Leaflet ou SQLite. Les dépendances nécessaires sont installées automatiquement avec npm.
+
+Aucun compte Cloudflare ni serveur de base de données externe n'est nécessaire pour le lancement local prévu.
+
+### 10.2. Installation des logiciels sous Windows
+
+Ouvrir PowerShell et exécuter les commandes suivantes pour installer les logiciels manquants avec Winget.
+
+**Installation de Node.js LTS :**
+
+```powershell
+winget install --id OpenJS.NodeJS.LTS -e
+```
+
+**Installation de Git :**
+
+```powershell
+winget install --id Git.Git -e
+```
+
+**Installation de Visual Studio Code (facultatif) :**
+
+```powershell
+winget install --id Microsoft.VisualStudioCode -e
+```
+
+Si Winget n'est pas disponible, les logiciels peuvent être téléchargés depuis leurs sites officiels :
+
+- Node.js : https://nodejs.org/
+- Git : https://git-scm.com/downloads
+- Visual Studio Code : https://code.visualstudio.com/
+- Python : https://www.python.org/downloads/
+
+Après l'installation, fermer puis rouvrir le terminal.
+
+### 10.3. Vérification des installations
+
+Exécuter les commandes suivantes dans PowerShell :
+
+```powershell
+node --version
+npm.cmd --version
+git --version
+```
+
+Chaque commande doit afficher la version du logiciel correspondant.
+
+Git n'est pas nécessaire si le projet est fourni sous forme d'archive ZIP.
+
+Python est facultatif pour l'utilisation de la plateforme avec les données déjà générées. Pour vérifier son installation si nécessaire :
+
+```powershell
+python --version
+```
+
+### 10.4. Récupération du projet
+
+Deux méthodes sont possibles.
+
+#### Méthode A — Depuis GitHub
+
+Dépôt officiel du projet :
+
+https://github.com/sarahadi736/HCP-Datathon
+
+Ouvrir PowerShell dans le dossier où le projet doit être installé, puis exécuter :
+
+```powershell
+git clone https://github.com/sarahadi736/HCP-Datathon.git
+cd HCP-Datathon
+```
+
+Si le dépôt est privé, un accès autorisé par l'équipe TRYNOVA est nécessaire.
+
+Pour récupérer les modifications ultérieures sur une copie Git existante :
+
+```powershell
+git pull --ff-only origin main
+```
+
+#### Méthode B — Depuis l'archive ZIP
+
+1. Télécharger l'archive `ATNM-jury.zip` fournie par l'équipe.
+2. Extraire entièrement son contenu dans un dossier local.
+3. Ouvrir le dossier extrait avec Visual Studio Code ou PowerShell.
+4. Se placer à la racine du projet, dans le dossier contenant `package.json`.
+
+Si Visual Studio Code est installé, le dossier courant peut être ouvert avec :
+
+```powershell
+code .
+```
+
+Vérifier que le terminal se trouve à la racine du projet :
+
+```powershell
+Test-Path package.json
+```
+
+Résultat attendu :
+
+```text
+True
+```
+
+### 10.5. Installation des dépendances
+
+Depuis la racine du projet, exécuter :
+
+```powershell
+npm.cmd ci
+```
+
+Cette commande installe les dépendances JavaScript et TypeScript nécessaires au frontend et au backend, conformément au fichier `package-lock.json`.
+
+Une connexion Internet est nécessaire pendant cette installation.
+
+Le dossier `node_modules` est généré automatiquement.
+
+### 10.6. Configuration de l'assistant intelligent ATLAS
+
+L'assistant ATLAS utilise l'API Gemini via le backend Cloudflare Workers.
+
+Pour des raisons de sécurité, la clé API n'est pas incluse dans le dépôt GitHub ni dans l'archive ZIP.
+
+L'équipe TRYNOVA fournit séparément le fichier confidentiel `.dev.vars`, déjà configuré.
+
+Placer ce fichier dans le dossier `worker/` du projet.
+
+La structure attendue est la suivante :
+
+```text
+HCP-Datathon/
+├── public/
+├── src/
+├── scripts/
+├── worker/
+│   ├── src/
+│   ├── migrations/
+│   ├── seeds/
+│   ├── .dev.vars
+│   ├── .dev.vars.example
+│   └── wrangler.jsonc
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+Le fichier `.dev.vars.example` est uniquement un modèle sans clé API. Il ne doit pas être confondu avec le fichier confidentiel `.dev.vars`.
+
+**Vérification de la présence du fichier :**
+
+```powershell
+Test-Path worker/.dev.vars
+```
+
+Résultat attendu :
+
+```text
+True
+```
+
+**Vérification de la présence d'une valeur Gemini sans afficher la clé API :**
+
+```powershell
+$hasKey = [bool](Get-Content worker/.dev.vars | Where-Object { $_ -match '^\s*GEMINI_API_KEY\s*=\s*\S+' })
+Write-Output "Cle Gemini presente : $hasKey"
+```
+
+Résultat attendu :
+
+```text
+Cle Gemini presente : True
+```
+
+L'utilisateur n'a pas besoin de créer un compte Gemini ni de générer sa propre clé API.
+
+Le fichier confidentiel ne doit jamais être publié sur GitHub ou partagé publiquement.
+
+La clé commune est réservée aux personnes autorisées. Les utilisateurs de cette clé partagent le quota associé.
+
+### 10.7. Lancement de la plateforme ATNM
+
+Depuis la racine du projet, exécuter :
+
+```powershell
+npm.cmd run dev:local
+```
+
+Cette commande automatise :
+
+- La vérification de la configuration Gemini.
+- L'application des migrations de la base de données D1 locale.
+- Le démarrage du backend Cloudflare Workers.
+- Le démarrage du frontend React/Vite.
+
+Il n'est pas nécessaire de démarrer séparément le frontend et le backend.
+
+Attendre que les deux serveurs soient opérationnels avant d'accéder à la plateforme.
+
+### 10.8. Accès à la plateforme
+
+Ouvrir un navigateur web et accéder aux adresses suivantes :
+
+| Service | Adresse |
+|---|---|
+| Plateforme ATNM | http://localhost:3000 |
+| Backend API | http://localhost:8787 |
+| Vérification de l'API | http://localhost:8787/api/sante |
+| Administration | http://localhost:3000/admin/login |
+
+Les serveurs doivent rester actifs dans le terminal pendant toute la durée de l'utilisation.
+
+L'espace administration nécessite un compte administrateur autorisé.
+
+### 10.9. Chargement des données fictives de démonstration (facultatif)
+
+Après l'initialisation de la base locale, ouvrir un deuxième terminal à la racine du projet et exécuter :
+
+```powershell
+npm.cmd run db:seed:local
+```
+
+Cette commande charge les exemples fictifs prévus pour la démonstration des fonctionnalités de la plateforme.
+
+Cette opération est réservée à une base locale de démonstration. Elle ne doit jamais être exécutée en production.
+
+### 10.10. Tests fonctionnels de la plateforme
+
+Après le lancement, les utilisateurs peuvent tester les fonctionnalités suivantes :
+
+- [ ] Accès à la page d'accueil.
+- [ ] Navigation entre les différentes rubriques.
+- [ ] Exploration de la carte interactive des huit provinces et préfectures.
+- [ ] Consultation des indicateurs territoriaux.
+- [ ] Comparaison des territoires.
+- [ ] Consultation des séries historiques.
+- [ ] Consultation des projections 2026–2028.
+- [ ] Recherche et filtrage des offres d'emploi.
+- [ ] Consultation des métiers et compétences.
+- [ ] Consultation des formations.
+- [ ] Utilisation de l'espace candidat.
+- [ ] Utilisation de l'espace entreprise.
+- [ ] Inscription et connexion.
+- [ ] Gestion des profils utilisateurs.
+- [ ] Utilisation de l'assistant intelligent ATLAS.
+- [ ] Changement de langue.
+- [ ] Consultation de l'espace administration avec un compte autorisé.
+- [ ] Vérification de la persistance des données locales.
+
+Pour tester ATLAS, les questions suivantes peuvent être utilisées :
+
+- Bonjour, qui es-tu ?
+- Quelles sont les offres d'emploi disponibles à Tanger ?
+- Quels sont les métiers recherchés dans la région ?
+- Quelles formations sont disponibles à Tétouan ?
+- Quelles compétences sont nécessaires pour travailler dans le secteur informatique ?
+
+Une connexion Internet est nécessaire pour utiliser les services Gemini et les autres ressources externes.
+
+Certaines fonctionnalités avancées, notamment l'envoi d'e-mails et le MFA, nécessitent une configuration supplémentaire.
+
+Pour les essais, utiliser des comptes fictifs et éviter de transmettre des informations personnelles ou des CV réels.
+
+### 10.11. Vérification technique du projet
+
+Pour vérifier la compilation TypeScript et la construction de l'application :
+
+```powershell
+npm.cmd run build
+```
+
+Pour vérifier la compilation du Worker :
+
+```powershell
+npm.cmd run build:worker
+```
+
+Pour contrôler les vulnérabilités connues des dépendances :
+
+```powershell
+npm.cmd audit
+```
+
+Ces commandes constituent des contrôles techniques complémentaires. Elles ne sont pas nécessaires à chaque lancement de la plateforme.
+
+### 10.12. Arrêt et redémarrage de la plateforme
+
+Pour arrêter les serveurs, utiliser :
+
+```text
+Ctrl + C
+```
+
+Pour relancer ultérieurement la plateforme, ouvrir un terminal à la racine du projet et exécuter :
+
+```powershell
+npm.cmd run dev:local
+```
+
+Il n'est pas nécessaire de réinstaller les dépendances ou de reconfigurer Gemini à chaque lancement.
+
+### 10.13. Résolution des problèmes fréquents
+
+| Problème | Solution |
+|---|---|
+| `node` n'est pas reconnu | Installer Node.js et redémarrer le terminal |
+| `npm` n'est pas reconnu | Vérifier l'installation de Node.js |
+| Exécution de `npm.ps1` bloquée | Utiliser `npm.cmd` sous Windows |
+| `git` n'est pas reconnu | Installer Git ou utiliser l'archive ZIP |
+| Accès GitHub refusé | Demander l'autorisation à l'équipe TRYNOVA |
+| Fichier `package.json` introuvable | Se placer à la racine du projet |
+| Dépendances manquantes | Exécuter `npm.cmd ci` |
+| Assistant IA non configuré | Vérifier le fichier `worker/.dev.vars` |
+| `GEMINI_API_KEY` absent ou vide | Demander le fichier confidentiel correctement configuré à l'équipe |
+| Gemini temporairement indisponible | Vérifier Internet, attendre quelques instants et réessayer |
+| Quota Gemini dépassé | Contacter l'équipe responsable de la configuration |
+| Port 3000 ou 8787 déjà utilisé | Arrêter les anciennes instances de l'application |
+| Plateforme inaccessible | Vérifier que les serveurs sont actifs dans le terminal |
+
+### 10.14. Compatibilité macOS et Linux
+
+Sous macOS et Linux, utiliser `npm` à la place de `npm.cmd`.
+
+Installation des dépendances :
+
+```bash
+npm ci
+```
+
+Lancement de la plateforme :
+
+```bash
+npm run dev:local
+```
+
+Pour vérifier la présence du fichier de configuration :
+
+```bash
+test -f worker/.dev.vars && echo "Fichier present" || echo "Fichier absent"
+```
+
+L'accès à la plateforme reste :
+
+http://localhost:3000
+
+La procédure macOS/Linux est fournie à titre indicatif ; la validation sur ces systèmes reste à confirmer.
+
+### 10.15. Résumé du lancement rapide
+
+Pour un utilisateur disposant déjà de Node.js, du projet et du fichier confidentiel `worker/.dev.vars`, seules deux commandes sont nécessaires :
+
+```powershell
+npm.cmd ci
+npm.cmd run dev:local
+```
+
+Puis ouvrir :
+
+http://localhost:3000
+
+### 10.16. Remarques importantes
+
+- Le projet est exécuté localement sur l'ordinateur de l'utilisateur.
+- Aucun compte Cloudflare n'est nécessaire pour le lancement local prévu.
+- Aucun serveur de base de données externe n'est nécessaire.
+- Python n'est pas obligatoire pour consulter la plateforme avec les données fournies.
+- Les données statistiques générées sont déjà incluses dans le projet.
+- Les secrets sont fournis séparément par l'équipe.
+- L'assistant ATLAS dépend de la disponibilité du service externe Gemini.
+- Les trois ordinateurs de l'équipe TRYNOVA ont validé le fonctionnement local de la plateforme et de l'assistant ATLAS.
+- La validation sur un nouvel ordinateur externe reste une étape de contrôle avant la remise définitive.
+
+---
 
 Prérequis : Node.js 20 ou supérieur, npm et Git ; Python 3 uniquement pour régénérer les données. Les fichiers générés sont fournis.
 
