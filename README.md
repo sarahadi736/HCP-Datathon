@@ -318,61 +318,22 @@ Le dossier `node_modules` est généré automatiquement.
 
 ### 10.6. Configuration de l'assistant intelligent ATLAS
 
-L'assistant ATLAS utilise l'API Gemini via le backend Cloudflare Workers.
+La clé Gemini est facultative pour installer et lancer le prototype. Sans elle, l'interface, le backend, la base D1 locale et les fonctionnalités indépendantes de Gemini restent disponibles. Si un message est envoyé à ATLAS sans clé, l'assistant indique clairement qu'il n'est pas configuré, sans bloquer la plateforme.
 
-Pour des raisons de sécurité, la clé API n'est pas incluse dans le dépôt GitHub ni dans l'archive ZIP.
+Pour activer les réponses d'ATLAS, l'équipe peut transmettre le fichier confidentiel `worker/.dev.vars` séparément et de manière sécurisée. Il n'est jamais inclus dans GitHub ni dans l'archive ZIP. Le jury n'a pas à créer ce fichier ni à générer sa propre clé : en l'absence du fichier, il suffit de continuer l'installation.
 
-L'équipe TRYNOVA fournit séparément le fichier confidentiel `.dev.vars`, déjà configuré.
-
-Placer ce fichier dans le dossier `worker/` du projet.
-
-La structure attendue est la suivante :
+Si le fichier confidentiel vous a été remis, placez-le dans `worker/`. La structure devient alors :
 
 ```text
-HCP-Datathon/
-├── public/
-├── src/
-├── scripts/
-├── worker/
-│   ├── src/
-│   ├── migrations/
-│   ├── seeds/
-│   ├── .dev.vars
-│   ├── .dev.vars.example
-│   └── wrangler.jsonc
-├── package.json
-├── package-lock.json
-└── README.md
+worker/
+├── .dev.vars          (facultatif, confidentiel)
+├── .dev.vars.example  (modèle sans clé)
+└── wrangler.jsonc
 ```
 
-Le fichier `.dev.vars.example` est uniquement un modèle sans clé API. Il ne doit pas être confondu avec le fichier confidentiel `.dev.vars`.
+Le fichier `.dev.vars.example` est uniquement un modèle sans secret. S'il n'y a pas de `worker/.dev.vars` ou si `GEMINI_API_KEY` est vide, `npm.cmd run dev:local` démarre normalement et affiche un avertissement non bloquant. Les appels à ATLAS affichent alors le message de configuration ; aucune autre fonctionnalité n'est désactivée.
 
-**Vérification de la présence du fichier :**
-
-```powershell
-Test-Path worker/.dev.vars
-```
-
-Résultat attendu :
-
-```text
-True
-```
-
-**Vérification de la présence d'une valeur Gemini sans afficher la clé API :**
-
-```powershell
-$hasKey = [bool](Get-Content worker/.dev.vars | Where-Object { $_ -match '^\s*GEMINI_API_KEY\s*=\s*\S+' })
-Write-Output "Cle Gemini presente : $hasKey"
-```
-
-Résultat attendu :
-
-```text
-Cle Gemini presente : True
-```
-
-L'utilisateur n'a pas besoin de créer un compte Gemini ni de générer sa propre clé API.
+Avec une clé valide dans le fichier confidentiel, ATLAS conserve son fonctionnement habituel avec le modèle configuré.
 
 Le fichier confidentiel ne doit jamais être publié sur GitHub ou partagé publiquement.
 
@@ -388,7 +349,7 @@ npm.cmd run dev:local
 
 Cette commande automatise :
 
-- La vérification de la configuration Gemini.
+- La détection facultative de la configuration Gemini, sans bloquer le démarrage.
 - L'application des migrations de la base de données D1 locale.
 - Le démarrage du backend Cloudflare Workers.
 - Le démarrage du frontend React/Vite.

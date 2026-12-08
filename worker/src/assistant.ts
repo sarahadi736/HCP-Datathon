@@ -472,7 +472,12 @@ export async function repondreAssistant(
     ? utilisateur.role
     : personaDemande;
   const cle = env.GEMINI_API_KEY?.trim();
-  if (!cle) throw new ErreurApi(503, "Assistant IA non configuré. L'administrateur doit définir le secret Gemini.");
+  if (!cle) {
+    throw new ErreurApi(
+      503,
+      "Atlas est désactivé : la clé Gemini n'est pas configurée. Les autres fonctionnalités de la plateforme restent accessibles.",
+    );
+  }
 
   const messages = validerMessages(corps.messages);
   const diagnosticActif = corps.diagnosticActive === true;
@@ -687,7 +692,12 @@ export async function genererAudioAssistant(
   langue: "fr" | "es" | "ar" | "darija",
 ): Promise<Response> {
   const cle = env.GEMINI_API_KEY?.trim();
-  if (!cle) throw new ErreurApi(503, "Assistant vocal non configuré. L'administrateur doit définir le secret Gemini.");
+  if (!cle) {
+    throw new ErreurApi(
+      503,
+      "Atlas est désactivé : la clé Gemini n'est pas configurée. Les autres fonctionnalités de la plateforme restent accessibles.",
+    );
+  }
 
   const style = langue === "darija"
     ? "Speak in clear Moroccan Darija from northern Morocco (Tanger-Tetouan). Use a warm feminine voice, moderate pace, and crisp articulation. Read the text exactly as written; do not translate it."

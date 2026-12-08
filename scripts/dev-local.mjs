@@ -39,15 +39,14 @@ function runOnce(script, args) {
 }
 
 async function main() {
-  if (!hasGeminiKey()) {
-    throw new Error(
-      "GEMINI_API_KEY est absent ou vide dans worker/.dev.vars. " +
-        "Obtenez le fichier de configuration confidentiel auprès de l'organisateur; " +
-        "ne placez jamais la clé dans le dépôt.",
-    );
-  }
   if (!existsSync(wrangler) || !existsSync(vite)) {
     throw new Error("Dépendances absentes. Exécutez d'abord npm ci.");
+  }
+  if (!hasGeminiKey()) {
+    console.warn(
+      "GEMINI_API_KEY absente ou vide : le projet démarre quand même. " +
+        "Atlas affichera un message de configuration; les autres fonctionnalités restent disponibles.",
+    );
   }
 
   console.log("Application des migrations D1 locales...");
