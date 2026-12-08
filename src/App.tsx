@@ -18,7 +18,6 @@ import { Logo } from "./components/Logo";
 import Footer from "./components/Footer";
 import ChatbotFlottant from "./components/ChatbotFlottant";
 import SecuriteCompte from "./components/SecuriteCompte";
-import ActionCompte from "./views/ActionCompte";
 import type { Role } from "./api";
 import { FournisseurLangue, Localiser, SelecteurLangue, useLangue } from "./i18n";
 
@@ -30,7 +29,6 @@ type ViewKey =
   | "connexion-candidat"
   | "connexion-recruteur"
   | "connexion-admin"
-  | "auth-action"
   | "admin-dashboard"
   | "espace";
 
@@ -45,7 +43,6 @@ function vueDepuisUrl(): ViewKey {
   const chemin = window.location.pathname.replace(/\/+$/, "") || "/";
   if (chemin === "/admin/login") return "connexion-admin";
   if (chemin === "/admin/dashboard") return "admin-dashboard";
-  if (chemin === "/verify-email" || chemin === "/reset-password") return "auth-action";
   return "accueil";
 }
 
@@ -112,10 +109,7 @@ function Coque() {
             : null;
     if (chemin && window.location.pathname !== chemin) {
       window.history.pushState(null, "", chemin);
-    } else if (
-      view !== "auth-action" &&
-      ["/verify-email", "/reset-password"].includes(window.location.pathname)
-    ) {
+    } else if (["/verify-email", "/reset-password"].includes(window.location.pathname)) {
       window.history.replaceState(null, "", "/");
     }
   }, [view]);
@@ -259,10 +253,6 @@ function Coque() {
       {section !== "assistant" && section !== "securite" && role === "admin" && <EspaceAdmin />}
     </>
   ) : null;
-
-  if (view === "auth-action") {
-    return <ActionCompte onConnexion={() => ouvrirConnexion("candidat")} />;
-  }
 
   if (
     (view === "espace" && role) ||

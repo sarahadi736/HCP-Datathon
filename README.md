@@ -157,7 +157,7 @@ Le workflow `.github/workflows/collecte-offres.yml` prévoit une exécution tout
 
 Les 11 migrations D1 construisent 12 tables applicatives : `utilisateurs`, `sessions`, `candidats`, `entreprises`, `offres`, `candidatures`, `contacts`, `journal`, `notifications`, `notification_config`, `jetons_auth`, `codes_recuperation_mfa`. R2 stocke les fichiers, notamment les CV.
 
-Mesures implémentées : PBKDF2-SHA256 (210 000 itérations et sel), sessions opaques hachées et révocables, cookies HttpOnly/SameSite, contrôle d’origine, requêtes SQL paramétrées, autorisations par rôle côté serveur, validation des fichiers PDF/DOCX, confirmation e-mail, récupération de mot de passe et MFA TOTP. La CVthèque repose sur le consentement ; l’accès aux CV est contrôlé et journalisé. La validation des entreprises est humaine, sans contrôle automatique de l’ICE contre un registre officiel.
+Mesures implémentées : les comptes candidat et recruteur sont activés dès leur création, sans envoi d’e-mail ; mots de passe hachés avec PBKDF2-SHA256 (210 000 itérations et sel), sessions opaques révocables, cookies HttpOnly/SameSite, contrôle d’origine, requêtes SQL paramétrées, autorisations par rôle côté serveur, validation des fichiers PDF/DOCX et MFA TOTP. La CVthèque repose sur le consentement ; l’accès aux CV est contrôlé et journalisé. La validation des entreprises est humaine, sans contrôle automatique de l’ICE contre un registre officiel.
 
 Les secrets sont exclus de Git. L’assistant transmet les messages et le contexte utile à un service IA externe ; ATNM ne conserve pas l’historique conversationnel. Les recommandations doivent être vérifiées. Ces mesures décrivent l’implémentation, non une certification de sécurité.
 
@@ -418,7 +418,7 @@ Pour tester ATLAS, les questions suivantes peuvent être utilisées :
 
 Une connexion Internet est nécessaire pour utiliser les services Gemini et les autres ressources externes.
 
-Certaines fonctionnalités avancées, notamment l'envoi d'e-mails et le MFA, nécessitent une configuration supplémentaire.
+La MFA nécessite une clé de chiffrement dédiée ; aucune configuration de service d’e-mail n’est nécessaire pour créer ou utiliser un compte.
 
 Pour les essais, utiliser des comptes fictifs et éviter de transmettre des informations personnelles ou des CV réels.
 
@@ -541,9 +541,9 @@ cd HCP-Datathon
 npm.cmd ci
 ```
 
-La clé Gemini commune est un secret local du Worker, jamais une variable `VITE_*` : elle n'est donc pas intégrée au frontend. L'organisateur remet le fichier `worker/.dev.vars` séparément, par un canal chiffré autorisé (et transmet le mot de passe par un canal distinct si nécessaire). Placez ce fichier reçu dans `worker/.dev.vars` ; il n'est pas nécessaire de le créer ni de générer une clé. Le dépôt fournit `worker/.dev.vars.example` comme repère sans valeur secrète.
+La clé Gemini commune est un secret local du Worker, jamais une variable `VITE_*` : elle n'est donc pas intégrée au frontend. L'organisateur remet le fichier `worker/.dev.vars` séparément, par un canal chiffré autorisé (et transmet le mot de passe par un canal distinct si nécessaire). Placez ce fichier reçu dans `worker/.dev.vars` ; aucune configuration de service d'e-mail n'est requise.
 
-Ne transmettez jamais ce fichier par GitHub, dans l'archive du projet, ou dans un canal public. Le destinataire d'une clé partagée peut toutefois la lire et la réutiliser : ne la distribuez qu'aux personnes autorisées et appliquez des quotas/limites de dépenses à la clé Gemini. Les fonctions d'e-mail et de MFA nécessitent leurs propres variables facultatives (`RESEND_API_KEY`, `EMAIL_FROM`, `MFA_ENCRYPTION_KEY`) dans le même fichier ; elles ne sont pas nécessaires pour utiliser Atlas.
+Ne transmettez jamais ce fichier par GitHub, dans l'archive du projet, ou dans un canal public. Le destinataire d'une clé partagée peut toutefois la lire et la réutiliser : ne la distribuez qu'aux personnes autorisées et appliquez des quotas/limites de dépenses à la clé Gemini. Seule la MFA nécessite une variable facultative (`MFA_ENCRYPTION_KEY`) dans le même fichier ; elle n'est pas nécessaire pour créer ou utiliser un compte.
 
 Lancement complet dans un seul terminal ; les migrations D1 locales sont appliquées automatiquement avant le démarrage de l'API et de l'interface :
 
@@ -552,6 +552,8 @@ npm.cmd run dev:local
 ```
 
 Accès : http://localhost:3000. Contrôle API : http://localhost:8787/api/sante. `Ctrl+C` arrête les deux serveurs. Le lancement s'arrête avec un message explicite si le fichier de configuration ou `GEMINI_API_KEY` manque. Sous macOS/Linux, utiliser `npm` au lieu de `npm.cmd`.
+
+Pour démarrer l'API seule avec `npm.cmd run dev:api`, les migrations locales sont également appliquées automatiquement avant son démarrage.
 
 ### Démonstration et administration
 

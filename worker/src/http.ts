@@ -9,8 +9,6 @@ export interface Env {
   GEMINI_TTS_MODEL?: string;
   ASSISTANT_RATE_LIMITER: RateLimit;
   AUTH_RATE_LIMITER: RateLimit;
-  RESEND_API_KEY?: string;
-  EMAIL_FROM?: string;
   MFA_ENCRYPTION_KEY?: string;
   ENV?: string;
   APP_ORIGIN?: string;

@@ -230,7 +230,6 @@ export interface DefiMfa {
 
 export interface ReponseAuth extends DefiMfa {
   utilisateur?: Utilisateur;
-  verificationRequired?: boolean;
   codesRecuperation?: string[];
 }
 
@@ -337,25 +336,8 @@ export const api = {
     }),
 
   deconnexion: () => requete<{ ok: true }>("/api/auth/deconnexion", { method: "POST" }),
-  verifierEmail: (token: string) =>
-    requete<{ ok: true }>("/api/auth/verifier-email", { method: "POST", body: JSON.stringify({ token }) }),
-  renvoyerVerification: (email: string) =>
-    requete<{ ok: true; message: string }>("/api/auth/renvoyer-verification", {
-      method: "POST",
-      body: JSON.stringify({ email }),
-    }),
-  demanderReinitialisation: (email: string) =>
-    requete<{ ok: true; message: string }>("/api/auth/mot-de-passe-oublie", {
-      method: "POST",
-      body: JSON.stringify({ email }),
-    }),
-  reinitialiserMotDePasse: (token: string, nouveauMotDePasse: string) =>
-    requete<{ ok: true }>("/api/auth/reinitialiser-mot-de-passe", {
-      method: "POST",
-      body: JSON.stringify({ token, nouveauMotDePasse }),
-    }),
   securiteCompte: () =>
-    requete<{ emailVerifieLe: string | null; mfaActive: boolean }>("/api/auth/securite"),
+    requete<{ mfaActive: boolean }>("/api/auth/securite"),
   sessionsActives: () => requete<{ sessions: SessionActive[] }>("/api/auth/sessions"),
   revoquerSession: (id: string) =>
     requete<{ ok: true }>(`/api/auth/sessions/${encodeURIComponent(id)}`, { method: "DELETE" }),

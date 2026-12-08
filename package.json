@@ -6,7 +6,7 @@
   "description": "Atlas des Talents du Nord du Maroc — prototype de plateforme d'intelligence territoriale des compétences",
   "scripts": {
     "dev": "vite",
-    "dev:api": "wrangler dev --config worker/wrangler.jsonc --port 8787 --local",
+    "dev:api": "wrangler d1 migrations apply atnm --local --config worker/wrangler.jsonc && wrangler dev --config worker/wrangler.jsonc --port 8787 --local",
     "dev:local": "node scripts/dev-local.mjs",
     "package:jury": "node scripts/package-jury.mjs",
     "db:local": "wrangler d1 migrations apply atnm --local --config worker/wrangler.jsonc",

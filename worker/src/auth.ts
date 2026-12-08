@@ -13,15 +13,12 @@ export interface Utilisateur {
   role: Role;
   cree_le: string;
   actif: number;
-  email_verifie_le?: string | null;
   mfa_secret?: string | null;
   mfa_active?: number;
   mfa_dernier_compteur?: number;
 }
 
 export type TypeJetonAuth =
-  | "verification_email"
-  | "reinitialisation"
   | "mfa_connexion"
   | "mfa_activation";
 
@@ -164,30 +161,6 @@ export async function consommerJetonAuth(env: Env, empreinte: string): Promise<b
     .bind(maintenant(), empreinte, maintenant())
     .run();
   return (resultat.meta.changes ?? 0) === 1;
-}
-
-export async function envoyerEmail(env: Env, destinataire: string, sujet: string, texte: string): Promise<void> {
-  if (!env.RESEND_API_KEY || !env.EMAIL_FROM) {
-    console.error("Service d’e-mail transactionnel non configuré.");
-    throw new ErreurApi(503, "L’envoi d’e-mails n’est pas encore configuré.");
-  }
-  let reponse: Response;
-  try {
-    reponse = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        authorization: `Bearer ${env.RESEND_API_KEY}`,
-        "content-type": "application/json",
-      },
-      body: JSON.stringify({ from: env.EMAIL_FROM, to: [destinataire], subject: sujet, text: texte }),
-    });
-  } catch {
-    throw new ErreurApi(502, "Impossible d’envoyer l’e-mail. Réessayez plus tard.");
-  }
-  if (!reponse.ok) {
-    console.error("Échec du service d’e-mail transactionnel", reponse.status);
-    throw new ErreurApi(502, "Impossible d’envoyer l’e-mail. Vérifiez la configuration puis réessayez.");
-  }
 }
 
 function encoderBase32(octets: Uint8Array): string {
@@ -357,9 +330,9 @@ export async function utilisateurCourant(env: Env, req: Request): Promise<Utilis
   const trouve = /atnm_session=([^;]+)/.exec(brut);
   if (!trouve) return null;
   const ligne = await env.DB.prepare(
-    `SELECT u.id, u.email, u.role, u.cree_le, u.actif, u.email_verifie_le, u.mfa_active
+    `SELECT u.id, u.email, u.role, u.cree_le, u.actif, u.mfa_active
        FROM sessions s JOIN utilisateurs u ON u.id = s.utilisateur_id
-      WHERE s.jeton = ? AND s.expire_le > ? AND u.email_verifie_le IS NOT NULL
+      WHERE s.jeton = ? AND s.expire_le > ?
         AND (u.role != 'admin' OR u.mfa_active = 1)`,
   )
     .bind(await empreinteJeton(trouve[1]), maintenant())

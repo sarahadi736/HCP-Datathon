@@ -60,8 +60,8 @@ const stocke = `pbkdf2$210000$${sel.toString("base64")}$${hash.toString("base64"
 const id = randomUUID();
 const date = new Date().toISOString();
 const echapper = (v) => v.replace(/'/g, "''");
-const sql = `INSERT INTO utilisateurs (id, email, role, mot_de_passe, cree_le, actif, email_verifie_le)
-VALUES ('${id}', '${echapper(email)}', 'admin', '${stocke}', '${date}', 1, '${date}');\n`;
+const sql = `INSERT INTO utilisateurs (id, email, role, mot_de_passe, cree_le, actif)
+VALUES ('${id}', '${echapper(email)}', 'admin', '${stocke}', '${date}', 1);\n`;
 
 const fichier = join(tmpdir(), `atnm-admin-${id}.sql`);
 writeFileSync(fichier, sql, { mode: 0o600 });

@@ -10,7 +10,7 @@ import {
 } from "./http";
 import {
   chiffrerSecretMfa, consommerJetonAuth, creerCodesRecuperation, creerJetonAuth, creerSession,
-  dechiffrerSecretMfa, detruireSession, envoyerEmail, empreinteJeton, hacherMotDePasse,
+  dechiffrerSecretMfa, detruireSession, empreinteJeton, hacherMotDePasse,
   lireJetonAuth, nouveauSecretMfa,
   uriMfa, utilisateurCourant, verifierCodeMfa, verifierMotDePasse, verifierPolitiqueMotDePasse,
   type Role, type Utilisateur,
@@ -48,7 +48,7 @@ async function ouvrirSession(
   const valide = ligne && [...motDePasse.normalize("NFKC")].length <= 128
     ? await verifierMotDePasse(motDePasse, ligne.mot_de_passe)
     : false;
-  if (!ligne || !valide || !ligne.actif || !ligne.email_verifie_le) {
+  if (!ligne || !valide || !ligne.actif) {
     throw new ErreurApi(401, "Email ou mot de passe incorrect.");
   }
   if (!rolesAutorises.includes(ligne.role)) {
@@ -111,27 +111,6 @@ async function limiterAuthentification(env: Env, req: Request, email?: string): 
   if (resultats.some((resultat) => !resultat.success)) {
     throw new ErreurApi(429, "Trop de tentatives. Réessayez dans quelques minutes.");
   }
-}
-
-async function envoyerEmailSansEnumeration(
-  env: Env,
-  destinataire: string,
-  sujet: string,
-  contenu: string,
-): Promise<void> {
-  try {
-    await envoyerEmail(env, destinataire, sujet, contenu);
-  } catch (e) {
-    if (!(e instanceof ErreurApi)) throw e;
-    console.error("E-mail de sécurité non envoyé", e.statut);
-  }
-}
-
-function lienApplication(req: Request, env: Env, chemin: string, jeton: string): string {
-  const origine = env.APP_ORIGIN?.replace(/\/$/, "") || new URL(req.url).origin;
-  const lien = new URL(chemin, origine);
-  lien.searchParams.set("token", jeton);
-  return lien.toString();
 }
 
 async function verifierEtActiverMfa(
@@ -685,15 +664,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
 
     await env.DB.batch(requetes);
     await journaliser(env, { id, email, role, cree_le: date, actif: 1 }, "compte.creation", id, { role });
-    const jeton = await creerJetonAuth(env, id, "verification_email", 24 * 60 * 60);
-    const lien = lienApplication(req, env, "/verify-email", jeton);
-    await envoyerEmail(
-      env,
-      email,
-      "Confirmez votre adresse e-mail ATNM",
-      `Bonjour,\n\nPour confirmer votre adresse e-mail et activer votre compte, ouvrez ce lien (valable 24 heures) :\n${lien}\n\nSi vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail.`,
-    );
-    return json({ verificationRequired: true });
+    return reponseConnexion(env, req, id, email, role);
   }
 
   if (methode === "POST" && chemin === "/api/auth/connexion") {
@@ -702,87 +673,6 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
 
   if (methode === "POST" && chemin === "/api/auth/connexion-admin") {
     return ouvrirSession(env, req, ["admin"]);
-  }
-
-  if (methode === "POST" && chemin === "/api/auth/verifier-email") {
-    const corps = await lireCorps<Record<string, unknown>>(req);
-    const jeton = texte(corps.token, 200);
-    const autorisation = await lireJetonAuth(env, jeton, "verification_email");
-    if (!autorisation) throw new ErreurApi(400, "Ce lien de confirmation est invalide ou a expiré.");
-    if (!(await consommerJetonAuth(env, autorisation.empreinte))) {
-      throw new ErreurApi(400, "Ce lien de confirmation a déjà été utilisé.");
-    }
-    await env.DB.prepare("UPDATE utilisateurs SET email_verifie_le = ? WHERE id = ? AND actif = 1")
-      .bind(maintenant(), autorisation.utilisateur_id)
-      .run();
-    return json({ ok: true });
-  }
-
-  if (methode === "POST" && chemin === "/api/auth/renvoyer-verification") {
-    const corps = await lireCorps<Record<string, unknown>>(req);
-    const email = texte(corps.email, 190).toLowerCase();
-    await limiterAuthentification(env, req, email);
-    if (emailValide(email)) {
-      const compte = await env.DB.prepare(
-        "SELECT id FROM utilisateurs WHERE email = ? AND actif = 1 AND email_verifie_le IS NULL",
-      ).bind(email).first<{ id: string }>();
-      if (compte) {
-        const jeton = await creerJetonAuth(env, compte.id, "verification_email", 24 * 60 * 60);
-        await envoyerEmailSansEnumeration(
-          env,
-          email,
-          "Confirmez votre adresse e-mail ATNM",
-          `Pour confirmer votre adresse e-mail ATNM (lien valable 24 heures), ouvrez :\n${lienApplication(req, env, "/verify-email", jeton)}\n\nSi vous n’avez pas demandé ce lien, ignorez cet e-mail.`,
-        );
-      }
-    }
-    return json({ ok: true, message: "Si le compte doit être vérifié, un lien sera envoyé à cette adresse." });
-  }
-
-  if (methode === "POST" && chemin === "/api/auth/mot-de-passe-oublie") {
-    const corps = await lireCorps<Record<string, unknown>>(req);
-    const email = texte(corps.email, 190).toLowerCase();
-    await limiterAuthentification(env, req, email);
-    if (emailValide(email)) {
-      const compte = await env.DB.prepare(
-        "SELECT id FROM utilisateurs WHERE email = ? AND actif = 1",
-      ).bind(email).first<{ id: string }>();
-      if (compte) {
-        const jeton = await creerJetonAuth(env, compte.id, "reinitialisation", 30 * 60);
-        await envoyerEmailSansEnumeration(
-          env,
-          email,
-          "Réinitialisation du mot de passe ATNM",
-          `Pour définir un nouveau mot de passe (lien valable 30 minutes), ouvrez :\n${lienApplication(req, env, "/reset-password", jeton)}\n\nSi vous n’avez pas demandé cette réinitialisation, ignorez cet e-mail.`,
-        );
-      }
-    }
-    return json({ ok: true, message: "Si un compte correspond à cette adresse, un lien de réinitialisation sera envoyé." });
-  }
-
-  if (methode === "POST" && chemin === "/api/auth/reinitialiser-mot-de-passe") {
-    const corps = await lireCorps<Record<string, unknown>>(req);
-    await limiterAuthentification(env, req);
-    const jeton = texte(corps.token, 200);
-    const nouveau = typeof corps.nouveauMotDePasse === "string" ? corps.nouveauMotDePasse : "";
-    await verifierPolitiqueMotDePasse(nouveau);
-    const autorisation = await lireJetonAuth(env, jeton, "reinitialisation");
-    if (!autorisation) throw new ErreurApi(400, "Ce lien est invalide ou a expiré.");
-    const hash = await hacherMotDePasse(nouveau);
-    if (!(await consommerJetonAuth(env, autorisation.empreinte))) {
-      throw new ErreurApi(400, "Ce lien a déjà été utilisé.");
-    }
-    await env.DB.batch([
-      env.DB.prepare(
-        "UPDATE utilisateurs SET mot_de_passe = ?, email_verifie_le = COALESCE(email_verifie_le, ?) WHERE id = ?",
-      ).bind(hash, maintenant(), autorisation.utilisateur_id),
-      env.DB.prepare("DELETE FROM sessions WHERE utilisateur_id = ?").bind(autorisation.utilisateur_id),
-      env.DB.prepare("DELETE FROM jetons_auth WHERE utilisateur_id = ?").bind(autorisation.utilisateur_id),
-    ]);
-    return json(
-      { ok: true },
-      { headers: { "set-cookie": cookieSupprime() } },
-    );
   }
 
   if (methode === "POST" && chemin === "/api/auth/mfa/activer") {
@@ -884,10 +774,9 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
   if (methode === "GET" && chemin === "/api/auth/securite") {
     const compte = exiger(utilisateur);
     const ligne = await env.DB.prepare(
-      "SELECT email_verifie_le, mfa_active FROM utilisateurs WHERE id = ?",
+      "SELECT mfa_active FROM utilisateurs WHERE id = ?",
     ).bind(compte.id).first<Ligne>();
     return json({
-      emailVerifieLe: ligne?.email_verifie_le ?? null,
       mfaActive: Boolean(ligne?.mfa_active),
     });
   }
