@@ -179,44 +179,39 @@ atnm-donnees/    paquet autonome de données et documentation
 
 ## 10. Installation et lancement local
 
-Prérequis : Node.js 20 ou supérieur, npm, Git ; Python 3 pour les pipelines. Les fichiers générés sont fournis : leur régénération n’est pas nécessaire pour lancer l’application.
+Prérequis : Node.js 20 ou supérieur, npm et Git ; Python 3 uniquement pour régénérer les données. Les fichiers générés sont fournis.
 
 ```powershell
 git clone https://github.com/sarahadi736/HCP-Datathon.git
 cd HCP-Datathon
 npm.cmd ci
-npm.cmd run build
-npm.cmd run db:local
 ```
 
-Configurer localement `worker/.dev.vars` sans le publier :
+La clé Gemini commune est un secret local du Worker, jamais une variable `VITE_*` : elle n'est donc pas intégrée au frontend. L'organisateur remet le fichier `worker/.dev.vars` séparément, par un canal chiffré autorisé (et transmet le mot de passe par un canal distinct si nécessaire). Placez ce fichier reçu dans `worker/.dev.vars` ; il n'est pas nécessaire de le créer ni de générer une clé. Le dépôt fournit `worker/.dev.vars.example` comme repère sans valeur secrète.
 
-```dotenv
-GEMINI_API_KEY=VOTRE_CLE
-RESEND_API_KEY=VOTRE_CLE
-EMAIL_FROM=ADRESSE_EXPEDITRICE_VERIFIEE
-MFA_ENCRYPTION_KEY=VOTRE_CLE_BASE64
-```
+Ne transmettez jamais ce fichier par GitHub, dans l'archive du projet, ou dans un canal public. Le destinataire d'une clé partagée peut toutefois la lire et la réutiliser : ne la distribuez qu'aux personnes autorisées et appliquez des quotas/limites de dépenses à la clé Gemini. Les fonctions d'e-mail et de MFA nécessitent leurs propres variables facultatives (`RESEND_API_KEY`, `EMAIL_FROM`, `MFA_ENCRYPTION_KEY`) dans le même fichier ; elles ne sont pas nécessaires pour utiliser Atlas.
 
-La clé MFA doit représenter exactement 32 octets aléatoires encodés en Base64 ; la conserver en sécurité. Les services externes nécessitent des identifiants et quotas valides. Ne jamais remplacer une clé MFA existante sans procédure de migration.
-
-Ouvrir deux terminaux :
+Lancement complet dans un seul terminal ; les migrations D1 locales sont appliquées automatiquement avant le démarrage de l'API et de l'interface :
 
 ```powershell
-# Terminal 1 — API locale, port 8787
-npm.cmd run dev:api
+npm.cmd run dev:local
 ```
 
-```powershell
-# Terminal 2 — interface, port 3000
-npm.cmd run dev
-```
-
-Accès : http://localhost:3000. Contrôle API : http://localhost:8787/api/sante. Sans API, les comptes et les fonctions de recrutement ne sont pas disponibles. Sous macOS/Linux, utiliser `npm` au lieu de `npm.cmd`.
+Accès : http://localhost:3000. Contrôle API : http://localhost:8787/api/sante. `Ctrl+C` arrête les deux serveurs. Le lancement s'arrête avec un message explicite si le fichier de configuration ou `GEMINI_API_KEY` manque. Sous macOS/Linux, utiliser `npm` au lieu de `npm.cmd`.
 
 ### Démonstration et administration
 
-`npm.cmd run db:seed:local` charge les exemples fictifs sur une base locale de démonstration uniquement. Ne jamais exécuter ce seed en production. Créer l’administrateur via `npm.cmd run admin:create -- admin@exemple.ma` avec un mot de passe robuste fourni par variable d’environnement `ATNM_ADMIN_PASSWORD` ou généré par le script. La connexion administrative se trouve à `/admin/login`.
+`npm.cmd run db:seed:local` charge les exemples fictifs sur une base locale de démonstration uniquement. Ne jamais exécuter ce seed en production. `npm.cmd run build` valide les types et construit le frontend/Worker. Créer l’administrateur via `npm.cmd run admin:create -- admin@exemple.ma` avec un mot de passe robuste fourni par variable d’environnement `ATNM_ADMIN_PASSWORD` ou généré par le script. La connexion administrative se trouve à `/admin/login`.
+
+### Paquet local pour le jury
+
+Après avoir commité les changements à distribuer et vérifié que le dépôt est propre, créer l'archive depuis la révision courante :
+
+```powershell
+npm.cmd run package:jury
+```
+
+Le script génère `artifacts/ATNM-jury.zip` à partir des fichiers versionnés et un mémo `artifacts/README-secret.txt`. L'archive est ignorée par Git et ne contient pas `worker/.dev.vars`. Remettez l'archive au jury, ainsi que le fichier `worker/.dev.vars`, séparément et de manière chiffrée. Après extraction et installation (`npm.cmd ci`), placer le fichier confidentiel reçu sous `worker/.dev.vars`, puis lancer avec l'unique commande `npm.cmd run dev:local`. Le fichier local reste ignoré par Git.
 
 ### Régénérer les données sous Windows
 

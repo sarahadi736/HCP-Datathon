@@ -547,38 +547,61 @@ export async function repondreAssistant(
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 25000);
-  let reponse: Response;
-  try {
-    const modele = encodeURIComponent(env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite");
-    reponse = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`, {
-      method: "POST",
-      headers: {
-        "x-goog-api-key": cle,
-        "content-type": "application/json",
+  const modele = encodeURIComponent(env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite");
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modele}:generateContent`;
+  const requete = {
+    method: "POST",
+    headers: {
+      "x-goog-api-key": cle,
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: instructions }] },
+      contents: messages.map((message) => ({
+        role: message.role === "assistant" ? "model" : "user",
+        parts: [{ text: message.content }],
+      })),
+      generationConfig: {
+        temperature: 0.3,
+        maxOutputTokens: 700,
+        responseMimeType: "application/json",
       },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: instructions }] },
-        contents: messages.map((message) => ({
-          role: message.role === "assistant" ? "model" : "user",
-          parts: [{ text: message.content }],
-        })),
-        generationConfig: {
-          temperature: 0.3,
-          maxOutputTokens: 700,
-          responseMimeType: "application/json",
-        },
-      }),
-      signal: controller.signal,
-    });
-  } catch (e) {
-    if (controller.signal.aborted) throw new ErreurApi(504, "Gemini ne répond pas à temps. Réessayez.");
-    console.error("ATNM Gemini request failed", e);
-    throw new ErreurApi(502, "Le service Gemini est inaccessible pour le moment.");
+    }),
+    signal: controller.signal,
+  } satisfies RequestInit;
+  let reponse: Response | undefined;
+  try {
+    for (let tentative = 1; tentative <= 2; tentative += 1) {
+      try {
+        reponse = await fetch(endpoint, requete);
+      } catch (e) {
+        if (controller.signal.aborted) {
+          throw new ErreurApi(504, "Gemini ne répond pas à temps. Réessayez.");
+        }
+        if (tentative === 2) {
+          console.error("ATNM Gemini transport failure", e instanceof Error ? e.name : "unknown");
+          throw new ErreurApi(502, "Le service Gemini est inaccessible pour le moment.");
+        }
+        console.warn("ATNM Gemini transport failure; retrying once.");
+        await new Promise((resolvePromise) => setTimeout(resolvePromise, 300));
+        continue;
+      }
+
+      if (reponse.status < 500 || tentative === 2) break;
+      console.warn("ATNM Gemini transient upstream response; retrying once.", {
+        httpStatus: reponse.status,
+      });
+      await reponse.body?.cancel();
+      await new Promise((resolvePromise) => setTimeout(resolvePromise, 300));
+    }
   } finally {
     clearTimeout(timeout);
   }
 
+  if (!reponse) throw new ErreurApi(502, "Le service Gemini est inaccessible pour le moment.");
+
   if (!reponse.ok) {
+    console.error("ATNM Gemini upstream HTTP error", { httpStatus: reponse.status });
     const detail = await detailErreurGemini(reponse);
     if (
       reponse.status === 401 ||
