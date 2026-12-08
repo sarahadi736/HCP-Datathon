@@ -4,11 +4,11 @@
   "sources": [
    {
     "libelle": "ReKrute",
-    "nb": 8
+    "nb": 9
    }
   ],
-  "nb_offres": 8,
-  "nb_archivees": 2,
+  "nb_offres": 9,
+  "nb_archivees": 1,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
   "limites": "Les annonces datées de plus de 30 jours sont supprimées. Les annonces sans date ou non vérifiées sont archivées et exclues du total actif.",
@@ -16,19 +16,23 @@
    "ReKrute": "OK",
    "Emploi.ma": "collecte automatique bloquée (HTTP 403)"
   },
-  "nouvelles": 4
+  "nouvelles": 1
  },
  "agregats": {
   "par_source": [
    {
     "libelle": "ReKrute",
-    "nb": 8
+    "nb": 9
    }
   ],
   "par_ville": [
    {
     "libelle": "Tanger",
-    "nb": 3
+    "nb": 4
+   },
+   {
+    "libelle": "TANGER",
+    "nb": 2
    },
    {
     "libelle": "Al Hoceima",
@@ -39,14 +43,6 @@
     "nb": 1
    },
    {
-    "libelle": "Ouezzane",
-    "nb": 1
-   },
-   {
-    "libelle": "TANGER",
-    "nb": 1
-   },
-   {
     "libelle": "Tétouan",
     "nb": 1
    }
@@ -54,14 +50,10 @@
   "par_province": [
    {
     "libelle": "Tanger-Assilah",
-    "nb": 5
+    "nb": 7
    },
    {
     "libelle": "Al Hoceïma",
-    "nb": 1
-   },
-   {
-    "libelle": "Ouezzane",
     "nb": 1
    },
    {
@@ -71,6 +63,38 @@
   ]
  },
  "offres": [
+  {
+   "id": "RK_189421",
+   "titre": "Chargée des participations",
+   "entreprise": "",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-chargee-des-participations-recrutement-confidentiel-tanger-189421.html",
+   "date_publication": "08/12/2026",
+   "premiere_vue": "2026-12-08",
+   "derniere_vue": "2026-12-08",
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": true
+  },
+  {
+   "id": "RK_188725",
+   "titre": "Responsable service formation en Assurance (H/F) Tanger",
+   "entreprise": "Groupe Vilavi",
+   "ville": "TANGER",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-responsable-service-formation-en-assurance-hf-tanger-recrutement-groupe-vilavi-tanger-188725.html",
+   "date_publication": "08/12/2026",
+   "premiere_vue": "2026-12-08",
+   "derniere_vue": "2026-12-08",
+   "origine": "collecte",
+   "nouvelle_collecte": true,
+   "vue_derniere_collecte": true
+  },
   {
    "id": "RK_189350",
    "titre": "Chef d'Agence Adjoint (H/F)",
@@ -84,7 +108,7 @@
    "premiere_vue": "2026-12-08",
    "derniere_vue": "2026-12-08",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -100,7 +124,7 @@
    "premiere_vue": "2026-12-08",
    "derniere_vue": "2026-12-08",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -116,7 +140,7 @@
    "premiere_vue": "2026-12-08",
    "derniere_vue": "2026-12-08",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -132,7 +156,7 @@
    "premiere_vue": "2026-12-08",
    "derniere_vue": "2026-12-08",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -182,7 +206,9 @@
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
-  },
+  }
+ ],
+ "offres_archivees": [
   {
    "id": "RK_189274",
    "titre": "Gestionnaire Clientèle (H/F) - Ouezzane",
@@ -195,41 +221,6 @@
    "date_publication": "03/12/2026",
    "premiere_vue": "2026-12-04",
    "derniere_vue": "2026-12-08",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
-  }
- ],
- "offres_archivees": [
-  {
-   "id": "RK_189169",
-   "titre": "Chargé(e)s d’Affaires Entreprises",
-   "entreprise": "Cih Bank",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-chargees-daffaires-entreprises-recrutement-cih-bank-tanger-189169.html",
-   "date_publication": "01/12/2026",
-   "premiere_vue": "2026-12-02",
-   "derniere_vue": "2026-12-07",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  },
-  {
-   "id": "RK_189161",
-   "titre": "Approvisionneur confirmé",
-   "entreprise": "Alten Maroc",
-   "ville": "Tetouan",
-   "province": "Tétouan",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-approvisionneur-confirme-recrutement-alten-maroc-tetouan-189161.html",
-   "date_publication": "01/12/2026",
-   "premiere_vue": "2026-12-02",
-   "derniere_vue": "2026-12-07",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": false,

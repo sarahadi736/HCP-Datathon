@@ -2,6 +2,38 @@
  "maj_le": "2026-12-08",
  "offres": [
   {
+   "id": "RK_189421",
+   "titre": "Chargée des participations",
+   "entreprise": "",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-chargee-des-participations-recrutement-confidentiel-tanger-189421.html",
+   "date_publication": "08/12/2026",
+   "premiere_vue": "2026-12-08",
+   "derniere_vue": "2026-12-08",
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": true
+  },
+  {
+   "id": "RK_188725",
+   "titre": "Responsable service formation en Assurance (H/F) Tanger",
+   "entreprise": "Groupe Vilavi",
+   "ville": "TANGER",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-responsable-service-formation-en-assurance-hf-tanger-recrutement-groupe-vilavi-tanger-188725.html",
+   "date_publication": "08/12/2026",
+   "premiere_vue": "2026-12-08",
+   "derniere_vue": "2026-12-08",
+   "origine": "collecte",
+   "nouvelle_collecte": true,
+   "vue_derniere_collecte": true
+  },
+  {
    "id": "RK_189350",
    "titre": "Chef d'Agence Adjoint (H/F)",
    "entreprise": "Sorec",
@@ -14,7 +46,7 @@
    "premiere_vue": "2026-12-08",
    "derniere_vue": "2026-12-08",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -30,7 +62,7 @@
    "premiere_vue": "2026-12-08",
    "derniere_vue": "2026-12-08",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -46,7 +78,7 @@
    "premiere_vue": "2026-12-08",
    "derniere_vue": "2026-12-08",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -62,7 +94,7 @@
    "premiere_vue": "2026-12-08",
    "derniere_vue": "2026-12-08",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -107,22 +139,6 @@
    "source": "ReKrute",
    "url": "https://www.rekrute.com/offre-emploi-infirmier-de-travail-recrutement-somagec-tanger-189285.html",
    "date_publication": "04/12/2026",
-   "premiere_vue": "2026-12-04",
-   "derniere_vue": "2026-12-08",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
-  },
-  {
-   "id": "RK_189274",
-   "titre": "Gestionnaire Clientèle (H/F) - Ouezzane",
-   "entreprise": "Attijariwafa Bank",
-   "ville": "Ouezzane",
-   "province": "Ouezzane",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-gestionnaire-clientele-hf---ouezzane-recrutement-attijariwafa-bank-ouezzane-189274.html",
-   "date_publication": "03/12/2026",
    "premiere_vue": "2026-12-04",
    "derniere_vue": "2026-12-08",
    "origine": "collecte",
