@@ -1,6 +1,22 @@
 {
- "maj_le": "2026-12-08",
+ "maj_le": "2026-12-09",
  "offres": [
+  {
+   "id": "RK_189438",
+   "titre": "Chargé d'affaires H/F",
+   "entreprise": "Auto Hall",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-charge-daffaires-hf-recrutement-auto-hall-tanger-189438.html",
+   "date_publication": "09/12/2026",
+   "premiere_vue": "2026-12-09",
+   "derniere_vue": "2026-12-09",
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": true
+  },
   {
    "id": "RK_189421",
    "titre": "Chargée des participations",
@@ -12,7 +28,7 @@
    "url": "https://www.rekrute.com/offre-emploi-chargee-des-participations-recrutement-confidentiel-tanger-189421.html",
    "date_publication": "08/12/2026",
    "premiere_vue": "2026-12-08",
-   "derniere_vue": "2026-12-08",
+   "derniere_vue": "2026-12-09",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -28,9 +44,9 @@
    "url": "https://www.rekrute.com/offre-emploi-responsable-service-formation-en-assurance-hf-tanger-recrutement-groupe-vilavi-tanger-188725.html",
    "date_publication": "08/12/2026",
    "premiere_vue": "2026-12-08",
-   "derniere_vue": "2026-12-08",
+   "derniere_vue": "2026-12-09",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -44,7 +60,7 @@
    "url": "https://www.rekrute.com/offre-emploi-chef-dagence-adjoint-hf-recrutement-sorec-tanger-189350.html",
    "date_publication": "07/12/2026",
    "premiere_vue": "2026-12-08",
-   "derniere_vue": "2026-12-08",
+   "derniere_vue": "2026-12-09",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -60,7 +76,7 @@
    "url": "https://www.rekrute.com/offre-emploi-stagiaires-rhrecrutement--pfe2027-recrutement-akkodis-maroc-casablanca-tanger-189333.html",
    "date_publication": "07/12/2026",
    "premiere_vue": "2026-12-08",
-   "derniere_vue": "2026-12-08",
+   "derniere_vue": "2026-12-09",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -76,7 +92,7 @@
    "url": "https://www.rekrute.com/offre-emploi-gestionnaire-de-paie-francaise-recrutement-manpower-agences-tanger-189324.html",
    "date_publication": "07/12/2026",
    "premiere_vue": "2026-12-08",
-   "derniere_vue": "2026-12-08",
+   "derniere_vue": "2026-12-09",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -92,7 +108,7 @@
    "url": "https://www.rekrute.com/offre-emploi-chargee-dadministration-du-personnel-rh-recrutement-groupe-vilavi-tanger-187415.html",
    "date_publication": "07/12/2026",
    "premiere_vue": "2026-12-08",
-   "derniere_vue": "2026-12-08",
+   "derniere_vue": "2026-12-09",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -108,39 +124,7 @@
    "url": "https://www.rekrute.com/offre-emploi-assistante-rh-recrutement-akdital-tetouan-189301.html",
    "date_publication": "04/12/2026",
    "premiere_vue": "2026-12-04",
-   "derniere_vue": "2026-12-08",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
-  },
-  {
-   "id": "RK_189296",
-   "titre": "Techniciens Laboratoire (Analyses médicales)",
-   "entreprise": "Akdital",
-   "ville": "Al Hoceima",
-   "province": "Al Hoceïma",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-techniciens-laboratoire-analyses-medicales-recrutement-akdital-al-hoceima-189296.html",
-   "date_publication": "04/12/2026",
-   "premiere_vue": "2026-12-04",
-   "derniere_vue": "2026-12-08",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
-  },
-  {
-   "id": "RK_189285",
-   "titre": "Infirmier de travail",
-   "entreprise": "Somagec",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-infirmier-de-travail-recrutement-somagec-tanger-189285.html",
-   "date_publication": "04/12/2026",
-   "premiere_vue": "2026-12-04",
-   "derniere_vue": "2026-12-08",
+   "derniere_vue": "2026-12-09",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
