@@ -4,11 +4,11 @@
   "sources": [
    {
     "libelle": "ReKrute",
-    "nb": 9
+    "nb": 11
    }
   ],
-  "nb_offres": 9,
-  "nb_archivees": 3,
+  "nb_offres": 11,
+  "nb_archivees": 2,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
   "limites": "Les annonces datées de plus de 30 jours sont supprimées. Les annonces sans date ou non vérifiées sont archivées et exclues du total actif.",
@@ -22,31 +22,99 @@
   "par_source": [
    {
     "libelle": "ReKrute",
-    "nb": 9
+    "nb": 11
    }
   ],
   "par_ville": [
    {
     "libelle": "Tanger",
-    "nb": 6
+    "nb": 8
    },
    {
     "libelle": "TANGER",
     "nb": 2
    },
    {
-    "libelle": "Casablanca & Tanger",
+    "libelle": "Tetouan",
     "nb": 1
    }
   ],
   "par_province": [
    {
     "libelle": "Tanger-Assilah",
-    "nb": 9
+    "nb": 10
+   },
+   {
+    "libelle": "Tétouan",
+    "nb": 1
    }
   ]
  },
  "offres": [
+  {
+   "id": "RK_189508",
+   "titre": "Superviseur Réseau",
+   "entreprise": "Groupe Labelvie   Carrefour",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-superviseur-reseau-recrutement-groupe-labelvie---carrefour-tanger-189508.html",
+   "date_publication": "10/12/2026",
+   "premiere_vue": "2026-12-10",
+   "derniere_vue": "2026-12-10",
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": true
+  },
+  {
+   "id": "RK_189502",
+   "titre": "Hôtesse d'accueil BYD",
+   "entreprise": "Auto Nejma Maroc S.A.",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-hotesse-daccueil-byd-recrutement-auto-nejma-maroc-s.a.-tanger-189502.html",
+   "date_publication": "10/12/2026",
+   "premiere_vue": "2026-12-10",
+   "derniere_vue": "2026-12-10",
+   "origine": "collecte",
+   "nouvelle_collecte": true,
+   "vue_derniere_collecte": true
+  },
+  {
+   "id": "RK_189501",
+   "titre": "Chargé d'Appui Commercial (H/F)",
+   "entreprise": "Bank Of Africa",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-charge-dappui-commercial-hf-recrutement-bank-of-africa-tanger-189501.html",
+   "date_publication": "10/12/2026",
+   "premiere_vue": "2026-12-10",
+   "derniere_vue": "2026-12-10",
+   "origine": "collecte",
+   "nouvelle_collecte": true,
+   "vue_derniere_collecte": true
+  },
+  {
+   "id": "RK_189483",
+   "titre": "Ingénieur automatisation",
+   "entreprise": "Alten Maroc",
+   "ville": "Tetouan",
+   "province": "Tétouan",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-ingenieur-automatisation-recrutement-alten-maroc-tetouan-189483.html",
+   "date_publication": "10/12/2026",
+   "premiere_vue": "2026-12-10",
+   "derniere_vue": "2026-12-10",
+   "origine": "collecte",
+   "nouvelle_collecte": true,
+   "vue_derniere_collecte": true
+  },
   {
    "id": "RK_189473",
    "titre": "Chargé(e) RH & Administration- Intérim",
@@ -76,7 +144,7 @@
    "premiere_vue": "2026-12-10",
    "derniere_vue": "2026-12-10",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -92,7 +160,7 @@
    "premiere_vue": "2026-12-10",
    "derniere_vue": "2026-12-10",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -108,7 +176,7 @@
    "premiere_vue": "2026-12-10",
    "derniere_vue": "2026-12-10",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -158,7 +226,9 @@
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
-  },
+  }
+ ],
+ "offres_archivees": [
   {
    "id": "RK_189350",
    "titre": "Chef d'Agence Adjoint (H/F)",
@@ -173,7 +243,8 @@
    "derniere_vue": "2026-12-10",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_189333",
@@ -187,58 +258,6 @@
    "date_publication": "07/12/2026",
    "premiere_vue": "2026-12-08",
    "derniere_vue": "2026-12-10",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
-  }
- ],
- "offres_archivees": [
-  {
-   "id": "RK_189324",
-   "titre": "Gestionnaire de Paie Française",
-   "entreprise": "Manpower Agences",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-gestionnaire-de-paie-francaise-recrutement-manpower-agences-tanger-189324.html",
-   "date_publication": "07/12/2026",
-   "premiere_vue": "2026-12-08",
-   "derniere_vue": "2026-12-09",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  },
-  {
-   "id": "RK_187415",
-   "titre": "Chargé(e) d’administration du personnel (RH)",
-   "entreprise": "Groupe Vilavi",
-   "ville": "TANGER",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-chargee-dadministration-du-personnel-rh-recrutement-groupe-vilavi-tanger-187415.html",
-   "date_publication": "07/12/2026",
-   "premiere_vue": "2026-12-08",
-   "derniere_vue": "2026-12-09",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  },
-  {
-   "id": "RK_189301",
-   "titre": "Assistante RH",
-   "entreprise": "Akdital",
-   "ville": "Tétouan",
-   "province": "Tétouan",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-assistante-rh-recrutement-akdital-tetouan-189301.html",
-   "date_publication": "04/12/2026",
-   "premiere_vue": "2026-12-04",
-   "derniere_vue": "2026-12-09",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": false,
