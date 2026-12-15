@@ -1,14 +1,14 @@
 {
  "meta": {
-  "collecte_le": "2026-12-14",
+  "collecte_le": "2026-12-15",
   "sources": [
    {
     "libelle": "ReKrute",
-    "nb": 19
+    "nb": 16
    }
   ],
-  "nb_offres": 19,
-  "nb_archivees": 2,
+  "nb_offres": 16,
+  "nb_archivees": 5,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
   "limites": "Les annonces datées de plus de 30 jours sont supprimées. Les annonces sans date ou non vérifiées sont archivées et exclues du total actif.",
@@ -16,27 +16,27 @@
    "ReKrute": "OK",
    "Emploi.ma": "collecte automatique bloquée (HTTP 403)"
   },
-  "nouvelles": 5
+  "nouvelles": 2
  },
  "agregats": {
   "par_source": [
    {
     "libelle": "ReKrute",
-    "nb": 19
+    "nb": 16
    }
   ],
   "par_ville": [
    {
     "libelle": "Tanger",
-    "nb": 9
+    "nb": 8
    },
    {
     "libelle": "Tetouan",
-    "nb": 5
+    "nb": 4
    },
    {
     "libelle": "TANGER",
-    "nb": 3
+    "nb": 2
    },
    {
     "libelle": "Tétouan",
@@ -50,15 +50,47 @@
   "par_province": [
    {
     "libelle": "Tanger-Assilah",
-    "nb": 12
+    "nb": 10
    },
    {
     "libelle": "Tétouan",
-    "nb": 7
+    "nb": 6
    }
   ]
  },
  "offres": [
+  {
+   "id": "RK_189650",
+   "titre": "Responsable Groupe d'Agence",
+   "entreprise": "Fondation Arrawaj",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-responsable-groupe-dagence-recrutement-fondation-arrawaj-tanger-189650.html",
+   "date_publication": "15/12/2026",
+   "premiere_vue": "2026-12-15",
+   "derniere_vue": "2026-12-15",
+   "origine": "collecte",
+   "nouvelle_collecte": true,
+   "vue_derniere_collecte": true
+  },
+  {
+   "id": "RK_189634",
+   "titre": "Chargé Administration des ventes (H/F)",
+   "entreprise": "Jameel Motors",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-charge-administration-des-ventes-hf-recrutement-jameel-motors-tanger-189634.html",
+   "date_publication": "14/12/2026",
+   "premiere_vue": "2026-12-15",
+   "derniere_vue": "2026-12-15",
+   "origine": "collecte",
+   "nouvelle_collecte": true,
+   "vue_derniere_collecte": true
+  },
   {
    "id": "RK_189613",
    "titre": "Manager H/F",
@@ -70,9 +102,9 @@
    "url": "https://www.rekrute.com/offre-emploi-manager-hf-recrutement-mcdonalds-maroc-tanger-189613.html",
    "date_publication": "14/12/2026",
    "premiere_vue": "2026-12-14",
-   "derniere_vue": "2026-12-14",
+   "derniere_vue": "2026-12-15",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -86,9 +118,9 @@
    "url": "https://www.rekrute.com/offre-emploi-manager-hf-recrutement-mcdonalds-maroc-martil-189612.html",
    "date_publication": "14/12/2026",
    "premiere_vue": "2026-12-14",
-   "derniere_vue": "2026-12-14",
+   "derniere_vue": "2026-12-15",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -102,9 +134,9 @@
    "url": "https://www.rekrute.com/offre-emploi-chargee-dadministration-du-personnel-rh-recrutement-groupe-vilavi-tanger-189610.html",
    "date_publication": "14/12/2026",
    "premiere_vue": "2026-12-14",
-   "derniere_vue": "2026-12-14",
+   "derniere_vue": "2026-12-15",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -118,9 +150,9 @@
    "url": "https://www.rekrute.com/offre-emploi-infirmier-de-travail-recrutement-somagec-tanger-189285.html",
    "date_publication": "14/12/2026",
    "premiere_vue": "2026-12-14",
-   "derniere_vue": "2026-12-14",
+   "derniere_vue": "2026-12-15",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -134,9 +166,9 @@
    "url": "https://www.rekrute.com/offre-emploi-responsable-service-formation-en-assurance-hf-tanger-recrutement-groupe-vilavi-tanger-188725.html",
    "date_publication": "14/12/2026",
    "premiere_vue": "2026-12-14",
-   "derniere_vue": "2026-12-14",
+   "derniere_vue": "2026-12-15",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -150,7 +182,7 @@
    "url": "https://www.rekrute.com/offre-emploi-responsable-groupe-dagence-recrutement-fondation-arrawaj-tetouan-189564.html",
    "date_publication": "11/12/2026",
    "premiere_vue": "2026-12-12",
-   "derniere_vue": "2026-12-14",
+   "derniere_vue": "2026-12-15",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -166,7 +198,7 @@
    "url": "https://www.rekrute.com/offre-emploi-charge-de-portefeuille-hf-recrutement-fondation-arrawaj-tanger-189540.html",
    "date_publication": "11/12/2026",
    "premiere_vue": "2026-12-12",
-   "derniere_vue": "2026-12-14",
+   "derniere_vue": "2026-12-15",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -182,7 +214,7 @@
    "url": "https://www.rekrute.com/offre-emploi-technicien-logistique-recrutement-alten-maroc-tetouan-189521.html",
    "date_publication": "11/12/2026",
    "premiere_vue": "2026-12-11",
-   "derniere_vue": "2026-12-14",
+   "derniere_vue": "2026-12-15",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -198,7 +230,7 @@
    "url": "https://www.rekrute.com/offre-emploi-pilote-co-modif-recrutement-alten-maroc-tetouan-189518.html",
    "date_publication": "11/12/2026",
    "premiere_vue": "2026-12-11",
-   "derniere_vue": "2026-12-14",
+   "derniere_vue": "2026-12-15",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -214,7 +246,7 @@
    "url": "https://www.rekrute.com/offre-emploi-pilote-moyens-et-validation-recrutement-alten-maroc-tetouan-189517.html",
    "date_publication": "11/12/2026",
    "premiere_vue": "2026-12-11",
-   "derniere_vue": "2026-12-14",
+   "derniere_vue": "2026-12-15",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -230,7 +262,7 @@
    "url": "https://www.rekrute.com/offre-emploi-ingenieur-junior-hf---genie-industriel-genie-des-procedes-mecanique-supply-chain-planning-recrutement-alten-maroc-tetouan-189515.html",
    "date_publication": "11/12/2026",
    "premiere_vue": "2026-12-11",
-   "derniere_vue": "2026-12-14",
+   "derniere_vue": "2026-12-15",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -246,7 +278,7 @@
    "url": "https://www.rekrute.com/offre-emploi-superviseur-reseau-recrutement-groupe-labelvie---carrefour-tanger-189508.html",
    "date_publication": "10/12/2026",
    "premiere_vue": "2026-12-10",
-   "derniere_vue": "2026-12-14",
+   "derniere_vue": "2026-12-15",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -262,7 +294,7 @@
    "url": "https://www.rekrute.com/offre-emploi-hotesse-daccueil-byd-recrutement-auto-nejma-maroc-s.a.-tanger-189502.html",
    "date_publication": "10/12/2026",
    "premiere_vue": "2026-12-10",
-   "derniere_vue": "2026-12-14",
+   "derniere_vue": "2026-12-15",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -278,11 +310,13 @@
    "url": "https://www.rekrute.com/offre-emploi-charge-dappui-commercial-hf-recrutement-bank-of-africa-tanger-189501.html",
    "date_publication": "10/12/2026",
    "premiere_vue": "2026-12-10",
-   "derniere_vue": "2026-12-14",
+   "derniere_vue": "2026-12-15",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
-  },
+  }
+ ],
+ "offres_archivees": [
   {
    "id": "RK_189483",
    "titre": "Ingénieur automatisation",
@@ -297,7 +331,8 @@
    "derniere_vue": "2026-12-14",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_189473",
@@ -313,7 +348,8 @@
    "derniere_vue": "2026-12-14",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_189466",
@@ -329,7 +365,8 @@
    "derniere_vue": "2026-12-14",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_189462",
@@ -345,7 +382,8 @@
    "derniere_vue": "2026-12-14",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_189456",
@@ -359,41 +397,6 @@
    "date_publication": "09/12/2026",
    "premiere_vue": "2026-12-10",
    "derniere_vue": "2026-12-14",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
-  }
- ],
- "offres_archivees": [
-  {
-   "id": "RK_189438",
-   "titre": "Chargé d'affaires H/F",
-   "entreprise": "Auto Hall",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-charge-daffaires-hf-recrutement-auto-hall-tanger-189438.html",
-   "date_publication": "09/12/2026",
-   "premiere_vue": "2026-12-09",
-   "derniere_vue": "2026-12-13",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  },
-  {
-   "id": "RK_189421",
-   "titre": "Chargée des participations",
-   "entreprise": "",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-chargee-des-participations-recrutement-confidentiel-tanger-189421.html",
-   "date_publication": "08/12/2026",
-   "premiere_vue": "2026-12-08",
-   "derniere_vue": "2026-12-13",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": false,
