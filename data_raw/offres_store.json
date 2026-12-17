@@ -1,5 +1,5 @@
 {
- "maj_le": "2026-12-16",
+ "maj_le": "2026-12-17",
  "offres": [
   {
    "id": "RK_189701",
@@ -12,9 +12,9 @@
    "url": "https://www.rekrute.com/offre-emploi-superviseur-polyvalent-recrutement-ocs-group-tanger-189701.html",
    "date_publication": "16/12/2026",
    "premiere_vue": "2026-12-16",
-   "derniere_vue": "2026-12-16",
+   "derniere_vue": "2026-12-17",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -28,9 +28,9 @@
    "url": "https://www.rekrute.com/offre-emploi-chargee-daccueil---tanger-recrutement-saham-bank-tanger-189685.html",
    "date_publication": "16/12/2026",
    "premiere_vue": "2026-12-16",
-   "derniere_vue": "2026-12-16",
+   "derniere_vue": "2026-12-17",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -44,9 +44,9 @@
    "url": "https://www.rekrute.com/offre-emploi-technico-commerciale-industrielle-secteur-automobile-recrutement-eni-group-tanger-189462.html",
    "date_publication": "16/12/2026",
    "premiere_vue": "2026-12-16",
-   "derniere_vue": "2026-12-16",
+   "derniere_vue": "2026-12-17",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -60,9 +60,9 @@
    "url": "https://www.rekrute.com/offre-emploi-chargees-daffaires-entreprises-recrutement-cih-bank-tanger-189169.html",
    "date_publication": "16/12/2026",
    "premiere_vue": "2026-12-16",
-   "derniere_vue": "2026-12-16",
+   "derniere_vue": "2026-12-17",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -76,9 +76,9 @@
    "url": "https://www.rekrute.com/offre-emploi-ingenieur-qualite-secteur-agroalimentaire-recrutement-groupe-bel-tanger-188616.html",
    "date_publication": "16/12/2026",
    "premiere_vue": "2026-12-16",
-   "derniere_vue": "2026-12-16",
+   "derniere_vue": "2026-12-17",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -92,9 +92,9 @@
    "url": "https://www.rekrute.com/offre-emploi-technicienne-qualite-fai-recrutement-akkodis-maroc-tanger-178157.html",
    "date_publication": "16/12/2026",
    "premiere_vue": "2026-12-16",
-   "derniere_vue": "2026-12-16",
+   "derniere_vue": "2026-12-17",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -108,7 +108,7 @@
    "url": "https://www.rekrute.com/offre-emploi-chargee-moyens-generaux-recrutement-tmsa-tetouan-189679.html",
    "date_publication": "15/12/2026",
    "premiere_vue": "2026-12-16",
-   "derniere_vue": "2026-12-16",
+   "derniere_vue": "2026-12-17",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -124,7 +124,7 @@
    "url": "https://www.rekrute.com/offre-emploi-responsable-groupe-dagence-recrutement-fondation-arrawaj-tanger-189650.html",
    "date_publication": "15/12/2026",
    "premiere_vue": "2026-12-15",
-   "derniere_vue": "2026-12-16",
+   "derniere_vue": "2026-12-17",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -140,9 +140,9 @@
    "url": "https://www.rekrute.com/offre-emploi-chargee-des-participations-recrutement-confidentiel-tanger-189421.html",
    "date_publication": "15/12/2026",
    "premiere_vue": "2026-12-16",
-   "derniere_vue": "2026-12-16",
+   "derniere_vue": "2026-12-17",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -156,7 +156,7 @@
    "url": "https://www.rekrute.com/offre-emploi-charge-administration-des-ventes-hf-recrutement-jameel-motors-tanger-189634.html",
    "date_publication": "14/12/2026",
    "premiere_vue": "2026-12-15",
-   "derniere_vue": "2026-12-16",
+   "derniere_vue": "2026-12-17",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -172,7 +172,7 @@
    "url": "https://www.rekrute.com/offre-emploi-manager-hf-recrutement-mcdonalds-maroc-tanger-189613.html",
    "date_publication": "14/12/2026",
    "premiere_vue": "2026-12-14",
-   "derniere_vue": "2026-12-16",
+   "derniere_vue": "2026-12-17",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -188,7 +188,7 @@
    "url": "https://www.rekrute.com/offre-emploi-manager-hf-recrutement-mcdonalds-maroc-martil-189612.html",
    "date_publication": "14/12/2026",
    "premiere_vue": "2026-12-14",
-   "derniere_vue": "2026-12-16",
+   "derniere_vue": "2026-12-17",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -204,7 +204,7 @@
    "url": "https://www.rekrute.com/offre-emploi-chargee-dadministration-du-personnel-rh-recrutement-groupe-vilavi-tanger-189610.html",
    "date_publication": "14/12/2026",
    "premiere_vue": "2026-12-14",
-   "derniere_vue": "2026-12-16",
+   "derniere_vue": "2026-12-17",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -220,7 +220,7 @@
    "url": "https://www.rekrute.com/offre-emploi-infirmier-de-travail-recrutement-somagec-tanger-189285.html",
    "date_publication": "14/12/2026",
    "premiere_vue": "2026-12-14",
-   "derniere_vue": "2026-12-16",
+   "derniere_vue": "2026-12-17",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -236,7 +236,7 @@
    "url": "https://www.rekrute.com/offre-emploi-responsable-service-formation-en-assurance-hf-tanger-recrutement-groupe-vilavi-tanger-188725.html",
    "date_publication": "14/12/2026",
    "premiere_vue": "2026-12-14",
-   "derniere_vue": "2026-12-16",
+   "derniere_vue": "2026-12-17",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
