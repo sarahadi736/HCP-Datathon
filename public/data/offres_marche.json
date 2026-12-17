@@ -4,10 +4,10 @@
   "sources": [
    {
     "libelle": "ReKrute",
-    "nb": 16
+    "nb": 15
    }
   ],
-  "nb_offres": 16,
+  "nb_offres": 15,
   "nb_archivees": 1,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
@@ -16,13 +16,13 @@
    "ReKrute": "OK",
    "Emploi.ma": "collecte automatique bloquée (HTTP 403)"
   },
-  "nouvelles": 1
+  "nouvelles": 0
  },
  "agregats": {
   "par_source": [
    {
     "libelle": "ReKrute",
-    "nb": 16
+    "nb": 15
    }
   ],
   "par_ville": [
@@ -31,11 +31,11 @@
     "nb": 10
    },
    {
-    "libelle": "TANGER",
-    "nb": 2
+    "libelle": "Kénitra Rabat Tanger",
+    "nb": 1
    },
    {
-    "libelle": "Kénitra Rabat Tanger",
+    "libelle": "TANGER",
     "nb": 1
    },
    {
@@ -54,7 +54,7 @@
   "par_province": [
    {
     "libelle": "Tanger-Assilah",
-    "nb": 14
+    "nb": 13
    },
    {
     "libelle": "Tétouan",
@@ -92,7 +92,7 @@
    "premiere_vue": "2026-12-17",
    "derniere_vue": "2026-12-17",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -288,22 +288,6 @@
    "vue_derniere_collecte": true
   },
   {
-   "id": "RK_189610",
-   "titre": "Chargé(e) d’administration du personnel (RH)",
-   "entreprise": "Groupe Vilavi",
-   "ville": "TANGER",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-chargee-dadministration-du-personnel-rh-recrutement-groupe-vilavi-tanger-189610.html",
-   "date_publication": "14/12/2026",
-   "premiere_vue": "2026-12-14",
-   "derniere_vue": "2026-12-17",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
-  },
-  {
    "id": "RK_188725",
    "titre": "Responsable service formation en Assurance (H/F) Tanger",
    "entreprise": "Groupe Vilavi",
@@ -322,14 +306,14 @@
  ],
  "offres_archivees": [
   {
-   "id": "RK_189285",
-   "titre": "Infirmier de travail",
-   "entreprise": "Somagec",
-   "ville": "Tanger",
+   "id": "RK_189610",
+   "titre": "Chargé(e) d’administration du personnel (RH)",
+   "entreprise": "Groupe Vilavi",
+   "ville": "TANGER",
    "province": "Tanger-Assilah",
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-infirmier-de-travail-recrutement-somagec-tanger-189285.html",
+   "url": "https://www.rekrute.com/offre-emploi-chargee-dadministration-du-personnel-rh-recrutement-groupe-vilavi-tanger-189610.html",
    "date_publication": "14/12/2026",
    "premiere_vue": "2026-12-14",
    "derniere_vue": "2026-12-17",

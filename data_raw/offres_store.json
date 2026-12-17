@@ -30,7 +30,7 @@
    "premiere_vue": "2026-12-17",
    "derniere_vue": "2026-12-17",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -218,22 +218,6 @@
    "region": "Tanger-Tétouan-Al Hoceïma",
    "source": "ReKrute",
    "url": "https://www.rekrute.com/offre-emploi-manager-hf-recrutement-mcdonalds-maroc-martil-189612.html",
-   "date_publication": "14/12/2026",
-   "premiere_vue": "2026-12-14",
-   "derniere_vue": "2026-12-17",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
-  },
-  {
-   "id": "RK_189610",
-   "titre": "Chargé(e) d’administration du personnel (RH)",
-   "entreprise": "Groupe Vilavi",
-   "ville": "TANGER",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-chargee-dadministration-du-personnel-rh-recrutement-groupe-vilavi-tanger-189610.html",
    "date_publication": "14/12/2026",
    "premiere_vue": "2026-12-14",
    "derniere_vue": "2026-12-17",
