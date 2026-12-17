@@ -4,11 +4,11 @@
   "sources": [
    {
     "libelle": "ReKrute",
-    "nb": 15
+    "nb": 16
    }
   ],
-  "nb_offres": 15,
-  "nb_archivees": 0,
+  "nb_offres": 16,
+  "nb_archivees": 1,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
   "limites": "Les annonces datées de plus de 30 jours sont supprimées. Les annonces sans date ou non vérifiées sont archivées et exclues du total actif.",
@@ -16,23 +16,27 @@
    "ReKrute": "OK",
    "Emploi.ma": "collecte automatique bloquée (HTTP 403)"
   },
-  "nouvelles": 0
+  "nouvelles": 1
  },
  "agregats": {
   "par_source": [
    {
     "libelle": "ReKrute",
-    "nb": 15
+    "nb": 16
    }
   ],
   "par_ville": [
    {
     "libelle": "Tanger",
-    "nb": 11
+    "nb": 10
    },
    {
     "libelle": "TANGER",
     "nb": 2
+   },
+   {
+    "libelle": "Kénitra Rabat Tanger",
+    "nb": 1
    },
    {
     "libelle": "Tétouan",
@@ -41,12 +45,16 @@
    {
     "libelle": "martil",
     "nb": 1
+   },
+   {
+    "libelle": "tanger",
+    "nb": 1
    }
   ],
   "par_province": [
    {
     "libelle": "Tanger-Assilah",
-    "nb": 13
+    "nb": 14
    },
    {
     "libelle": "Tétouan",
@@ -55,6 +63,38 @@
   ]
  },
  "offres": [
+  {
+   "id": "RK_189725",
+   "titre": "Caissier – Tanger",
+   "entreprise": "Crit",
+   "ville": "tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-caissier-tanger-recrutement-crit-tanger-189725.html",
+   "date_publication": "17/12/2026",
+   "premiere_vue": "2026-12-17",
+   "derniere_vue": "2026-12-17",
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": true
+  },
+  {
+   "id": "RK_189712",
+   "titre": "Chargé d'affaires H/F",
+   "entreprise": "Crit",
+   "ville": "Kénitra Rabat Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-charge-daffaires-hf-recrutement-crit-kenitra-rabat-tanger-189712.html",
+   "date_publication": "17/12/2026",
+   "premiere_vue": "2026-12-17",
+   "derniere_vue": "2026-12-17",
+   "origine": "collecte",
+   "nouvelle_collecte": true,
+   "vue_derniere_collecte": true
+  },
   {
    "id": "RK_189701",
    "titre": "Superviseur Polyvalent",
@@ -264,22 +304,6 @@
    "vue_derniere_collecte": true
   },
   {
-   "id": "RK_189285",
-   "titre": "Infirmier de travail",
-   "entreprise": "Somagec",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-infirmier-de-travail-recrutement-somagec-tanger-189285.html",
-   "date_publication": "14/12/2026",
-   "premiere_vue": "2026-12-14",
-   "derniere_vue": "2026-12-17",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
-  },
-  {
    "id": "RK_188725",
    "titre": "Responsable service formation en Assurance (H/F) Tanger",
    "entreprise": "Groupe Vilavi",
@@ -296,5 +320,23 @@
    "vue_derniere_collecte": true
   }
  ],
- "offres_archivees": []
+ "offres_archivees": [
+  {
+   "id": "RK_189285",
+   "titre": "Infirmier de travail",
+   "entreprise": "Somagec",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-infirmier-de-travail-recrutement-somagec-tanger-189285.html",
+   "date_publication": "14/12/2026",
+   "premiere_vue": "2026-12-14",
+   "derniere_vue": "2026-12-17",
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
+  }
+ ]
 }
