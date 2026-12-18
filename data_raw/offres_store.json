@@ -192,54 +192,6 @@
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
-  },
-  {
-   "id": "RK_189613",
-   "titre": "Manager H/F",
-   "entreprise": "Mcdonalds Maroc",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-manager-hf-recrutement-mcdonalds-maroc-tanger-189613.html",
-   "date_publication": "14/12/2026",
-   "premiere_vue": "2026-12-14",
-   "derniere_vue": "2026-12-18",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
-  },
-  {
-   "id": "RK_189612",
-   "titre": "Manager H/F",
-   "entreprise": "Mcdonalds Maroc",
-   "ville": "martil",
-   "province": "Tétouan",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-manager-hf-recrutement-mcdonalds-maroc-martil-189612.html",
-   "date_publication": "14/12/2026",
-   "premiere_vue": "2026-12-14",
-   "derniere_vue": "2026-12-18",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
-  },
-  {
-   "id": "RK_188725",
-   "titre": "Responsable service formation en Assurance (H/F) Tanger",
-   "entreprise": "Groupe Vilavi",
-   "ville": "TANGER",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-responsable-service-formation-en-assurance-hf-tanger-recrutement-groupe-vilavi-tanger-188725.html",
-   "date_publication": "14/12/2026",
-   "premiere_vue": "2026-12-14",
-   "derniere_vue": "2026-12-18",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
   }
  ]
 }

@@ -4,11 +4,11 @@
   "sources": [
    {
     "libelle": "ReKrute",
-    "nb": 15
+    "nb": 12
    }
   ],
-  "nb_offres": 15,
-  "nb_archivees": 0,
+  "nb_offres": 12,
+  "nb_archivees": 3,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
   "limites": "Les annonces datées de plus de 30 jours sont supprimées. Les annonces sans date ou non vérifiées sont archivées et exclues du total actif.",
@@ -22,28 +22,20 @@
   "par_source": [
    {
     "libelle": "ReKrute",
-    "nb": 15
+    "nb": 12
    }
   ],
   "par_ville": [
    {
     "libelle": "Tanger",
-    "nb": 10
+    "nb": 9
    },
    {
     "libelle": "Kénitra Rabat Tanger",
     "nb": 1
    },
    {
-    "libelle": "TANGER",
-    "nb": 1
-   },
-   {
     "libelle": "Tétouan",
-    "nb": 1
-   },
-   {
-    "libelle": "martil",
     "nb": 1
    },
    {
@@ -54,11 +46,11 @@
   "par_province": [
    {
     "libelle": "Tanger-Assilah",
-    "nb": 13
+    "nb": 11
    },
    {
     "libelle": "Tétouan",
-    "nb": 2
+    "nb": 1
    }
   ]
  },
@@ -254,7 +246,9 @@
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
-  },
+  }
+ ],
+ "offres_archivees": [
   {
    "id": "RK_189613",
    "titre": "Manager H/F",
@@ -269,7 +263,8 @@
    "derniere_vue": "2026-12-18",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_189612",
@@ -285,7 +280,8 @@
    "derniere_vue": "2026-12-18",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_188725",
@@ -301,8 +297,8 @@
    "derniere_vue": "2026-12-18",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   }
- ],
- "offres_archivees": []
+ ]
 }
