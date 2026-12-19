@@ -4,11 +4,11 @@
   "sources": [
    {
     "libelle": "ReKrute",
-    "nb": 10
+    "nb": 9
    }
   ],
-  "nb_offres": 10,
-  "nb_archivees": 0,
+  "nb_offres": 9,
+  "nb_archivees": 1,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
   "limites": "Les annonces datées de plus de 30 jours sont supprimées. Les annonces sans date ou non vérifiées sont archivées et exclues du total actif.",
@@ -22,13 +22,13 @@
   "par_source": [
    {
     "libelle": "ReKrute",
-    "nb": 10
+    "nb": 9
    }
   ],
   "par_ville": [
    {
     "libelle": "Tanger",
-    "nb": 7
+    "nb": 6
    },
    {
     "libelle": "Kénitra Rabat Tanger",
@@ -46,7 +46,7 @@
   "par_province": [
    {
     "libelle": "Tanger-Assilah",
-    "nb": 9
+    "nb": 8
    },
    {
     "libelle": "Tétouan",
@@ -198,7 +198,9 @@
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
-  },
+  }
+ ],
+ "offres_archivees": [
   {
    "id": "RK_189421",
    "titre": "Chargé(e) des participations",
@@ -213,8 +215,8 @@
    "derniere_vue": "2026-12-19",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   }
- ],
- "offres_archivees": []
+ ]
 }

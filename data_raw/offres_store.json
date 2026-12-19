@@ -144,22 +144,6 @@
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
-  },
-  {
-   "id": "RK_189421",
-   "titre": "Chargé(e) des participations",
-   "entreprise": "",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-chargee-des-participations-recrutement-confidentiel-tanger-189421.html",
-   "date_publication": "15/12/2026",
-   "premiere_vue": "2026-12-16",
-   "derniere_vue": "2026-12-19",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
   }
  ]
 }
