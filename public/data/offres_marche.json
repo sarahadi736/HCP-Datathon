@@ -4,11 +4,11 @@
   "sources": [
    {
     "libelle": "ReKrute",
-    "nb": 9
+    "nb": 3
    }
   ],
-  "nb_offres": 9,
-  "nb_archivees": 0,
+  "nb_offres": 3,
+  "nb_archivees": 8,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
   "limites": "Les annonces datées de plus de 30 jours sont supprimées. Les annonces sans date ou non vérifiées sont archivées et exclues du total actif.",
@@ -16,27 +16,19 @@
    "ReKrute": "OK",
    "Emploi.ma": "collecte automatique bloquée (HTTP 403)"
   },
-  "nouvelles": 0
+  "nouvelles": 2
  },
  "agregats": {
   "par_source": [
    {
     "libelle": "ReKrute",
-    "nb": 9
+    "nb": 3
    }
   ],
   "par_ville": [
    {
-    "libelle": "Tanger",
-    "nb": 6
-   },
-   {
-    "libelle": "Kénitra Rabat Tanger",
-    "nb": 1
-   },
-   {
-    "libelle": "Tétouan",
-    "nb": 1
+    "libelle": "TANGER",
+    "nb": 2
    },
    {
     "libelle": "tanger",
@@ -46,15 +38,43 @@
   "par_province": [
    {
     "libelle": "Tanger-Assilah",
-    "nb": 8
-   },
-   {
-    "libelle": "Tétouan",
-    "nb": 1
+    "nb": 3
    }
   ]
  },
  "offres": [
+  {
+   "id": "RK_189610",
+   "titre": "Chargé(e) d’administration du personnel (RH)",
+   "entreprise": "Groupe Vilavi",
+   "ville": "TANGER",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-chargee-dadministration-du-personnel-rh-recrutement-groupe-vilavi-tanger-189610.html",
+   "date_publication": "21/12/2026",
+   "premiere_vue": "2026-12-21",
+   "derniere_vue": "2026-12-21",
+   "origine": "collecte",
+   "nouvelle_collecte": true,
+   "vue_derniere_collecte": true
+  },
+  {
+   "id": "RK_188725",
+   "titre": "Responsable service formation en Assurance (H/F) Tanger",
+   "entreprise": "Groupe Vilavi",
+   "ville": "TANGER",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-responsable-service-formation-en-assurance-hf-tanger-recrutement-groupe-vilavi-tanger-188725.html",
+   "date_publication": "21/12/2026",
+   "premiere_vue": "2026-12-21",
+   "derniere_vue": "2026-12-21",
+   "origine": "collecte",
+   "nouvelle_collecte": true,
+   "vue_derniere_collecte": true
+  },
   {
    "id": "RK_189725",
    "titre": "Caissier – Tanger",
@@ -70,7 +90,9 @@
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
-  },
+  }
+ ],
+ "offres_archivees": [
   {
    "id": "RK_189712",
    "titre": "Chargé d'affaires H/F",
@@ -85,7 +107,8 @@
    "derniere_vue": "2026-12-21",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_189701",
@@ -101,7 +124,8 @@
    "derniere_vue": "2026-12-21",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_189685",
@@ -117,7 +141,8 @@
    "derniere_vue": "2026-12-21",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_189462",
@@ -133,7 +158,8 @@
    "derniere_vue": "2026-12-21",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_189169",
@@ -149,7 +175,8 @@
    "derniere_vue": "2026-12-21",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_188616",
@@ -165,7 +192,8 @@
    "derniere_vue": "2026-12-21",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_178157",
@@ -181,7 +209,8 @@
    "derniere_vue": "2026-12-21",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_189679",
@@ -197,8 +226,8 @@
    "derniere_vue": "2026-12-21",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   }
- ],
- "offres_archivees": []
+ ]
 }
