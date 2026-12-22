@@ -2,6 +2,22 @@
  "maj_le": "2026-12-22",
  "offres": [
   {
+   "id": "RK_189906",
+   "titre": "Superviseur Réseau - Ksar El Kébir",
+   "entreprise": "Groupe Labelvie   Carrefour",
+   "ville": "Ksar El Kébir",
+   "province": "Larache",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-superviseur-reseau---ksar-el-kebir-recrutement-groupe-labelvie---carrefour-ksar-el-kebir-189906.html",
+   "date_publication": "22/12/2026",
+   "premiere_vue": "2026-12-22",
+   "derniere_vue": "2026-12-22",
+   "origine": "collecte",
+   "nouvelle_collecte": true,
+   "vue_derniere_collecte": true
+  },
+  {
    "id": "RK_189610",
    "titre": "Chargé(e) d’administration du personnel (RH)",
    "entreprise": "Groupe Vilavi",
@@ -30,7 +46,7 @@
    "premiere_vue": "2026-12-22",
    "derniere_vue": "2026-12-22",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
