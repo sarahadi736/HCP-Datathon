@@ -1,5 +1,5 @@
 {
- "maj_le": "2026-12-21",
+ "maj_le": "2026-12-22",
  "offres": [
   {
    "id": "RK_189610",
@@ -12,7 +12,23 @@
    "url": "https://www.rekrute.com/offre-emploi-chargee-dadministration-du-personnel-rh-recrutement-groupe-vilavi-tanger-189610.html",
    "date_publication": "21/12/2026",
    "premiere_vue": "2026-12-21",
-   "derniere_vue": "2026-12-21",
+   "derniere_vue": "2026-12-22",
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": true
+  },
+  {
+   "id": "RK_189462",
+   "titre": "Technico-Commercial(e) Industriel(le) – Secteur Automobile - CDI",
+   "entreprise": "Eni Group",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-technico-commerciale-industrielle-secteur-automobile---cdi-recrutement-eni-group-tanger-189462.html",
+   "date_publication": "21/12/2026",
+   "premiere_vue": "2026-12-22",
+   "derniere_vue": "2026-12-22",
    "origine": "collecte",
    "nouvelle_collecte": true,
    "vue_derniere_collecte": true
@@ -28,23 +44,7 @@
    "url": "https://www.rekrute.com/offre-emploi-responsable-service-formation-en-assurance-hf-tanger-recrutement-groupe-vilavi-tanger-188725.html",
    "date_publication": "21/12/2026",
    "premiere_vue": "2026-12-21",
-   "derniere_vue": "2026-12-21",
-   "origine": "collecte",
-   "nouvelle_collecte": true,
-   "vue_derniere_collecte": true
-  },
-  {
-   "id": "RK_189725",
-   "titre": "Caissier – Tanger",
-   "entreprise": "Crit",
-   "ville": "tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-caissier-tanger-recrutement-crit-tanger-189725.html",
-   "date_publication": "17/12/2026",
-   "premiere_vue": "2026-12-17",
-   "derniere_vue": "2026-12-21",
+   "derniere_vue": "2026-12-22",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "collecte_le": "2026-12-21",
+  "collecte_le": "2026-12-22",
   "sources": [
    {
     "libelle": "ReKrute",
@@ -8,7 +8,7 @@
    }
   ],
   "nb_offres": 3,
-  "nb_archivees": 8,
+  "nb_archivees": 1,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
   "limites": "Les annonces datées de plus de 30 jours sont supprimées. Les annonces sans date ou non vérifiées sont archivées et exclues du total actif.",
@@ -16,7 +16,7 @@
    "ReKrute": "OK",
    "Emploi.ma": "collecte automatique bloquée (HTTP 403)"
   },
-  "nouvelles": 2
+  "nouvelles": 1
  },
  "agregats": {
   "par_source": [
@@ -31,7 +31,7 @@
     "nb": 2
    },
    {
-    "libelle": "tanger",
+    "libelle": "Tanger",
     "nb": 1
    }
   ],
@@ -54,7 +54,23 @@
    "url": "https://www.rekrute.com/offre-emploi-chargee-dadministration-du-personnel-rh-recrutement-groupe-vilavi-tanger-189610.html",
    "date_publication": "21/12/2026",
    "premiere_vue": "2026-12-21",
-   "derniere_vue": "2026-12-21",
+   "derniere_vue": "2026-12-22",
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": true
+  },
+  {
+   "id": "RK_189462",
+   "titre": "Technico-Commercial(e) Industriel(le) – Secteur Automobile - CDI",
+   "entreprise": "Eni Group",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-technico-commerciale-industrielle-secteur-automobile---cdi-recrutement-eni-group-tanger-189462.html",
+   "date_publication": "21/12/2026",
+   "premiere_vue": "2026-12-22",
+   "derniere_vue": "2026-12-22",
    "origine": "collecte",
    "nouvelle_collecte": true,
    "vue_derniere_collecte": true
@@ -70,11 +86,13 @@
    "url": "https://www.rekrute.com/offre-emploi-responsable-service-formation-en-assurance-hf-tanger-recrutement-groupe-vilavi-tanger-188725.html",
    "date_publication": "21/12/2026",
    "premiere_vue": "2026-12-21",
-   "derniere_vue": "2026-12-21",
+   "derniere_vue": "2026-12-22",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
-  },
+  }
+ ],
+ "offres_archivees": [
   {
    "id": "RK_189725",
    "titre": "Caissier – Tanger",
@@ -86,143 +104,6 @@
    "url": "https://www.rekrute.com/offre-emploi-caissier-tanger-recrutement-crit-tanger-189725.html",
    "date_publication": "17/12/2026",
    "premiere_vue": "2026-12-17",
-   "derniere_vue": "2026-12-21",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
-  }
- ],
- "offres_archivees": [
-  {
-   "id": "RK_189712",
-   "titre": "Chargé d'affaires H/F",
-   "entreprise": "Crit",
-   "ville": "Kénitra Rabat Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-charge-daffaires-hf-recrutement-crit-kenitra-rabat-tanger-189712.html",
-   "date_publication": "17/12/2026",
-   "premiere_vue": "2026-12-17",
-   "derniere_vue": "2026-12-21",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  },
-  {
-   "id": "RK_189701",
-   "titre": "Superviseur Polyvalent",
-   "entreprise": "Ocs Group",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-superviseur-polyvalent-recrutement-ocs-group-tanger-189701.html",
-   "date_publication": "16/12/2026",
-   "premiere_vue": "2026-12-16",
-   "derniere_vue": "2026-12-21",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  },
-  {
-   "id": "RK_189685",
-   "titre": "Chargé(e) d'accueil - Tanger",
-   "entreprise": "Saham Bank",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-chargee-daccueil---tanger-recrutement-saham-bank-tanger-189685.html",
-   "date_publication": "16/12/2026",
-   "premiere_vue": "2026-12-16",
-   "derniere_vue": "2026-12-21",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  },
-  {
-   "id": "RK_189462",
-   "titre": "Technico-Commercial(e) Industriel(le) – Secteur Automobile",
-   "entreprise": "Eni Group",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-technico-commerciale-industrielle-secteur-automobile-recrutement-eni-group-tanger-189462.html",
-   "date_publication": "16/12/2026",
-   "premiere_vue": "2026-12-16",
-   "derniere_vue": "2026-12-21",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  },
-  {
-   "id": "RK_189169",
-   "titre": "Chargé(e)s d’Affaires Entreprises",
-   "entreprise": "Cih Bank",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-chargees-daffaires-entreprises-recrutement-cih-bank-tanger-189169.html",
-   "date_publication": "16/12/2026",
-   "premiere_vue": "2026-12-16",
-   "derniere_vue": "2026-12-21",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  },
-  {
-   "id": "RK_188616",
-   "titre": "Ingénieur Qualité (Secteur agroalimentaire)",
-   "entreprise": "Groupe Bel",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-ingenieur-qualite-secteur-agroalimentaire-recrutement-groupe-bel-tanger-188616.html",
-   "date_publication": "16/12/2026",
-   "premiere_vue": "2026-12-16",
-   "derniere_vue": "2026-12-21",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  },
-  {
-   "id": "RK_178157",
-   "titre": "Technicien(ne) qualité FAI",
-   "entreprise": "Akkodis Maroc",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-technicienne-qualite-fai-recrutement-akkodis-maroc-tanger-178157.html",
-   "date_publication": "16/12/2026",
-   "premiere_vue": "2026-12-16",
-   "derniere_vue": "2026-12-21",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  },
-  {
-   "id": "RK_189679",
-   "titre": "Chargé(e) Moyens Généraux",
-   "entreprise": "Tmsa",
-   "ville": "Tétouan",
-   "province": "Tétouan",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-chargee-moyens-generaux-recrutement-tmsa-tetouan-189679.html",
-   "date_publication": "15/12/2026",
-   "premiere_vue": "2026-12-16",
    "derniere_vue": "2026-12-21",
    "origine": "collecte",
    "nouvelle_collecte": false,
