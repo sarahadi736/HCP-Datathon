@@ -4,11 +4,11 @@
   "sources": [
    {
     "libelle": "ReKrute",
-    "nb": 6
+    "nb": 5
    }
   ],
-  "nb_offres": 6,
-  "nb_archivees": 0,
+  "nb_offres": 5,
+  "nb_archivees": 1,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
   "limites": "Les annonces datées de plus de 30 jours sont supprimées. Les annonces sans date ou non vérifiées sont archivées et exclues du total actif.",
@@ -16,22 +16,22 @@
    "ReKrute": "OK",
    "Emploi.ma": "collecte automatique bloquée (HTTP 403)"
   },
-  "nouvelles": 2
+  "nouvelles": 0
  },
  "agregats": {
   "par_source": [
    {
     "libelle": "ReKrute",
-    "nb": 6
+    "nb": 5
    }
   ],
   "par_ville": [
    {
-    "libelle": "Tanger",
-    "nb": 3
+    "libelle": "TANGER",
+    "nb": 2
    },
    {
-    "libelle": "TANGER",
+    "libelle": "Tanger",
     "nb": 2
    },
    {
@@ -42,7 +42,7 @@
   "par_province": [
    {
     "libelle": "Tanger-Assilah",
-    "nb": 5
+    "nb": 4
    },
    {
     "libelle": "Larache",
@@ -64,7 +64,7 @@
    "premiere_vue": "2026-12-23",
    "derniere_vue": "2026-12-23",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -80,7 +80,7 @@
    "premiere_vue": "2026-12-23",
    "derniere_vue": "2026-12-23",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -116,22 +116,6 @@
    "vue_derniere_collecte": true
   },
   {
-   "id": "RK_189462",
-   "titre": "Technico-Commercial(e) Industriel(le) – Secteur Automobile - CDI",
-   "entreprise": "Eni Group",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-technico-commerciale-industrielle-secteur-automobile---cdi-recrutement-eni-group-tanger-189462.html",
-   "date_publication": "21/12/2026",
-   "premiere_vue": "2026-12-22",
-   "derniere_vue": "2026-12-23",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
-  },
-  {
    "id": "RK_188725",
    "titre": "Responsable service formation en Assurance (H/F) Tanger",
    "entreprise": "Groupe Vilavi",
@@ -148,5 +132,23 @@
    "vue_derniere_collecte": true
   }
  ],
- "offres_archivees": []
+ "offres_archivees": [
+  {
+   "id": "RK_189462",
+   "titre": "Technico-Commercial(e) Industriel(le) – Secteur Automobile - CDI",
+   "entreprise": "Eni Group",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-technico-commerciale-industrielle-secteur-automobile---cdi-recrutement-eni-group-tanger-189462.html",
+   "date_publication": "21/12/2026",
+   "premiere_vue": "2026-12-22",
+   "derniere_vue": "2026-12-23",
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
+  }
+ ]
 }
