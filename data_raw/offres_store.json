@@ -1,5 +1,5 @@
 {
- "maj_le": "2026-12-22",
+ "maj_le": "2026-12-23",
  "offres": [
   {
    "id": "RK_189906",
@@ -12,9 +12,9 @@
    "url": "https://www.rekrute.com/offre-emploi-superviseur-reseau---ksar-el-kebir-recrutement-groupe-labelvie---carrefour-ksar-el-kebir-189906.html",
    "date_publication": "22/12/2026",
    "premiere_vue": "2026-12-22",
-   "derniere_vue": "2026-12-22",
+   "derniere_vue": "2026-12-23",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -28,7 +28,7 @@
    "url": "https://www.rekrute.com/offre-emploi-chargee-dadministration-du-personnel-rh-recrutement-groupe-vilavi-tanger-189610.html",
    "date_publication": "21/12/2026",
    "premiere_vue": "2026-12-21",
-   "derniere_vue": "2026-12-22",
+   "derniere_vue": "2026-12-23",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -44,7 +44,7 @@
    "url": "https://www.rekrute.com/offre-emploi-technico-commerciale-industrielle-secteur-automobile---cdi-recrutement-eni-group-tanger-189462.html",
    "date_publication": "21/12/2026",
    "premiere_vue": "2026-12-22",
-   "derniere_vue": "2026-12-22",
+   "derniere_vue": "2026-12-23",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -60,7 +60,7 @@
    "url": "https://www.rekrute.com/offre-emploi-responsable-service-formation-en-assurance-hf-tanger-recrutement-groupe-vilavi-tanger-188725.html",
    "date_publication": "21/12/2026",
    "premiere_vue": "2026-12-21",
-   "derniere_vue": "2026-12-22",
+   "derniere_vue": "2026-12-23",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
