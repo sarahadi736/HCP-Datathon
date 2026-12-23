@@ -4,10 +4,10 @@
   "sources": [
    {
     "libelle": "ReKrute",
-    "nb": 4
+    "nb": 6
    }
   ],
-  "nb_offres": 4,
+  "nb_offres": 6,
   "nb_archivees": 0,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
@@ -16,16 +16,20 @@
    "ReKrute": "OK",
    "Emploi.ma": "collecte automatique bloquée (HTTP 403)"
   },
-  "nouvelles": 0
+  "nouvelles": 2
  },
  "agregats": {
   "par_source": [
    {
     "libelle": "ReKrute",
-    "nb": 4
+    "nb": 6
    }
   ],
   "par_ville": [
+   {
+    "libelle": "Tanger",
+    "nb": 3
+   },
    {
     "libelle": "TANGER",
     "nb": 2
@@ -33,16 +37,12 @@
    {
     "libelle": "Ksar El Kébir",
     "nb": 1
-   },
-   {
-    "libelle": "Tanger",
-    "nb": 1
    }
   ],
   "par_province": [
    {
     "libelle": "Tanger-Assilah",
-    "nb": 3
+    "nb": 5
    },
    {
     "libelle": "Larache",
@@ -51,6 +51,38 @@
   ]
  },
  "offres": [
+  {
+   "id": "RK_189925",
+   "titre": "Area Manager / Responsable Régional(e)",
+   "entreprise": "Flormar",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-area-manager-responsable-regionale-recrutement-flormar-tanger-189925.html",
+   "date_publication": "23/12/2026",
+   "premiere_vue": "2026-12-23",
+   "derniere_vue": "2026-12-23",
+   "origine": "collecte",
+   "nouvelle_collecte": true,
+   "vue_derniere_collecte": true
+  },
+  {
+   "id": "RK_189921",
+   "titre": "Responsable Service Après-Vente",
+   "entreprise": "Auto Nejma Maroc S.A.",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-responsable-service-apres-vente-recrutement-auto-nejma-maroc-s.a.-tanger-189921.html",
+   "date_publication": "23/12/2026",
+   "premiere_vue": "2026-12-23",
+   "derniere_vue": "2026-12-23",
+   "origine": "collecte",
+   "nouvelle_collecte": true,
+   "vue_derniere_collecte": true
+  },
   {
    "id": "RK_189906",
    "titre": "Superviseur Réseau - Ksar El Kébir",

@@ -2,6 +2,38 @@
  "maj_le": "2026-12-23",
  "offres": [
   {
+   "id": "RK_189925",
+   "titre": "Area Manager / Responsable Régional(e)",
+   "entreprise": "Flormar",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-area-manager-responsable-regionale-recrutement-flormar-tanger-189925.html",
+   "date_publication": "23/12/2026",
+   "premiere_vue": "2026-12-23",
+   "derniere_vue": "2026-12-23",
+   "origine": "collecte",
+   "nouvelle_collecte": true,
+   "vue_derniere_collecte": true
+  },
+  {
+   "id": "RK_189921",
+   "titre": "Responsable Service Après-Vente",
+   "entreprise": "Auto Nejma Maroc S.A.",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-responsable-service-apres-vente-recrutement-auto-nejma-maroc-s.a.-tanger-189921.html",
+   "date_publication": "23/12/2026",
+   "premiere_vue": "2026-12-23",
+   "derniere_vue": "2026-12-23",
+   "origine": "collecte",
+   "nouvelle_collecte": true,
+   "vue_derniere_collecte": true
+  },
+  {
    "id": "RK_189906",
    "titre": "Superviseur Réseau - Ksar El Kébir",
    "entreprise": "Groupe Labelvie   Carrefour",
