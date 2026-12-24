@@ -1,6 +1,6 @@
 {
  "meta": {
-  "collecte_le": "2026-12-23",
+  "collecte_le": "2026-12-24",
   "sources": [
    {
     "libelle": "ReKrute",
@@ -8,7 +8,7 @@
    }
   ],
   "nb_offres": 5,
-  "nb_archivees": 1,
+  "nb_archivees": 0,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
   "limites": "Les annonces datées de plus de 30 jours sont supprimées. Les annonces sans date ou non vérifiées sont archivées et exclues du total actif.",
@@ -62,7 +62,7 @@
    "url": "https://www.rekrute.com/offre-emploi-area-manager-responsable-regionale-recrutement-flormar-tanger-189925.html",
    "date_publication": "23/12/2026",
    "premiere_vue": "2026-12-23",
-   "derniere_vue": "2026-12-23",
+   "derniere_vue": "2026-12-24",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -78,7 +78,7 @@
    "url": "https://www.rekrute.com/offre-emploi-responsable-service-apres-vente-recrutement-auto-nejma-maroc-s.a.-tanger-189921.html",
    "date_publication": "23/12/2026",
    "premiere_vue": "2026-12-23",
-   "derniere_vue": "2026-12-23",
+   "derniere_vue": "2026-12-24",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -94,7 +94,7 @@
    "url": "https://www.rekrute.com/offre-emploi-superviseur-reseau---ksar-el-kebir-recrutement-groupe-labelvie---carrefour-ksar-el-kebir-189906.html",
    "date_publication": "22/12/2026",
    "premiere_vue": "2026-12-22",
-   "derniere_vue": "2026-12-23",
+   "derniere_vue": "2026-12-24",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -110,7 +110,7 @@
    "url": "https://www.rekrute.com/offre-emploi-chargee-dadministration-du-personnel-rh-recrutement-groupe-vilavi-tanger-189610.html",
    "date_publication": "21/12/2026",
    "premiere_vue": "2026-12-21",
-   "derniere_vue": "2026-12-23",
+   "derniere_vue": "2026-12-24",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -126,29 +126,11 @@
    "url": "https://www.rekrute.com/offre-emploi-responsable-service-formation-en-assurance-hf-tanger-recrutement-groupe-vilavi-tanger-188725.html",
    "date_publication": "21/12/2026",
    "premiere_vue": "2026-12-21",
-   "derniere_vue": "2026-12-23",
+   "derniere_vue": "2026-12-24",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   }
  ],
- "offres_archivees": [
-  {
-   "id": "RK_189462",
-   "titre": "Technico-Commercial(e) Industriel(le) – Secteur Automobile - CDI",
-   "entreprise": "Eni Group",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-technico-commerciale-industrielle-secteur-automobile---cdi-recrutement-eni-group-tanger-189462.html",
-   "date_publication": "21/12/2026",
-   "premiere_vue": "2026-12-22",
-   "derniere_vue": "2026-12-23",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  }
- ]
+ "offres_archivees": []
 }
