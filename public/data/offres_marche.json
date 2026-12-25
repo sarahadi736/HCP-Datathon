@@ -4,10 +4,10 @@
   "sources": [
    {
     "libelle": "ReKrute",
-    "nb": 5
+    "nb": 6
    }
   ],
-  "nb_offres": 5,
+  "nb_offres": 6,
   "nb_archivees": 0,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
@@ -22,16 +22,16 @@
   "par_source": [
    {
     "libelle": "ReKrute",
-    "nb": 5
+    "nb": 6
    }
   ],
   "par_ville": [
    {
-    "libelle": "TANGER",
-    "nb": 2
+    "libelle": "Tanger",
+    "nb": 3
    },
    {
-    "libelle": "Tanger",
+    "libelle": "TANGER",
     "nb": 2
    },
    {
@@ -42,7 +42,7 @@
   "par_province": [
    {
     "libelle": "Tanger-Assilah",
-    "nb": 4
+    "nb": 5
    },
    {
     "libelle": "Larache",
@@ -51,6 +51,22 @@
   ]
  },
  "offres": [
+  {
+   "id": "RK_189988",
+   "titre": "Achat Back Office",
+   "entreprise": "Akkodis Maroc",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-achat-back-office-recrutement-akkodis-maroc-tanger-189988.html",
+   "date_publication": "25/12/2026",
+   "premiere_vue": "2026-12-25",
+   "derniere_vue": "2026-12-25",
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": true
+  },
   {
    "id": "RK_189925",
    "titre": "Area Manager / Responsable Régional(e)",

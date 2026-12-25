@@ -2,6 +2,22 @@
  "maj_le": "2026-12-25",
  "offres": [
   {
+   "id": "RK_189988",
+   "titre": "Achat Back Office",
+   "entreprise": "Akkodis Maroc",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-achat-back-office-recrutement-akkodis-maroc-tanger-189988.html",
+   "date_publication": "25/12/2026",
+   "premiere_vue": "2026-12-25",
+   "derniere_vue": "2026-12-25",
+   "origine": "collecte",
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": true
+  },
+  {
    "id": "RK_189925",
    "titre": "Area Manager / Responsable Régional(e)",
    "entreprise": "Flormar",
