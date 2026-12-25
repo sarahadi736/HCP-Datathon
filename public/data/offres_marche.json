@@ -4,11 +4,11 @@
   "sources": [
    {
     "libelle": "ReKrute",
-    "nb": 6
+    "nb": 4
    }
   ],
-  "nb_offres": 6,
-  "nb_archivees": 0,
+  "nb_offres": 4,
+  "nb_archivees": 2,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
   "limites": "Les annonces datées de plus de 30 jours sont supprimées. Les annonces sans date ou non vérifiées sont archivées et exclues du total actif.",
@@ -22,17 +22,13 @@
   "par_source": [
    {
     "libelle": "ReKrute",
-    "nb": 6
+    "nb": 4
    }
   ],
   "par_ville": [
    {
     "libelle": "Tanger",
     "nb": 3
-   },
-   {
-    "libelle": "TANGER",
-    "nb": 2
    },
    {
     "libelle": "Ksar El Kébir",
@@ -42,7 +38,7 @@
   "par_province": [
    {
     "libelle": "Tanger-Assilah",
-    "nb": 5
+    "nb": 3
    },
    {
     "libelle": "Larache",
@@ -114,7 +110,9 @@
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
-  },
+  }
+ ],
+ "offres_archivees": [
   {
    "id": "RK_189610",
    "titre": "Chargé(e) d’administration du personnel (RH)",
@@ -129,7 +127,8 @@
    "derniere_vue": "2026-12-25",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_188725",
@@ -145,8 +144,8 @@
    "derniere_vue": "2026-12-25",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   }
- ],
- "offres_archivees": []
+ ]
 }
