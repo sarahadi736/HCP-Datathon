@@ -1,6 +1,6 @@
 {
  "meta": {
-  "collecte_le": "2026-12-25",
+  "collecte_le": "2026-12-26",
   "sources": [
    {
     "libelle": "ReKrute",
@@ -8,7 +8,7 @@
    }
   ],
   "nb_offres": 4,
-  "nb_archivees": 2,
+  "nb_archivees": 0,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
   "limites": "Les annonces datées de plus de 30 jours sont supprimées. Les annonces sans date ou non vérifiées sont archivées et exclues du total actif.",
@@ -58,7 +58,7 @@
    "url": "https://www.rekrute.com/offre-emploi-achat-back-office-recrutement-akkodis-maroc-tanger-189988.html",
    "date_publication": "25/12/2026",
    "premiere_vue": "2026-12-25",
-   "derniere_vue": "2026-12-25",
+   "derniere_vue": "2026-12-26",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -74,7 +74,7 @@
    "url": "https://www.rekrute.com/offre-emploi-area-manager-responsable-regionale-recrutement-flormar-tanger-189925.html",
    "date_publication": "23/12/2026",
    "premiere_vue": "2026-12-23",
-   "derniere_vue": "2026-12-25",
+   "derniere_vue": "2026-12-26",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -90,7 +90,7 @@
    "url": "https://www.rekrute.com/offre-emploi-responsable-service-apres-vente-recrutement-auto-nejma-maroc-s.a.-tanger-189921.html",
    "date_publication": "23/12/2026",
    "premiere_vue": "2026-12-23",
-   "derniere_vue": "2026-12-25",
+   "derniere_vue": "2026-12-26",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -106,46 +106,11 @@
    "url": "https://www.rekrute.com/offre-emploi-superviseur-reseau---ksar-el-kebir-recrutement-groupe-labelvie---carrefour-ksar-el-kebir-189906.html",
    "date_publication": "22/12/2026",
    "premiere_vue": "2026-12-22",
-   "derniere_vue": "2026-12-25",
+   "derniere_vue": "2026-12-26",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   }
  ],
- "offres_archivees": [
-  {
-   "id": "RK_189610",
-   "titre": "Chargé(e) d’administration du personnel (RH)",
-   "entreprise": "Groupe Vilavi",
-   "ville": "TANGER",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-chargee-dadministration-du-personnel-rh-recrutement-groupe-vilavi-tanger-189610.html",
-   "date_publication": "21/12/2026",
-   "premiere_vue": "2026-12-21",
-   "derniere_vue": "2026-12-25",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  },
-  {
-   "id": "RK_188725",
-   "titre": "Responsable service formation en Assurance (H/F) Tanger",
-   "entreprise": "Groupe Vilavi",
-   "ville": "TANGER",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-responsable-service-formation-en-assurance-hf-tanger-recrutement-groupe-vilavi-tanger-188725.html",
-   "date_publication": "21/12/2026",
-   "premiere_vue": "2026-12-21",
-   "derniere_vue": "2026-12-25",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  }
- ]
+ "offres_archivees": []
 }
