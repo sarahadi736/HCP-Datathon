@@ -4,11 +4,11 @@
   "sources": [
    {
     "libelle": "ReKrute",
-    "nb": 7
+    "nb": 5
    }
   ],
-  "nb_offres": 7,
-  "nb_archivees": 0,
+  "nb_offres": 5,
+  "nb_archivees": 3,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
   "limites": "Les annonces datées de plus de 30 jours sont supprimées. Les annonces sans date ou non vérifiées sont archivées et exclues du total actif.",
@@ -16,22 +16,22 @@
    "ReKrute": "OK",
    "Emploi.ma": "collecte automatique bloquée (HTTP 403)"
   },
-  "nouvelles": 2
+  "nouvelles": 1
  },
  "agregats": {
   "par_source": [
    {
     "libelle": "ReKrute",
-    "nb": 7
+    "nb": 5
    }
   ],
   "par_ville": [
    {
     "libelle": "Tanger",
-    "nb": 5
+    "nb": 3
    },
    {
-    "libelle": "Ksar El Kébir",
+    "libelle": "Larache",
     "nb": 1
    },
    {
@@ -42,7 +42,7 @@
   "par_province": [
    {
     "libelle": "Tanger-Assilah",
-    "nb": 6
+    "nb": 4
    },
    {
     "libelle": "Larache",
@@ -51,6 +51,22 @@
   ]
  },
  "offres": [
+  {
+   "id": "RK_190058",
+   "titre": "Superviseur Réseau",
+   "entreprise": "Groupe Labelvie   Carrefour",
+   "ville": "Larache",
+   "province": "Larache",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-superviseur-reseau-recrutement-groupe-labelvie---carrefour-larache-190058.html",
+   "date_publication": "29/12/2026",
+   "premiere_vue": "2026-12-29",
+   "derniere_vue": "2026-12-29",
+   "origine": "collecte",
+   "nouvelle_collecte": true,
+   "vue_derniere_collecte": true
+  },
   {
    "id": "RK_190044",
    "titre": "Superviseur Réseau",
@@ -64,7 +80,7 @@
    "premiere_vue": "2026-12-29",
    "derniere_vue": "2026-12-29",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -80,7 +96,7 @@
    "premiere_vue": "2026-12-29",
    "derniere_vue": "2026-12-29",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -114,7 +130,9 @@
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
-  },
+  }
+ ],
+ "offres_archivees": [
   {
    "id": "RK_189925",
    "titre": "Area Manager / Responsable Régional(e)",
@@ -129,7 +147,8 @@
    "derniere_vue": "2026-12-29",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_189921",
@@ -145,7 +164,8 @@
    "derniere_vue": "2026-12-29",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   },
   {
    "id": "RK_189906",
@@ -161,8 +181,8 @@
    "derniere_vue": "2026-12-29",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   }
- ],
- "offres_archivees": []
+ ]
 }
