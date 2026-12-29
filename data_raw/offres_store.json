@@ -1,6 +1,38 @@
 {
- "maj_le": "2026-12-28",
+ "maj_le": "2026-12-29",
  "offres": [
+  {
+   "id": "RK_190044",
+   "titre": "Superviseur Réseau",
+   "entreprise": "Groupe Labelvie   Carrefour",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-superviseur-reseau-recrutement-groupe-labelvie---carrefour-tanger-190044.html",
+   "date_publication": "28/12/2026",
+   "premiere_vue": "2026-12-29",
+   "derniere_vue": "2026-12-29",
+   "origine": "collecte",
+   "nouvelle_collecte": true,
+   "vue_derniere_collecte": true
+  },
+  {
+   "id": "RK_190040",
+   "titre": "HR Coordinator",
+   "entreprise": "Groupe Labelvie   Carrefour",
+   "ville": "Tanger",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-hr-coordinator-recrutement-groupe-labelvie---carrefour-tanger-190040.html",
+   "date_publication": "28/12/2026",
+   "premiere_vue": "2026-12-29",
+   "derniere_vue": "2026-12-29",
+   "origine": "collecte",
+   "nouvelle_collecte": true,
+   "vue_derniere_collecte": true
+  },
   {
    "id": "RK_189610",
    "titre": "Chargé(e) d’administration du personnel (RH)",
@@ -12,9 +44,9 @@
    "url": "https://www.rekrute.com/offre-emploi-chargee-dadministration-du-personnel-rh-recrutement-groupe-vilavi-tanger-189610.html",
    "date_publication": "28/12/2026",
    "premiere_vue": "2026-12-28",
-   "derniere_vue": "2026-12-28",
+   "derniere_vue": "2026-12-29",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -28,7 +60,7 @@
    "url": "https://www.rekrute.com/offre-emploi-achat-back-office-recrutement-akkodis-maroc-tanger-189988.html",
    "date_publication": "25/12/2026",
    "premiere_vue": "2026-12-25",
-   "derniere_vue": "2026-12-28",
+   "derniere_vue": "2026-12-29",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -44,7 +76,7 @@
    "url": "https://www.rekrute.com/offre-emploi-area-manager-responsable-regionale-recrutement-flormar-tanger-189925.html",
    "date_publication": "23/12/2026",
    "premiere_vue": "2026-12-23",
-   "derniere_vue": "2026-12-28",
+   "derniere_vue": "2026-12-29",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -60,7 +92,7 @@
    "url": "https://www.rekrute.com/offre-emploi-responsable-service-apres-vente-recrutement-auto-nejma-maroc-s.a.-tanger-189921.html",
    "date_publication": "23/12/2026",
    "premiere_vue": "2026-12-23",
-   "derniere_vue": "2026-12-28",
+   "derniere_vue": "2026-12-29",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
@@ -76,7 +108,7 @@
    "url": "https://www.rekrute.com/offre-emploi-superviseur-reseau---ksar-el-kebir-recrutement-groupe-labelvie---carrefour-ksar-el-kebir-189906.html",
    "date_publication": "22/12/2026",
    "premiere_vue": "2026-12-22",
-   "derniere_vue": "2026-12-28",
+   "derniere_vue": "2026-12-29",
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
