@@ -4,11 +4,11 @@
   "sources": [
    {
     "libelle": "ReKrute",
-    "nb": 5
+    "nb": 6
    }
   ],
-  "nb_offres": 5,
-  "nb_archivees": 3,
+  "nb_offres": 6,
+  "nb_archivees": 0,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
   "limites": "Les annonces datées de plus de 30 jours sont supprimées. Les annonces sans date ou non vérifiées sont archivées et exclues du total actif.",
@@ -16,13 +16,13 @@
    "ReKrute": "OK",
    "Emploi.ma": "collecte automatique bloquée (HTTP 403)"
   },
-  "nouvelles": 1
+  "nouvelles": 0
  },
  "agregats": {
   "par_source": [
    {
     "libelle": "ReKrute",
-    "nb": 5
+    "nb": 6
    }
   ],
   "par_ville": [
@@ -31,18 +31,18 @@
     "nb": 3
    },
    {
-    "libelle": "Larache",
-    "nb": 1
+    "libelle": "TANGER",
+    "nb": 2
    },
    {
-    "libelle": "TANGER",
+    "libelle": "Larache",
     "nb": 1
    }
   ],
   "par_province": [
    {
     "libelle": "Tanger-Assilah",
-    "nb": 4
+    "nb": 5
    },
    {
     "libelle": "Larache",
@@ -64,7 +64,23 @@
    "premiere_vue": "2026-12-29",
    "derniere_vue": "2026-12-29",
    "origine": "collecte",
-   "nouvelle_collecte": true,
+   "nouvelle_collecte": false,
+   "vue_derniere_collecte": true
+  },
+  {
+   "id": "RK_188725",
+   "titre": "Responsable service formation en Assurance (H/F) Tanger",
+   "entreprise": "Groupe Vilavi",
+   "ville": "TANGER",
+   "province": "Tanger-Assilah",
+   "region": "Tanger-Tétouan-Al Hoceïma",
+   "source": "ReKrute",
+   "url": "https://www.rekrute.com/offre-emploi-responsable-service-formation-en-assurance-hf-tanger-recrutement-groupe-vilavi-tanger-188725.html",
+   "date_publication": "29/12/2026",
+   "premiere_vue": "2026-12-29",
+   "derniere_vue": "2026-12-29",
+   "origine": "collecte",
+   "nouvelle_collecte": false,
    "vue_derniere_collecte": true
   },
   {
@@ -132,57 +148,5 @@
    "vue_derniere_collecte": true
   }
  ],
- "offres_archivees": [
-  {
-   "id": "RK_189925",
-   "titre": "Area Manager / Responsable Régional(e)",
-   "entreprise": "Flormar",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-area-manager-responsable-regionale-recrutement-flormar-tanger-189925.html",
-   "date_publication": "23/12/2026",
-   "premiere_vue": "2026-12-23",
-   "derniere_vue": "2026-12-29",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  },
-  {
-   "id": "RK_189921",
-   "titre": "Responsable Service Après-Vente",
-   "entreprise": "Auto Nejma Maroc S.A.",
-   "ville": "Tanger",
-   "province": "Tanger-Assilah",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-responsable-service-apres-vente-recrutement-auto-nejma-maroc-s.a.-tanger-189921.html",
-   "date_publication": "23/12/2026",
-   "premiere_vue": "2026-12-23",
-   "derniere_vue": "2026-12-29",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  },
-  {
-   "id": "RK_189906",
-   "titre": "Superviseur Réseau - Ksar El Kébir",
-   "entreprise": "Groupe Labelvie   Carrefour",
-   "ville": "Ksar El Kébir",
-   "province": "Larache",
-   "region": "Tanger-Tétouan-Al Hoceïma",
-   "source": "ReKrute",
-   "url": "https://www.rekrute.com/offre-emploi-superviseur-reseau---ksar-el-kebir-recrutement-groupe-labelvie---carrefour-ksar-el-kebir-189906.html",
-   "date_publication": "22/12/2026",
-   "premiere_vue": "2026-12-22",
-   "derniere_vue": "2026-12-29",
-   "origine": "collecte",
-   "nouvelle_collecte": false,
-   "vue_derniere_collecte": false,
-   "raison_archive": "absente_collecte"
-  }
- ]
+ "offres_archivees": []
 }
