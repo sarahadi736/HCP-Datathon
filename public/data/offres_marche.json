@@ -4,11 +4,11 @@
   "sources": [
    {
     "libelle": "ReKrute",
-    "nb": 6
+    "nb": 5
    }
   ],
-  "nb_offres": 6,
-  "nb_archivees": 0,
+  "nb_offres": 5,
+  "nb_archivees": 1,
   "perimetre": "Annonces localisées dans la région Tanger-Tétouan-Al Hoceïma, et annonces nationales déjà importées.",
   "methode": "Collecte automatique des annonces publiques ReKrute.com, fusionnées avec l'import Emploi.ma.",
   "limites": "Les annonces datées de plus de 30 jours sont supprimées. Les annonces sans date ou non vérifiées sont archivées et exclues du total actif.",
@@ -22,16 +22,16 @@
   "par_source": [
    {
     "libelle": "ReKrute",
-    "nb": 6
+    "nb": 5
    }
   ],
   "par_ville": [
    {
-    "libelle": "Tanger",
-    "nb": 3
+    "libelle": "TANGER",
+    "nb": 2
    },
    {
-    "libelle": "TANGER",
+    "libelle": "Tanger",
     "nb": 2
    },
    {
@@ -42,7 +42,7 @@
   "par_province": [
    {
     "libelle": "Tanger-Assilah",
-    "nb": 5
+    "nb": 4
    },
    {
     "libelle": "Larache",
@@ -130,7 +130,9 @@
    "origine": "collecte",
    "nouvelle_collecte": false,
    "vue_derniere_collecte": true
-  },
+  }
+ ],
+ "offres_archivees": [
   {
    "id": "RK_189988",
    "titre": "Achat Back Office",
@@ -145,8 +147,8 @@
    "derniere_vue": "2026-12-30",
    "origine": "collecte",
    "nouvelle_collecte": false,
-   "vue_derniere_collecte": true
+   "vue_derniere_collecte": false,
+   "raison_archive": "absente_collecte"
   }
- ],
- "offres_archivees": []
+ ]
 }
